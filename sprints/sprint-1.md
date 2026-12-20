@@ -1,60 +1,51 @@
 # Sprint 1
 
-**Datas:** 20 a 23 de Dezembro de 2026 (semanas simuladas 1 e 2)
-**Etiqueta Git:** `sprint-1` (no último commit da sprint, a 23/12)
+**Datas:** 20 a 23 de Dezembro de 2026 (semanas simuladas 1 e 2)**
 
 ---
 
 ## 1. Planeamento (registado a 20/12/2026)
 
-**Participantes:** _[nomes de todos os membros]_
-
 **Objectivo da Sprint:**
-_[Proposta: o grupo tem o repositório, o quadro e o acordo de trabalho (`processo.md`) prontos, e os requisitos e a lista do produto definidos.]_
+Até 23/12/2026, criação do repositório e o quadro Kanban configurado, a `main` protegida por pedidos de integração revistos, o acordo de trabalho (`processo.md`) com as secções das Actividades 1 a 5, e os requisitos, as histórias de utilizador e a lista do produto definidos.
 
-**Issues escolhidas** (as da vista «Sprint actual» do quadro):
+**Issues escolhidas:**
 
 | Issue | Título | Responsável |
 |---|---|---|
-| #_ | [A9] Arranque do repositório e do quadro | _[nome]_ |
-| #_ | [A11-regras] Regras de ramos e protecção da `main` | _[nome]_ |
-| #_ | [A1] Manifesto Ágil | _[nome]_ |
-| #_ | [A2] Responsabilidades no Scrum | _[nome]_ |
-| #_ | [A3] Eventos adaptados à vossa sprint | _[nome]_ |
-| #_ | [A4] Artefactos e compromissos | _[nome]_ |
-| #_ | [A5] Práticas do Kanban no vosso quadro | _[nome]_ |
-| #_ | [A10a] Actores, perfis e requisitos | _[nome]_ |
-| #_ | [A10b] Histórias de utilizador e ordem | _[nome]_ |
-| #_ | [A12-S1] Registo da Sprint 1 | _[nome]_ |
-| #_ | [A13-S1] Medidas de fluxo: Sprint 1 | _[nome]_ |
+| #1 | [A9] Arranque do repositório e do quadro | IVANILDOALMEIDA |
+| #2 | [A11-regras] Regras de ramos e protecção da `main` | IVANILDOALMEIDA |
+| #3 | [A1] Manifesto Ágil | _[Nome]_ |
+| #4 | [A2] Responsabilidades no Scrum | _[Nome]_ |
+| #5 | [A3] Eventos adaptados à vossa sprint | _[Nome]_ |
+| #6 | [A4] Artefactos e compromissos | _[Nome]_ |
+| #7 | [A5] Práticas do Kanban no vosso quadro | _[Nome]_ |
+| #8 | [A10a] Actores, perfis e requisitos | _[Nome]_ |
+| #9 | [A10b] Histórias de utilizador e ordem | _[Nome]_ |
+| #10 | [A12-S1] Registo da Sprint 1 | _[Nome]_ |
+| #11 | [A13-S1] Medidas de fluxo: Sprint 1 | _[Nome]_ |
 
 ---
 
 ## 2. Reuniões diárias
 
-> Uma entrada por dia, **registada no próprio dia**, através de um pedido de integração. Copiem o bloco abaixo para cada dia (20, 21, 22 e 23 de Dezembro). Não preencham dias futuros.
-
 ### 20/12/2026
 
 | Membro | O que fiz | O que vou fazer | Impedimentos |
 |---|---|---|---|
-| _[nome]_ | | | |
-| _[nome]_ | | | |
-| _[nome]_ | | | |
-| _[nome]_ | | | |
+| IVANILDOALMEIDA | Li o enunciado do Lab #02 e o Manifesto Ágil; guias do Scrum e do Kanban; Criei o repositório, o README e o quadro no GitHub Projects; participei no planeamento da Sprint 1. | ---- | Nenhum. |
+| Diangien | Li o enunciado do Lab #02 e o Manifesto Ágil; os guias do Scrum e do Kanban; participei no planeamento da Sprint 1. | ---- | Nenhum. |
+| erivaldomalebo | Li o enunciado do Lab #02 e o Manifesto Ágil; guias do Scrum e do Kanban; participei no planeamento da Sprint 1. | ---- | Nenhum. |
 
 ---
 
 ## 3. Revisão da sprint (a registar a 23/12/2026)
 
 **O que foi demonstrado:**
-_[Funcionalidades e documentos concluídos.]_
 
 **Demonstração enviada ao coordenador de turno:**
-_[Imagens ou vídeo de 1 a 2 minutos: onde foi enviado (WhatsApp ou aula) e quando.]_
 
 **Retorno recebido:**
-_[Registar o retorno. Se não houver, o Product Owner representa o coordenador de turno e isso fica escrito aqui.]_
 
 ---
 
@@ -64,7 +55,7 @@ _[Registar o retorno. Se não houver, o Product Owner representa o coordenador d
 |---|---|---|
 | | | |
 
-**«Desafio a vigiar» (`processo.md`):** _[revisto? o que mudou?]_
+**«Desafio a vigiar» (`processo.md`):**
 
 ---
 
@@ -72,21 +63,20 @@ _[Registar o retorno. Se não houver, o Product Owner representa o coordenador d
 
 | Membro | Contribuição (código, testes ou documentação) | Revisão de código feita a um colega |
 |---|---|---|
-| _[nome]_ | _[link do pedido de integração]_ | _[link da revisão]_ |
-| _[nome]_ | | |
-| _[nome]_ | | |
-| _[nome]_ | | |
+| _[Nome]_ | | |
+| _[Nome]_ | | |
+| _[Nome]_ | | |
+
 
 ---
 
-## 6. Medidas de fluxo (a calcular no fim da sprint)
+## 6. Medidas de fluxo (a calcular a 23/12/2026)
 
 | Medida | Valor |
 |---|---|
 | Trabalho em curso (máximo atingido) | |
 | Débito (issues concluídas na sprint) | |
 | Idade do item mais antigo ainda em curso | |
-| Tempo de ciclo de 3 issues concluídas | #_: _ dias; #_: _ dias; #_: _ dias |
+| Tempo de ciclo de 3 issues concluídas | |
 
 **Interpretação e o que muda na sprint seguinte:**
-_[Parágrafo.]_
