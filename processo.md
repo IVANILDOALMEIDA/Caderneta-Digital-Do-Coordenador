@@ -18,3 +18,109 @@ Quando o Manifesto Ágil diz "software funcional mais do que documentação abra
 | Erivaldo Caginga | Developer                 | Estrutura do projecto, base de dados, autenticação e acesso por perfil, API e hospedagem. Partilha com os outros a construção dos módulos e a Definição de Pronto.                                                                                                                                                                                                   |
 
 O Scrum Guide de 2020 usa "responsabilidades" (accountabilities) em vez de "papéis" (roles). Um papel descreve um cargo ou uma função fixa e uma responsabilidade descreve aquilo por que alguém responde perante a equipa. Com esta palavra, o Guia deixa claro que o Product Owner, o Scrum Master e os Developers não são níveis de uma hierarquia, mas compromissos assumidos para que a equipa tenha sucesso. No nosso grupo, isto significa que o Diangienda responde pela ordem e pelo valor da Lista do Produto, o Ivanildo responde pela eficácia do processo Scrum, e o Erivaldo responde, juntamente com os outros dois, pela qualidade do Incremento. Ninguém é "chefe" dos outros: as decisões sobre como trabalhar são tomadas em conjunto.
+
+# Eventos
+
+O Scrum tem cinco eventos. As nossas sprints duram 4 dias reais (2 semanas simuladas), por isso reduzimos os tempos máximos que o Guia indica para uma sprint de um mês e adaptámos alguns eventos, como se justifica a seguir. Todos os eventos são registados no próprio dia, através de um pedido de integração que actualiza o ficheiro `sprints/sprint-N.md`.
+
+| Evento | Propósito | Quem participa | Duração máxima (sprint de um mês) | Duração escolhida pelo grupo | O que sai do evento |
+| --- | --- | --- | --- | --- | --- |
+| **Sprint** | Ser o contentor de todos os outros eventos: um período fixo em que o grupo transforma os pedidos do coordenador num Incremento utilizável e inspecciona e adapta o trabalho. | Toda a equipa Scrum (Product Owner, Scrum Master e Developer ). | 1 mês ou menos. | 4 dias reais (2 semanas simuladas), 5 sprints seguidas. | O Incremento: uma versão a funcionar, que cumpre a Definição de Pronto e fica marcada com a etiqueta Git `sprint-N`. |
+| **Planeamento da Sprint** (*Sprint Planning*) | Decidir porque a sprint tem valor (Objectivo da Sprint), o que vai ser feito (issues escolhidas da Lista do Produto) e como será feito. | Toda a equipa Scrum. O Product Owner traz os itens ordenados e os Developers decidem quanto cabe na sprint. | 8 horas. | 1 hora, no 1.º dia da sprint. | O Objectivo da Sprint e a Lista da Sprint (issues com o campo Sprint preenchido e com responsável), escritos em `sprints/sprint-N.md`. |
+| **Reunião Diária** (*Daily Scrum*) | Ver o progresso em direcção ao Objectivo da Sprint e adaptar a Lista da Sprint, planeando o trabalho das 24 horas seguintes. | Os Developers. Como os três membros do grupo são Developers, todos participam; o Scrum Master garante que acontece. | 15 minutos. | No máximo 15 minutos, em formato escrito: três linhas por membro (o que fiz, o que vou fazer, que impedimentos tenho). | Um plano para as 24 horas seguintes, os impedimentos identificados, o quadro actualizado e uma entrada diária em `sprints/sprint-N.md`. |
+| **Revisão da Sprint** (*Sprint Review*) | Inspeccionar o resultado da sprint com o coordenador de turno e decidir o que adaptar na Lista do Produto. | A equipa Scrum e o coordenador de turno, que recebe a demonstração. Se não houver retorno, o Product Owner representa-o e isso fica escrito. | 4 horas. | 30 minutos, no último dia da sprint. A demonstração (imagens ou vídeo de 1 a 2 minutos) é enviada ao coordenador no grupo de WhatsApp. | O que foi demonstrado, o retorno recebido e, se for preciso, a Lista do Produto ajustada. |
+| **Retrospectiva da Sprint** (*Sprint Retrospective*) | Planear maneiras de aumentar a qualidade e a eficácia do grupo (pessoas, relações, processo, ferramentas e Definição de Pronto). | Toda a equipa Scrum. | 3 horas. | 30 minutos, na mesma sessão da revisão, logo a seguir a ela. | Pelo menos uma melhoria concreta para a sprint seguinte |
+
+**Justificação das durações.** O Guia indica que, em sprints mais curtas, os eventos costumam ser mais curtos. A nossa sprint corresponde a cerca de metade de um mês simulado (2 semanas em 4), e os tempos máximos proporcionais seriam de cerca de 4 horas para o planeamento, 2 horas para a revisão e 1 hora e meia para a retrospectiva. Escolhemos tempos bem menores porque o grupo tem só três membros, a sprint tem apenas 4 dias reais e há muito pouco para discutir de cada vez. Uma hora de planeamento chega para o Product Owner apresentar os itens, para o grupo escolher o Objectivo da Sprint e para cada membro ficar com as suas issues.
+
+**Justificação das adaptações.**
+- *Reunião diária escrita.* Cada membro tem horários diferentes, e o registo escrito em `sprints/sprint-N.md`, feito por pedido de integração, fica datado nos servidores do GitHub e prova que a reunião aconteceu no dia. Cumpre o propósito do evento, porque cada um diz o que fez, o que vai fazer e o que o bloqueia. Quando alguém tem um impedimento, avisa logo no grupo, sem esperar pela entrada diária (valor «indivíduos e interacções»).
+- *Revisão e retrospectiva na mesma sessão.* Como a sprint é curta, fazemos as duas no último dia, uma a seguir à outra, e cada uma tem a sua secção no ficheiro da sprint. A revisão olha para o produto e ouve o coordenador; a retrospectiva olha para a forma como trabalhámos. Fazer a revisão primeiro permite levar o retorno do coordenador para a retrospectiva.
+- *Demonstração por WhatsApp.* O coordenador de turno não está sempre disponível, por isso o retorno é pedido por mensagem, com imagens ou vídeo curto. Se não responder, o Product Owner representa-o, como o enunciado permite.
+- *Planeamento no 1.º dia.* O Objectivo da Sprint e as issues escolhidas ficam escritos no primeiro dia, porque a sprint só pode começar com um objectivo conhecido por todos.
+
+Fonte: The Scrum Guide 2020, secção «Scrum Events» (Schwaber e Sutherland, 2020).
+
+# Objectivo do Produto e Definição de Pronto
+
+## Objectivo do Produto
+
+Disponibilizar aos coordenadores de turno de uma instituição de ensino médio industrial uma aplicação web responsiva, a Caderneta Digital do Coordenador, que reúne num só lugar os alunos, as turmas, as ocorrências escolares, as medidas aplicadas e o histórico individual de cada aluno, em vez de cadernos, folhas de cálculo e conversas dispersas. Assim, o coordenador consegue registar o que aconteceu, acompanhar o cumprimento das medidas e consultar o historial de cada aluno com segurança e rapidez, no computador e no telemóvel.
+
+## Objectivo da Sprint 1
+
+Até 23/12/2026, o grupo tem o repositório e o quadro Kanban configurados, a `main` protegida por pedidos de integração revistos, o acordo de trabalho (`processo.md`) com as secções das Actividades 1 a 5, e os requisitos, as histórias de utilizador e a lista do produto definidos.
+
+## Definição de Pronto
+
+Uma issue só passa para «Done» quando cumpre **todos** estes pontos:
+
+1. O trabalho foi feito num ramo próprio da issue e foi juntado à `main` por um pedido de integração que fecha a issue com «Closes #n».
+2. O pedido de integração foi revisto e aprovado por **outro** membro do grupo (nunca pelo autor).
+3. Todos os critérios de aceitação da issue estão cumpridos.
+4. A funcionalidade foi testada (casos de teste registados) e funciona localmente, a partir do repositório, seguindo as instruções do README, sem erros.
+5. A interface cumpre o mínimo de usabilidade e acessibilidade (contraste suficiente, texto alternativo nas imagens, uso só com teclado, etiquetas claras nos campos e mensagens de erro que explicam como corrigir) e adapta-se ao computador e ao telemóvel.
+6. Os dados usados nos testes e na demonstração são fictícios.
+7. A documentação afectada foi actualizada (README, `processo.md` ou ficheiro da sprint) e as fontes foram indicadas.
+8. A issue está no quadro, com a sprint e o responsável atribuídos, e a coluna «Done» reflecte o que foi feito.
+
+
+## Porque cada artefacto tem um compromisso
+
+O Scrum Guide 2020 associa um compromisso a cada um dos três artefactos. O compromisso dá ao artefacto um objectivo claro e permite ao grupo medir o progresso, o que aumenta a transparência.
+
+| Artefacto | Compromisso | Na Caderneta Digital |
+| --- | --- | --- |
+| Lista do Produto (*Product Backlog*) | Objectivo do Produto | Vista «Lista do Produto» do quadro, com as issues ordenadas pelo Product Owner. Todas as issues servem o Objectivo do Produto. |
+| Lista da Sprint (*Sprint Backlog*) | Objectivo da Sprint | Vista «Sprint actual» do quadro, com as issues da sprint. O Objectivo da Sprint fica em `sprints/sprint-N.md`. |
+| Incremento | Definição de Pronto | Versão a funcionar no fim da sprint, com a etiqueta `sprint-N`. Só entra o que cumpre a Definição de Pronto acima. |
+
+Cada compromisso existe por uma razão. O Objectivo do Produto é o destino de longo prazo e serve de critério para decidir o que entra na Lista do Produto e o que fica de fora. O Objectivo da Sprint dá um propósito único à sprint e deixa margem para o grupo ajustar o trabalho sem perder o rumo. A Definição de Pronto é o entendimento partilhado do que quer dizer «concluído», de modo que ninguém dê como pronto algo que os colegas consideram incompleto.
+
+**O que acontece a um item que, no fim da sprint, não cumpre a Definição de Pronto.** Segundo o Guia, esse item não faz parte do Incremento, não pode ser apresentado na revisão como concluído e volta à Lista do Produto, para ser reconsiderado. No nosso quadro, a issue deixa de contar para o débito da sprint, volta a «Todo» (ou fica em «In Progress», se faltar pouco) e o Product Owner decide a ordem e a sprint em que será retomada. Na retrospectiva, o grupo analisa porque não ficou pronta.
+
+Fonte: The Scrum Guide 2020, secção «Scrum Artifacts» (Schwaber e Sutherland, 2020).
+
+# Regras do quadro
+
+O nosso quadro Kanban está no GitHub Projects: https://github.com/users/IVANILDOALMEIDA/projects/1
+
+![Quadro Kanban da Caderneta Digital durante a Sprint 1, na vista «Sprint Actual»](docs/quadro-kanban.png)
+
+*Quadro durante a Sprint 1, na vista «Sprint Actual» (filtro `sprint:@current`).*
+
+## As três práticas do Kanban
+
+O Kanban Guide indica três práticas. A tabela mostra como cada uma aparece no nosso quadro.
+
+| Prática do Kanban | O que significa | Como aparece no nosso quadro |
+| --- | --- | --- |
+| **1. Definir e visualizar o fluxo de trabalho** | Tornar visível o caminho que cada item percorre, desde que é pedido até estar concluído, com regras claras para cada etapa. | O quadro tem quatro colunas (Todo, In Progress, Review e Done). Cada issue é um cartão e cada coluna diz em que ponto do fluxo está o trabalho. A descrição de cada coluna explica o que significa estar nela. |
+| **2. Gerir activamente os itens em curso** | Controlar o trabalho em curso, acompanhar a idade dos itens, tratar os bloqueios e puxar trabalho novo só quando há capacidade. | Na reunião diária vemos o item mais antigo em curso e os impedimentos. Cada issue em curso deve ter responsável (Assignee) e sprint. |
+| **3. Melhorar o fluxo de trabalho** | Usar o que se aprende com o fluxo para o ajustar de forma contínua. | No fim de cada sprint calculamos as medidas de fluxo (trabalho em curso, débito, idade do item mais antigo e tempo de ciclo) e, na retrospectiva, decidimos o que mudar: colunas, limite ou regras. |
+
+## O fluxo do grupo: as colunas
+
+| Coluna | O que significa um item estar aqui | Regra de entrada |
+| --- | --- | --- |
+| **Todo** (A fazer) | A issue existe, tem critérios de aceitação e ainda ninguém começou a trabalhar nela. | Criada pelo Product Owner (ou por qualquer membro) e atribuída a uma sprint. |
+| **In Progress** (Em curso) | Alguém está a trabalhar activamente na issue, que já tem responsável e um ramo próprio. | Um membro puxa a issue de «Todo» quando tem capacidade, atribui-a a si e cria o ramo. |
+| **Review** (Em revisão) | O trabalho está terminado pelo autor, o pedido de integração está aberto com «Closes #n» e aguarda a revisão de outro membro (Comment, Approve ou Request changes). | O autor abre o pedido de integração e escolhe um revisor. Se o revisor pedir alterações, a issue volta a «In Progress». |
+| **Done** (Concluído) | O pedido de integração foi juntado à `main`, a issue fechou e cumpre a Definição de Pronto. | O pedido é aprovado e juntado. A issue passa sozinha para «Done» quando fecha. |
+
+## Regras do fluxo
+
+- Preferimos rever um pedido em «Review» a abrir trabalho novo.
+- Um pedido de integração em «Review» deve ser revisto até ao fim do dia seguinte.
+- Uma issue bloqueada recebe um comentário a explicar o bloqueio e o impedimento é dito na reunião diária.
+- O item mais antigo em curso é verificado todos os dias. Se estiver em curso há mais de metade da sprint (2 dias), o grupo discute e desbloqueia.
+- Cada issue tem sempre responsável, sprint e etiquetas.
+
+
+## Limite de trabalho em curso
+
+**Decisão do grupo:** nesta fase, o grupo não fixa um número máximo de itens para a coluna «In Progress» («Em curso»). Em vez disso, controla o trabalho em curso com as regras acima e com a medida de fluxo «trabalho em curso (máximo atingido)», e decide sobre um limite na retrospectiva da Sprint 1, com dados.
+
+**Justificação.** O grupo optou por não fixar, nesta fase, um limite numérico para a coluna «In Progress», por três razões. Em primeiro lugar, não existem ainda dados que sustentem um valor: com sprints de 4 dias e três membros, um número definido antes de qualquer medição seria arbitrário. A Sprint 1 funciona como linha de base e, no seu final, serão calculados o trabalho em curso (máximo atingido), a idade do item mais antigo em curso e o tempo de ciclo, de modo a avaliar se há acumulação de trabalho. Em segundo lugar, a equipa é composta por três Developers que se coordenam diariamente, pelo que o estado de cada issue e os impedimentos são do conhecimento de todos na reunião diária. Em terceiro lugar, o grupo adoptou regras que já condicionam o trabalho iniciado: a revisão de um pedido em «Review» tem prioridade sobre o início de uma nova issue, os pedidos são revistos até ao fim do dia seguinte e o item mais antigo em curso é verificado todos os dias.
+
+Fontes: The Kanban Guide (Vacanti e Coleman, 2020); GitHub Docs, «Customizing the board layout».

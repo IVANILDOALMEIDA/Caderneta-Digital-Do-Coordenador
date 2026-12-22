@@ -13,13 +13,13 @@ Até 23/12/2026, criação do repositório e o quadro Kanban configurado, a `mai
 
 | Issue | Título | Responsável |
 |---|---|---|
-| #1 | [A9] Arranque do repositório e do quadro | IVANILDOALMEIDA |
-| #2 | [A11-regras] Regras de ramos e protecção da `main` | IVANILDOALMEIDA |
-| #3 | [A1] Manifesto Ágil | _[Nome]_ |
-| #4 | [A2] Responsabilidades no Scrum | _[Nome]_ |
-| #5 | [A3] Eventos adaptados à vossa sprint | _[Nome]_ |
-| #6 | [A4] Artefactos e compromissos | _[Nome]_ |
-| #7 | [A5] Práticas do Kanban no vosso quadro | _[Nome]_ |
+| #1 | [A9] Arranque do repositório e do quadro | IVANILDO |
+| #2 | [A11-regras] Regras de ramos e protecção da `main` | IVANILDO |
+| #3 | [A1] Manifesto Ágil | DIANGIENDA |
+| #4 | [A2] Responsabilidades no Scrum | DIANGIENDA |
+| #5 | [A3] Eventos adaptados à vossa sprint | IVANILDO |
+| #6 | [A4] Artefactos e compromissos | IVANILDO |
+| #7 | [A5] Práticas do Kanban no vosso quadro | IVANILDO |
 | #8 | [A10a] Actores, perfis e requisitos | _[Nome]_ |
 | #9 | [A10b] Histórias de utilizador e ordem | _[Nome]_ |
 | #10 | [A12-S1] Registo da Sprint 1 | _[Nome]_ |
@@ -38,6 +38,27 @@ Até 23/12/2026, criação do repositório e o quadro Kanban configurado, a `mai
 | erivaldomalebo | Li o enunciado do Lab #02 e o Manifesto Ágil; guias do Scrum e do Kanban; participei no planeamento da Sprint 1. | ---- | Nenhum. |
 
 ---
+
+### 21/12/2026 (registado a 22/12/2026)
+
+| Membro | O que fiz | O que vou fazer | Impedimentos |
+|---|---|---|---|
+| IVANILDOALMEIDA | Concluí o arranque do repositório e do quadro (A9, #1) e as regras de ramos e a protecção da `main` (A11-regras, #2). | --- | Nenhum. |
+| Diangien | Escrevi os valores do grupo a partir do Manifesto Ágil (A1, #3). |--- | Nenhum. |
+| erivaldomalebo | Li a secção «Scrum Events» do Scrum Guide e o Kanban Guide, para preparar as regras do quadro. |--- | Nenhum. |
+
+---
+
+### 22/12/2026
+
+| Membro | O que fiz | O que vou fazer | Impedimentos |
+|---|---|---|---|
+| IVANILDOALMEIDA | Escrevi a secção «Equipa» (A2, #4) e comecei os eventos adaptados à sprint (A3, #5). | --- | Nenhum. |
+| Diangien | Escrevi o Objectivo do Produto, o Objectivo da Sprint 1 e a Definição de Pronto (A4, #6). | --- | Nenhum. |
+| erivaldomalebo | Descrevi as práticas do Kanban e as colunas do quadro e guardei a imagem do quadro (A5, #7). | --- | Nenhum. |
+
+---
+
 
 ## 3. Revisão da sprint (a registar a 23/12/2026)
 
