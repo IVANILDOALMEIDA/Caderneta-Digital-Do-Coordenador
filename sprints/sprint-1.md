@@ -37,16 +37,9 @@ Até 23/12/2026, criação do repositório e o quadro Kanban configurado, a `mai
 | Diangien | Li o enunciado do Lab #02 e o Manifesto Ágil; os guias do Scrum e do Kanban; participei no planeamento da Sprint 1. | ---- | Nenhum. |
 | erivaldomalebo | Li o enunciado do Lab #02 e o Manifesto Ágil; guias do Scrum e do Kanban; participei no planeamento da Sprint 1. | ---- | Nenhum. |
 
-### 22/12/2026
-
-| Membro | O que fiz | O que vou fazer | Impedimentos |
-|---|---|---|---|
-| IVANILDOALMEIDA | Elaborei a tabela dos cinco eventos do Scrum, defini os artefactos e compromissos do Scrum e identifiquei as práticas e regras do Kanban no quadro do GitHub Projects. | Participar na elaboração da Actividade 10, sobre a lista do produto e os casos de uso. | Nenhum. |
-| Diangien | Li os capítulos 3 e 4 do livro *Software Engineering*, de Ian Sommerville, como preparação para a Actividade 10. | Participar na elaboração da Actividade 10, sobre a lista do produto e os casos de uso. | Nenhum. |
-| erivaldomalebo | Li os capítulos 3 e 4 do livro *Software Engineering*, de Ian Sommerville, como preparação para a Actividade 10. | Participar na elaboração da Actividade 10, sobre a lista do produto e os casos de uso. | Nenhum. |
 ---
 
-### 21/12/2026 (registado a 22/12/2026)
+### 21/12/2026
 
 | Membro | O que fiz | O que vou fazer | Impedimentos |
 |---|---|---|---|
@@ -60,11 +53,12 @@ Até 23/12/2026, criação do repositório e o quadro Kanban configurado, a `mai
 
 | Membro | O que fiz | O que vou fazer | Impedimentos |
 |---|---|---|---|
-| IVANILDOALMEIDA | Escrevi a secção «Equipa» (A2, #4) e comecei os eventos adaptados à sprint (A3, #5). | --- | Nenhum. |
-| Diangien | Escrevi o Objectivo do Produto, o Objectivo da Sprint 1 e a Definição de Pronto (A4, #6). | --- | Nenhum. |
-| erivaldomalebo | Descrevi as práticas do Kanban e as colunas do quadro e guardei a imagem do quadro (A5, #7). | --- | Nenhum. |
+| IVANILDOALMEIDA | Elaborei a tabela dos cinco eventos do Scrum, defini os artefactos e compromissos do Scrum e identifiquei as práticas e regras do Kanban no quadro do GitHub Projects. | Participar na elaboração da Actividade 10, sobre a lista do produto e os casos de uso. | Nenhum. |
+| Diangien | Li os capítulos 3 e 4 do livro *Software Engineering*, de Ian Sommerville, como preparação para a Actividade 10. | Participar na elaboração da Actividade 10, sobre a lista do produto e os casos de uso. | Nenhum. |
+| erivaldomalebo | Li os capítulos 3 e 4 do livro *Software Engineering*, de Ian Sommerville, como preparação para a Actividade 10. | Participar na elaboração da Actividade 10, sobre a lista do produto e os casos de uso. | Nenhum. |
 
 ---
+
 
 
 ## 3. Revisão da sprint (a registar a 23/12/2026)
