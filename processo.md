@@ -124,3 +124,55 @@ O Kanban Guide indica três práticas. A tabela mostra como cada uma aparece no 
 **Justificação.** O grupo optou por não fixar, nesta fase, um limite numérico para a coluna «In Progress», por três razões. Em primeiro lugar, não existem ainda dados que sustentem um valor: com sprints de 4 dias e três membros, um número definido antes de qualquer medição seria arbitrário. A Sprint 1 funciona como linha de base e, no seu final, serão calculados o trabalho em curso (máximo atingido), a idade do item mais antigo em curso e o tempo de ciclo, de modo a avaliar se há acumulação de trabalho. Em segundo lugar, a equipa é composta por três Developers que se coordenam diariamente, pelo que o estado de cada issue e os impedimentos são do conhecimento de todos na reunião diária. Em terceiro lugar, o grupo adoptou regras que já condicionam o trabalho iniciado: a revisão de um pedido em «Review» tem prioridade sobre o início de uma nova issue, os pedidos são revistos até ao fim do dia seguinte e o item mais antigo em curso é verificado todos os dias.
 
 Fontes: The Kanban Guide (Vacanti e Coleman, 2020); GitHub Docs, «Customizing the board layout».
+
+# Ferramentas
+
+Esta secção regista e fundamenta as opções tecnológicas adoptadas pelo grupo
+para o desenvolvimento da Caderneta Digital do Coordenador. O enunciado deixa
+ao grupo a escolha da linguagem, do framework e da forma de guardar os dados,
+pelo que essas decisões foram tomadas com base em quatro critérios: a
+adequação ao produto mínimo, a curva de aprendizagem de uma equipa de três
+estudantes, o prazo de execução de 20 dias e a conformidade com os requisitos
+de acessibilidade, segurança e execução local.
+
+## Tecnologias adoptadas
+
+| Componente | Tecnologia | Justificação |
+|---|---|---|
+| Linguagem | TypeScript | O TypeScript é um superconjunto tipado do JavaScript. A tipagem estática permite detectar erros em tempo de compilação, e não em execução, e os tipos funcionam como documentação e contrato entre as camadas (por exemplo, a estrutura de uma ocorrência é definida uma só vez e reutilizada no frontend e no backend). |
+| Frontend | React.js | O React.js é uma biblioteca para a construção de interfaces baseada em componentes reutilizáveis, abordagem adequada a uma aplicação com formulários, listas e filtros recorrentes. O seu modelo declarativo simplifica a gestão do estado da interface, e permite aplicar HTML semântico e atributos de acessibilidade, bem como layouts adaptáveis ao ecrã do computador e do telemóvel. |
+| Backend | Node.js | O Node.js é um ambiente de execução de JavaScript e TypeScript no servidor, com um modelo assíncrono orientado a eventos, apropriado para uma API que realiza sobretudo operações de entrada e saída, como consultas à base de dados. . |
+| Base de dados | PostgreSQL | O PostgreSQL é um sistema de gestão de bases de dados relacional, de código aberto, recomendado pelo enunciado. O modelo relacional é adequado ao domínio do problema: a associação de vários alunos a uma mesma ocorrência é uma relação muitos-para-muitos, e as chaves estrangeiras e as restrições de unicidade asseguram a integridade dos dados. As transacções permitem registar uma ocorrência e as suas associações de forma atómica, e as consultas agregadas suportam os relatórios e os indicadores previstos. |
+
+## Armazenamento dos dados e configuração
+
+Os dados são guardados numa base de dados relacional, sendo o acesso feito
+exclusivamente através do backend. As palavras-passe são armazenadas apenas
+sob a forma de *hash*. Os parâmetros de configuração e as credenciais (por
+exemplo, a ligação à base de dados) são definidos em variáveis de ambiente,
+num ficheiro `.env` excluído do repositório através do `.gitignore`; o
+repositório inclui um ficheiro `.env.example` sem valores reais. Todos os
+dados de teste, de demonstração e da versão publicada são fictícios.
+
+## Publicação online
+
+A publicação da aplicação, opcional mas valorizada pelo enunciado, assenta em
+dois serviços de computação em nuvem com planos gratuitos.
+
+O frontend e o backend são alojados na Vercel, plataforma integrada com o
+GitHub. Cada integração na ramo `main` desencadeia uma nova publicação
+automática, e cada pull request pode originar uma versão de pré-visualização,
+o que permite validar as alterações antes de as integrar. O frontend é servido
+como um conjunto de ficheiros estáticos resultante da compilação do React.js,
+enquanto o backend é executado como funções sem servidor (*serverless*),
+accionadas por cada pedido.
+
+A base de dados PostgreSQL é alojada no Supabase, serviço que disponibiliza
+instâncias PostgreSQL geridas e acessíveis através de uma cadeia de ligação.
+Esta separação responde a uma limitação documentada da Vercel: o sistema de
+ficheiros das funções é apenas de leitura e a pasta `/tmp` é temporária, pelo
+que a persistência dos dados tem de ser garantida por um serviço externo. 
+
+Independentemente da publicação, a aplicação mantém-se executável localmente a
+partir do repositório, seguindo as instruções do README, com uma instância
+local de PostgreSQL.
