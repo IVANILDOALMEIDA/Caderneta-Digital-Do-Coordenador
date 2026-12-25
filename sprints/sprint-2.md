@@ -13,17 +13,17 @@ Até 27/12/2026, a aplicação executa localmente com autenticação por palavra
 
 | Issue | Título | Responsável |
 |---|---|---|
-| #12 | [A7] Scrum e Kanban em conjunto |  |
+| #12 | [A7] Scrum e Kanban em conjunto | IVANILDO |
 | #13 | [A8] Verificar a inteligência artificial |  |
 | #14 | [A10c] Lista do produto e casos de uso: diagrama | DIANGIENDA |
-| #15 | [T-01] Escolher a tecnologia e criar o esqueleto da aplicação |  |
-| #16 | [T-02] Modelo de dados |  |
-| #17 | [T-03] Protótipo da interface |  |
-| #18 | [T-04] Dados fictícios |  |
-| #19 | [US-01] Autenticação por palavra-passe |  |
-| #20 | [US-02] Acesso por perfil |  |
-| #21 | [A12-S2] Registo da Sprint 2 |  |
-| #22 | [A13-S2] Medidas de fluxo: Sprint 2 |  |
+| #15 | [T-01] Escolher a tecnologia e criar o esqueleto da aplicação | DIANGIENDA |
+| #16 | [T-02] Modelo de dados | DIANGIENDA  |
+| #17 | [T-03] Protótipo da interface | IVANILDO |
+| #18 | [T-04] Dados fictícios | ERIVALDO |
+| #19 | [US-01] Autenticação por palavra-passe | ERIVALDO |
+| #20 | [US-02] Acesso por perfil | ERIVALDO |
+| #21 | [A12-S2] Registo da Sprint 2 | IVANILDO |
+| #22 | [A13-S2] Medidas de fluxo: Sprint 2 | IVANILDO |
 
 
 ---
@@ -34,9 +34,17 @@ Até 27/12/2026, a aplicação executa localmente com autenticação por palavra
 
 | Membro | O que fiz | O que vou fazer | Impedimentos |
 |---|---|---|---|
-| IVANILDOALMEIDA | Fechei a Sprint 1 (registo, medidas de fluxo e etiqueta `sprint-1`); participei no planeamento da Sprint 2. | --- | Nenhum. |
+| Ivanildo | Fechei a Sprint 1 (registo, medidas de fluxo e etiqueta `sprint-1`); participei no planeamento da Sprint 2. | --- | Nenhum. |
 | Diangien | Concluí a Actividade 10  na Sprint 1; participei no planeamento da Sprint 2. |---| Nenhum. |
-| erivaldomalebo | Participei no planeamento da Sprint 2  | --- | Nenhum. |
+| Erivaldo | Participei no planeamento da Sprint 2  | --- | Nenhum. |
+
+### 25/12/2026
+
+| Membro | O que fiz | O que vou fazer | Impedimentos |
+|---|---|---|---|
+| Ivanildo | Participei na discussão do modelo de dados da aplicação com a equipa; li o *Kanban Guide for Scrum Teams* para preparar a Actividade 7. | Elaborar o protótipo da interface. | Nenhum. |
+| Diangienda | Participei na discussão do modelo de dados com a equipa; criei o esqueleto da aplicação. | Elaborar a modelagem dos dados. | Nenhum. |
+| Erivaldo | Participei na discussão do modelo de dados com a equipa; centrei-me na modelagem dos dados. | Implementar a autenticação por palavra-passe. | Nenhum. |
 
 ---
 
