@@ -14,7 +14,7 @@ Até 27/12/2026, a aplicação executa localmente com autenticação por palavra
 | Issue | Título | Responsável |
 |---|---|---|
 | #12 | [A7] Scrum e Kanban em conjunto | IVANILDO |
-| #13 | [A8] Verificar a inteligência artificial |  |
+| #13 | [A8] Verificar a inteligência artificial | IVANILDO |
 | #14 | [A10c] Lista do produto e casos de uso: diagrama | DIANGIENDA |
 | #15 | [T-01] Escolher a tecnologia e criar o esqueleto da aplicação | DIANGIENDA |
 | #16 | [T-02] Modelo de dados | DIANGIENDA  |
@@ -42,9 +42,18 @@ Até 27/12/2026, a aplicação executa localmente com autenticação por palavra
 
 | Membro | O que fiz | O que vou fazer | Impedimentos |
 |---|---|---|---|
-| Ivanildo | Participei na discussão do modelo de dados da aplicação com a equipa; li o *Kanban Guide for Scrum Teams* para preparar a Actividade 7. | Elaborar o protótipo da interface. | Nenhum. |
-| Diangienda | Participei na discussão do modelo de dados com a equipa; criei o esqueleto da aplicação. | Elaborar a modelagem dos dados. | Nenhum. |
-| Erivaldo | Participei na discussão do modelo de dados com a equipa; centrei-me na modelagem dos dados. | Implementar a autenticação por palavra-passe. | Nenhum. |
+| Ivanildo | Participei na discussão do modelo de dados da aplicação com a equipa; li o *Kanban Guide for Scrum Teams* para preparar a Actividade 7. | --- | Nenhum. |
+| Diangienda | Participei na discussão do modelo de dados com a equipa; criei o esqueleto da aplicação. | --- | Nenhum. |
+| Erivaldo | Participei na discussão do modelo de dados com a equipa; centrei-me na modelagem dos dados. | --- | Nenhum. |
+
+
+### 26/12/2026
+
+| Membro | O que fiz | O que vou fazer | Impedimentos |
+|---|---|---|---|
+| Ivanildo | Fechei as actividades A7 e A8, participei na elaboração da modelagem dos dados | --- | Nenhum. |
+| Diangienda | elaborei o modelo de dados com a equipa; criei o esqueleto da aplicação. | --- | Nenhum. |
+| Erivaldo | elaborei o modelo de dados com a equipa | --- | Nenhum. |
 
 ---
 

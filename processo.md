@@ -176,3 +176,105 @@ que a persistência dos dados tem de ser garantida por um serviço externo.
 Independentemente da publicação, a aplicação mantém-se executável localmente a
 partir do repositório, seguindo as instruções do README, com uma instância
 local de PostgreSQL.
+
+# Como combinamos o Scrum e o Kanban
+
+O grupo utiliza o Scrum como framework de trabalho e complementa-o com práticas do Kanban para melhorar a visibilidade e o fluxo das actividades. Esta combinação permite manter a organização das Sprints, os eventos e as responsabilidades do Scrum, aproveitando simultaneamente a visualização do trabalho e a gestão activa dos itens proporcionadas pelo Kanban.
+
+O Kanban não substitui o Scrum. Segundo o *Kanban Guide for Scrum Teams*, as suas práticas complementam o framework, ajudando a equipa a optimizar o fluxo sem alterar os elementos fundamentais do Scrum.
+
+## Comparação entre Scrum e Kanban
+
+| Aspecto | Scrum | Kanban |
+|---|---|---|
+| Ritmo das entregas | O trabalho é organizado em Sprints de duração fixa, nas quais a equipa procura produzir um Incremento utilizável. | O trabalho segue um fluxo contínuo, permitindo concluir e entregar itens à medida que ficam prontos. |
+| Responsabilidades | Define três responsabilidades: Product Owner, Scrum Master e Developers. | Não prescreve responsabilidades equivalentes nem uma estrutura hierárquica específica. |
+| Alterações | Durante a Sprint, não devem ser introduzidas alterações que coloquem em risco o Objectivo da Sprint. O âmbito pode ser renegociado entre os Developers e o Product Owner. | O fluxo e as prioridades podem ser adaptados continuamente, respeitando as políticas de trabalho e a capacidade da equipa. |
+| Medidas | A equipa acompanha o progresso relativamente ao Objectivo da Sprint e inspecciona os resultados nos eventos. | Utiliza medidas de fluxo como WIP (Trabalho em curso), Throughput (issues concluídas na sprint), Work Item Age (Idade do item mais antigo ainda em curso)|
+| Organização | Baseia-se em eventos, artefactos e compromissos definidos pelo Scrum Guide. | Baseia-se na definição e visualização do fluxo, na gestão activa dos itens e na melhoria contínua do processo. |
+
+## Aplicação conjunta no nosso projecto
+
+Na Caderneta Digital do Coordenador, o Scrum define o ritmo de trabalho: cinco Sprints de quatro dias, cada uma com um Objectivo da Sprint, planeamento, reuniões diárias, revisão e retrospectiva.
+
+O Kanban complementa essa organização através do quadro no GitHub Projects. Cada issue representa um item de trabalho e percorre as quatro colunas definidas pelo grupo:
+
+- **Todo:** actividades ainda não iniciadas;
+- **In Progress:** actividades em execução, com responsável e ramo próprio;
+- **Review:** actividades concluídas pelo autor, à espera da revisão de outro membro;
+- **Done:** actividades integradas na `main` e que cumprem a Definição de Pronto.
+
+A combinação também se reflecte nos eventos. Na reunião diária, a equipa utiliza o quadro para verificar o progresso, identificar impedimentos e observar os itens que permanecem há mais tempo em curso. Na retrospectiva, as medidas de fluxo ajudam a identificar problemas e decidir melhorias para a Sprint seguinte.
+
+O grupo acompanha quatro medidas:
+
+1. **Trabalho em curso (WIP):** quantidade de issues iniciadas e ainda não concluídas.
+2. **Débito (Throughput):** quantidade de issues concluídas num determinado período.
+3. **Idade do item (Work Item Age):** tempo decorrido desde que uma issue foi iniciada até ao momento da observação, enquanto permanece em curso.
+
+Nesta fase, o grupo não estabeleceu um limite numérico para o trabalho em curso. A decisão foi manter o controlo através da atribuição de responsáveis, da prioridade dada às revisões e da verificação diária dos itens mais antigos. Os dados recolhidos nas Sprints permitem avaliar se será necessário estabelecer um limite posteriormente.
+
+## Ferramentas adicionais
+
+Além das tecnologias utilizadas na construção da aplicação, o grupo recorre às seguintes ferramentas para organizar e acompanhar o desenvolvimento:
+
+| Ferramenta | Utilização | Justificação |
+|---|---|---|
+| GitHub Projects | Gestão do quadro Kanban, das issues e das Sprints. | Permite visualizar o fluxo de trabalho e acompanhar a evolução das actividades. |
+| Git e GitHub | Controlo de versões, criação de ramos e pedidos de integração. | Permitem trabalhar em paralelo, rever alterações e manter a integridade da branch `main`. |
+| WhatsApp | Comunicação entre os membros e contacto com o coordenador de turno. | Facilita a comunicação rápida e a partilha de impedimentos, dúvidas e demonstrações. |
+| Vercel | Publicação do frontend e backend. | Permite automatizar as publicações a partir do GitHub e disponibilizar versões de pré-visualização. |
+| Supabase | Alojamento da base de dados PostgreSQL. | Disponibiliza uma instância gerida de PostgreSQL, separada da execução da aplicação. |
+
+Desta forma, o Scrum fornece a estrutura de organização e inspecção do trabalho, enquanto o Kanban permite acompanhar e melhorar o fluxo das actividades. A combinação procura aumentar a transparência, reduzir bloqueios e melhorar a capacidade da equipa de atingir os Objectivos das Sprints.
+
+Fontes:
+- Schwaber, K. e Sutherland, J. (2020). *The Scrum Guide*.
+- Scrum.org. *Kanban Guide for Scrum Teams*.
+- Vacanti, D. e Coleman, E. (2020). *The Kanban Guide*.
+
+---
+
+# Regras de uso da IA
+
+Durante o desenvolvimento do projecto, o grupo pode recorrer a ferramentas de inteligência artificial como apoio à investigação, esclarecimento de conceitos, revisão de documentação e resolução de dificuldades técnicas. Contudo, as respostas produzidas devem ser verificadas antes de serem utilizadas como fundamento para decisões ou entregáveis.
+
+A utilização da IA não substitui a consulta das fontes originais nem a responsabilidade dos membros pelo trabalho apresentado.
+
+## Experiência de verificação
+
+**Ferramenta utilizada:** Claude.ai e ChatGPT (GPT-6).
+
+**Data:** 26/12/2026.
+
+**Pergunta colocada:**
+
+> Quais são os papéis do Scrum e os seus eventos?
+
+**Resposta obtida:**
+
+O Scrum Guide 2020 define três responsabilidades (*accountabilities*) na equipa Scrum:
+
+- **Product Owner:** responsável por maximizar o valor do produto e pela gestão eficaz da Lista do Produto.
+- **Scrum Master:** responsável por estabelecer o Scrum conforme definido no Guia e pela eficácia da equipa.
+- **Developers:** responsáveis por criar um Incremento utilizável em cada Sprint, planear o trabalho, garantir a qualidade e adaptar diariamente o plano.
+
+O Scrum estabelece cinco eventos:
+
+1. **Sprint:** período fixo que contém todos os restantes eventos.
+2. **Sprint Planning (Planeamento da Sprint):** define o valor, o trabalho seleccionado e a forma de o realizar.
+3. **Daily Scrum (Reunião Diária):** inspecciona o progresso em direcção ao Objectivo da Sprint e adapta o plano de trabalho.
+4. **Sprint Review (Revisão da Sprint):** inspecciona o resultado e determina adaptações futuras.
+5. **Sprint Retrospective (Retrospectiva da Sprint):** identifica melhorias para aumentar a qualidade e a eficácia da equipa.
+
+**Análise e comparação com o Scrum Guide 2020:**
+
+A resposta apresenta correctamente as três responsabilidades e os cinco eventos. Contudo, existe uma diferença terminológica importante: a pergunta utiliza a expressão «papéis», enquanto o Scrum Guide 2020 utiliza *accountabilities*, traduzido como responsabilidades. Esta alteração reforça que Product Owner, Scrum Master e Developers representam compromissos assumidos perante a equipa, e não cargos hierárquicos.
+
+Outra observação importante é que o Daily Scrum não exige obrigatoriamente três perguntas específicas. O Guia permite que os Developers escolham a estrutura e as técnicas utilizadas, desde que o evento se concentre no progresso relativamente ao Objectivo da Sprint e produza um plano accionável para as 24 horas seguintes.
+
+**Conclusão:** a IA revelou-se útil para obter uma explicação inicial, mas a consulta directa do Scrum Guide 2020 foi necessária para identificar a diferença terminológica e confirmar os detalhes dos eventos. Por isso, o grupo deve utilizar a IA como ferramenta de apoio, verificando sempre as informações nas fontes originais.
+
+**Fonte de verificação:** Schwaber, K. e Sutherland, J. (2020). *The Scrum Guide*, secções «The Scrum Team», «Scrum Events» e «Daily Scrum».
+
+https://scrumguides.org/scrum-guide.html
