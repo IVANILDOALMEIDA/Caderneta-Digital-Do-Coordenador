@@ -1,12 +1,25 @@
 {
-  "compilerOptions": {
-    "target": "es2022",
-    "module": "nodenext",
-    "rootDir": "src",
-    "outDir": "dist",
-    "strict": true,
-    "skipLibCheck": true,
-    "types": ["node"]
-  },
-  "include": ["src"]
+	"compilerOptions": {
+		"lib": [
+			"es2024",
+			"esnext.array",
+			"esnext.collection",
+			"esnext.iterator"
+		],
+		"target": "es2022",
+		"module": "nodenext",
+
+		"strict": true,
+		"skipLibCheck": true,
+		"moduleResolution": "node16",
+
+		"rootDir": ".",
+		"outDir": "dist",
+		/*Alias config*/
+		"paths": {
+			"@/*": ["./src/*"]
+		}
+	},
+	"include": ["src/**/*.ts"],
+	"exclude": ["node_modules"]
 }

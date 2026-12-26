@@ -34,10 +34,20 @@ import { config, service } from "@prisma/composer-prisma-cloud/control";
 import { definePrismaConfig } from "prisma/config";
 
 export default definePrismaConfig({
-  deploy: config("shop", {
-    api: service({ dir: "./api", install: "npm ci", build: "npm run build", start: "node dist/server.js" }),
-    web: service({ dir: "./web", install: "npm ci", build: "npm run build", start: "node dist/server.js" }),
-  }),
+	deploy: config("shop", {
+		api: service({
+			dir: "./api",
+			install: "npm ci",
+			build: "npm run build",
+			start: "node dist/server.js",
+		}),
+		web: service({
+			dir: "./web",
+			install: "npm ci",
+			build: "npm run build",
+			start: "node dist/server.js",
+		}),
+	}),
 });
 ```
 
@@ -52,9 +62,9 @@ For services written against Composer's API (typed connections between services,
 import service from "./service.ts";
 
 Bun.serve({
-  port: service.port(),
-  hostname: "0.0.0.0",
-  fetch: () => new Response("ok"),
+	port: service.port(),
+	hostname: "0.0.0.0",
+	fetch: () => new Response("ok"),
 });
 ```
 
@@ -64,9 +74,9 @@ import node from "@prisma/composer/node";
 import { compute } from "@prisma/composer-prisma-cloud";
 
 export default compute({
-  name: "web",
-  deps: {},
-  build: node({ module: import.meta.url, entry: "../dist/server.mjs" }),
+	name: "web",
+	deps: {},
+	build: node({ module: import.meta.url, entry: "../dist/server.mjs" }),
 });
 ```
 
@@ -76,7 +86,7 @@ import { appRoot } from "@prisma/composer";
 import web from "./src/service.ts";
 
 export default appRoot("my-app", ({ provision }) => {
-  provision(web);
+	provision(web);
 });
 ```
 
@@ -84,15 +94,18 @@ export default appRoot("my-app", ({ provision }) => {
 // prisma.config.ts
 import { defineConfig as composer } from "@prisma/composer/config";
 import { nodeBuild } from "@prisma/composer/node/control";
-import { prismaCloud, prismaState } from "@prisma/composer-prisma-cloud/control";
+import {
+	prismaCloud,
+	prismaState,
+} from "@prisma/composer-prisma-cloud/control";
 import { definePrismaConfig } from "prisma/config";
 
 export default definePrismaConfig({
-  deploy: composer({
-    entry: "./module.ts",
-    extensions: [prismaCloud({ region: "us-east-1" }), nodeBuild()],
-    state: prismaState(),
-  }),
+	deploy: composer({
+		entry: "./module.ts",
+		extensions: [prismaCloud({ region: "us-east-1" }), nodeBuild()],
+		state: prismaState(),
+	}),
 });
 ```
 
@@ -100,9 +113,9 @@ And a build script in `package.json` that produces the file `entry` points at:
 
 ```json
 {
-  "scripts": {
-    "build": "bun build src/server.ts --target=bun --outfile dist/server.mjs"
-  }
+	"scripts": {
+		"build": "bun build src/server.ts --target=bun --outfile dist/server.mjs"
+	}
 }
 ```
 
@@ -136,9 +149,9 @@ import node from "@prisma/composer/node";
 import { compute, rawPostgres } from "@prisma/composer-prisma-cloud";
 
 export default compute({
-  name: "api",
-  deps: { db: rawPostgres() },
-  build: node({ module: import.meta.url, entry: "../dist/server.mjs" }),
+	name: "api",
+	deps: { db: rawPostgres() },
+	build: node({ module: import.meta.url, entry: "../dist/server.mjs" }),
 });
 ```
 
@@ -149,8 +162,8 @@ import { rawPostgres } from "@prisma/composer-prisma-cloud";
 import api from "./src/service.ts";
 
 export default appRoot("my-app", ({ provision }) => {
-  const db = provision(rawPostgres({ name: "database" }));
-  provision(api, { deps: { db } });
+	const db = provision(rawPostgres({ name: "database" }));
+	provision(api, { deps: { db } });
 });
 ```
 
@@ -176,16 +189,16 @@ Services written against Composer's API do not read `process.env`. Declare the s
 
 ## Porting From `prisma.compute.ts`
 
-| `prisma.compute.ts` field | Composer equivalent |
-|---------------------------|---------------------|
-| `app.name` / `apps.<key>` | `compute({ name })`; the root module name is the project name |
-| `framework`, `build.command` | Your own `build` script, run before `deploy` (a deploy without Composer runs it itself) |
-| `entry`, `build.outputDirectory`, `build.entrypoint` | `node({ module, entry })` or `node({ module, dir, entry })` pointing at built output, or `nextjs({ module, appDir })` |
-| `httpPort` | Removed. Listen on `service.port()` |
-| `env` file | Platform variables through `project variable add --file .env --group <name>`, declared with `variable()` in the root; a database becomes a declared dependency |
-| `region` | `prismaCloud({ region })`, used only when the first deploy creates the project |
-| `apps` (monorepo) | One `compute()` per deployable app, all provisioned in one `module.ts` |
-| `--branch <name>` on deploy | `deploy --environment <name>` |
+| `prisma.compute.ts` field                            | Composer equivalent                                                                                                                                            |
+| ---------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `app.name` / `apps.<key>`                            | `compute({ name })`; the root module name is the project name                                                                                                  |
+| `framework`, `build.command`                         | Your own `build` script, run before `deploy` (a deploy without Composer runs it itself)                                                                        |
+| `entry`, `build.outputDirectory`, `build.entrypoint` | `node({ module, entry })` or `node({ module, dir, entry })` pointing at built output, or `nextjs({ module, appDir })`                                          |
+| `httpPort`                                           | Removed. Listen on `service.port()`                                                                                                                            |
+| `env` file                                           | Platform variables through `project variable add --file .env --group <name>`, declared with `variable()` in the root; a database becomes a declared dependency |
+| `region`                                             | `prismaCloud({ region })`, used only when the first deploy creates the project                                                                                 |
+| `apps` (monorepo)                                    | One `compute()` per deployable app, all provisioned in one `module.ts`                                                                                         |
+| `--branch <name>` on deploy                          | `deploy --environment <name>`                                                                                                                                  |
 
 A single app with no declared resources needs none of this table: delete the old files and deploy it as one service. Otherwise, delete `prisma.compute.ts`, the `compute:deploy` script, and the `@prisma/compute-sdk` dev dependency if nothing else imports it. `.prisma/cli/state.json` from the old CLI is no longer used.
 
@@ -196,7 +209,7 @@ A single app with no declared resources needs none of this table: delete the old
 import { defineComputeConfig } from "@prisma/compute-sdk/config";
 
 export default defineComputeConfig({
-  app: { framework: "hono", entry: "src/index.ts", httpPort: 8080 },
+	app: { framework: "hono", entry: "src/index.ts", httpPort: 8080 },
 });
 ```
 

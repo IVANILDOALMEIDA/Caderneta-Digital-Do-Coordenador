@@ -1,7 +1,6 @@
-
 generator client {
   provider = "prisma-client"
-  output   = "../src/generated/prisma"
+  output   = "../src/shared/infra/database/generated/prisma"
 }
 
 datasource db {
@@ -10,7 +9,6 @@ datasource db {
 
 // Caderneta Digital do Coordenador de Turno
 // Modelo de dados em PostgreSQL (ver docs/modelo-de-dados.md)
-
 
 // ---------- Enumerações ----------
 
@@ -94,11 +92,12 @@ model Utilizador {
   @@map("utilizador")
 }
 
-// ---------- Estrutura escolar ----------
+// ---------- Estrutura escolar ---------- turno, curso, classe, turma e encarregado
 
 model Turno {
-  id   Int    @id @default(autoincrement())
-  nome String @unique
+  id     Int     @id @default(autoincrement())
+  nome   String  @unique
+  activo Boolean
 
   utilizadores Utilizador[]
   turmas       Turma[]
@@ -108,8 +107,9 @@ model Turno {
 }
 
 model Curso {
-  id   Int    @id @default(autoincrement())
-  nome String @unique
+  id     Int     @id @default(autoincrement())
+  nome   String  @unique
+  activo Boolean
 
   turmas Turma[]
 
@@ -117,8 +117,9 @@ model Curso {
 }
 
 model Classe {
-  id         Int    @id @default(autoincrement())
-  designacao String @unique
+  id         Int     @id @default(autoincrement())
+  designacao String  @unique
+  activo     Boolean
 
   turmas Turma[]
 
@@ -126,9 +127,10 @@ model Classe {
 }
 
 model Turma {
-  id         Int    @id @default(autoincrement())
+  id         Int     @id @default(autoincrement())
   designacao String
   anoLectivo String
+  activo     Boolean
   turnoId    Int
   cursoId    Int
   classeId   Int
@@ -171,6 +173,7 @@ model Encarregado {
   id            Int      @id @default(autoincrement())
   nomeCompleto  String
   telefone      String
+  activo        Boolean
   criadoEm      DateTime @default(now())
   actualizadoEm DateTime @updatedAt
 
