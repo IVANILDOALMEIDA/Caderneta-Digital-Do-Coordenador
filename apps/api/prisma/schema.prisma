@@ -1,0 +1,408 @@
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// Caderneta Digital do Coordenador de Turno
+// Modelo de dados em PostgreSQL (ver docs/modelo-de-dados.md)
+
+
+// ---------- Enumerações ----------
+
+enum Perfil {
+  ADMINISTRADOR
+  COORDENADOR
+  DIRECCAO
+}
+
+enum Gravidade {
+  LEVE
+  MODERADA
+  GRAVE
+}
+
+enum EstadoMedida {
+  PENDENTE
+  EM_CURSO
+  CUMPRIDA
+  NAO_CUMPRIDA
+  CANCELADA
+}
+
+enum TipoParticipante {
+  TESTEMUNHA
+  INTERVENIENTE
+}
+
+enum FuncaoParticipante {
+  PROFESSOR
+  FUNCIONARIO
+  ALUNO
+  OUTRO
+}
+
+enum MeioContacto {
+  TELEFONE
+  PRESENCIAL
+  MENSAGEM
+}
+
+enum TipoNotificacao {
+  REUNIAO
+  MEDIDA
+}
+
+enum AccaoAuditoria {
+  CRIAR
+  ALTERAR
+  ANULAR
+}
+
+enum EntidadeAuditada {
+  OCORRENCIA
+  MEDIDA
+}
+
+// ---------- Utilizadores ----------
+
+model Utilizador {
+  id            Int      @id @default(autoincrement())
+  nome          String
+  identificador String   @unique
+  passwordHash  String
+  perfil        Perfil
+  activo        Boolean  @default(true)
+  turnoId       Int?
+  criadoEm      DateTime @default(now())
+  actualizadoEm DateTime @updatedAt
+
+  turno                 Turno?                  @relation(fields: [turnoId], references: [id])
+  ocorrenciasRegistadas Ocorrencia[]
+  medidasRegistadas     Medida[]
+  alteracoesDeEstado    HistoricoEstadoMedida[]
+  contactosRegistados   ContactoEncarregado[]
+  reunioesAgendadas     Reuniao[]
+  notificacoes          Notificacao[]
+  auditoria             RegistoAuditoria[]
+
+  @@index([turnoId])
+  @@map("utilizador")
+}
+
+// ---------- Estrutura escolar ----------
+
+model Turno {
+  id   Int    @id @default(autoincrement())
+  nome String @unique
+
+  utilizadores Utilizador[]
+  turmas       Turma[]
+  ocorrencias  Ocorrencia[]
+
+  @@map("turno")
+}
+
+model Curso {
+  id   Int    @id @default(autoincrement())
+  nome String @unique
+
+  turmas Turma[]
+
+  @@map("curso")
+}
+
+model Classe {
+  id         Int    @id @default(autoincrement())
+  designacao String @unique
+
+  turmas Turma[]
+
+  @@map("classe")
+}
+
+model Turma {
+  id         Int    @id @default(autoincrement())
+  designacao String
+  anoLectivo String
+  turnoId    Int
+  cursoId    Int
+  classeId   Int
+
+  turno  Turno   @relation(fields: [turnoId], references: [id])
+  curso  Curso   @relation(fields: [cursoId], references: [id])
+  classe Classe  @relation(fields: [classeId], references: [id])
+  alunos Aluno[]
+
+  @@unique([designacao, anoLectivo, turnoId, cursoId, classeId])
+  @@index([cursoId])
+  @@index([classeId])
+  @@map("turma")
+}
+
+// ---------- Alunos e encarregados ----------
+
+model Aluno {
+  id             Int      @id @default(autoincrement())
+  numeroProcesso String   @unique
+  nomeCompleto   String
+  dataNascimento DateTime @db.Date
+  turmaId        Int
+  activo         Boolean  @default(true)
+  criadoEm       DateTime @default(now())
+  actualizadoEm  DateTime @updatedAt
+
+  turma         Turma              @relation(fields: [turmaId], references: [id])
+  encarregados  AlunoEncarregado[]
+  ocorrencias   OcorrenciaAluno[]
+  participacoes Participante[]
+  reunioes      Reuniao[]
+
+  @@index([turmaId])
+  @@index([nomeCompleto])
+  @@map("aluno")
+}
+
+model Encarregado {
+  id            Int      @id @default(autoincrement())
+  nomeCompleto  String
+  telefone      String
+  criadoEm      DateTime @default(now())
+  actualizadoEm DateTime @updatedAt
+
+  alunos   AlunoEncarregado[]
+  reunioes Reuniao[]
+
+  @@map("encarregado")
+}
+
+model AlunoEncarregado {
+  id            Int    @id @default(autoincrement())
+  alunoId       Int
+  encarregadoId Int
+  parentesco    String
+
+  aluno       Aluno                 @relation(fields: [alunoId], references: [id])
+  encarregado Encarregado           @relation(fields: [encarregadoId], references: [id])
+  contactos   ContactoEncarregado[]
+
+  @@unique([alunoId, encarregadoId])
+  @@index([encarregadoId])
+  @@map("aluno_encarregado")
+}
+
+// ---------- Ocorrências ----------
+
+model CategoriaOcorrencia {
+  id     Int     @id @default(autoincrement())
+  nome   String  @unique
+  activa Boolean @default(true)
+
+  ocorrencias Ocorrencia[]
+
+  @@map("categoria_ocorrencia")
+}
+
+model Ocorrencia {
+  id             Int       @id @default(autoincrement())
+  dataHora       DateTime
+  local          String
+  descricao      String    @db.Text
+  gravidade      Gravidade
+  categoriaId    Int
+  turnoId        Int
+  registadaPorId Int
+  anulada        Boolean   @default(false)
+  anuladaEm      DateTime?
+  motivoAnulacao String?
+  criadoEm       DateTime  @default(now())
+  actualizadoEm  DateTime  @updatedAt
+
+  categoria     CategoriaOcorrencia   @relation(fields: [categoriaId], references: [id])
+  turno         Turno                 @relation(fields: [turnoId], references: [id])
+  registadaPor  Utilizador            @relation(fields: [registadaPorId], references: [id])
+  alunos        OcorrenciaAluno[]
+  participantes Participante[]
+  contactos     ContactoEncarregado[]
+
+  @@index([dataHora])
+  @@index([categoriaId])
+  @@index([turnoId])
+  @@index([registadaPorId])
+  @@map("ocorrencia")
+}
+
+model OcorrenciaAluno {
+  id           Int     @id @default(autoincrement())
+  ocorrenciaId Int
+  alunoId      Int
+  observacao   String?
+
+  ocorrencia Ocorrencia @relation(fields: [ocorrenciaId], references: [id])
+  aluno      Aluno      @relation(fields: [alunoId], references: [id])
+  medidas    Medida[]
+
+  @@unique([ocorrenciaId, alunoId])
+  @@index([alunoId])
+  @@map("ocorrencia_aluno")
+}
+
+model Participante {
+  id           Int                @id @default(autoincrement())
+  ocorrenciaId Int
+  tipo         TipoParticipante
+  nome         String
+  funcao       FuncaoParticipante
+  nota         String?
+  alunoId      Int?
+
+  ocorrencia Ocorrencia @relation(fields: [ocorrenciaId], references: [id])
+  aluno      Aluno?     @relation(fields: [alunoId], references: [id])
+
+  @@index([ocorrenciaId])
+  @@index([alunoId])
+  @@map("participante")
+}
+
+// ---------- Medidas ----------
+
+model TipoMedida {
+  id     Int     @id @default(autoincrement())
+  nome   String  @unique
+  activo Boolean @default(true)
+
+  medidas Medida[]
+
+  @@map("tipo_medida")
+}
+
+model Medida {
+  id                Int          @id @default(autoincrement())
+  ocorrenciaAlunoId Int
+  tipoMedidaId      Int
+  descricao         String       @db.Text
+  dataAplicacao     DateTime     @db.Date
+  prazo             DateTime?    @db.Date
+  estado            EstadoMedida @default(PENDENTE)
+  registadaPorId    Int
+  criadoEm          DateTime     @default(now())
+  actualizadoEm     DateTime     @updatedAt
+
+  ocorrenciaAluno OcorrenciaAluno         @relation(fields: [ocorrenciaAlunoId], references: [id])
+  tipoMedida      TipoMedida              @relation(fields: [tipoMedidaId], references: [id])
+  registadaPor    Utilizador              @relation(fields: [registadaPorId], references: [id])
+  historico       HistoricoEstadoMedida[]
+  notificacoes    Notificacao[]
+
+  @@index([ocorrenciaAlunoId])
+  @@index([tipoMedidaId])
+  @@index([estado])
+  @@index([prazo])
+  @@map("medida")
+}
+
+model HistoricoEstadoMedida {
+  id             Int           @id @default(autoincrement())
+  medidaId       Int
+  estadoAnterior EstadoMedida?
+  estadoNovo     EstadoMedida
+  alteradoEm     DateTime      @default(now())
+  alteradoPorId  Int
+  nota           String?
+
+  medida      Medida     @relation(fields: [medidaId], references: [id])
+  alteradoPor Utilizador @relation(fields: [alteradoPorId], references: [id])
+
+  @@index([medidaId])
+  @@index([alteradoPorId])
+  @@map("historico_estado_medida")
+}
+
+// ---------- Contactos, reuniões e notificações ----------
+
+model ContactoEncarregado {
+  id                 Int          @id @default(autoincrement())
+  alunoEncarregadoId Int
+  ocorrenciaId       Int?
+  dataHora           DateTime
+  meio               MeioContacto
+  resumo             String       @db.Text
+  registadoPorId     Int
+
+  alunoEncarregado AlunoEncarregado @relation(fields: [alunoEncarregadoId], references: [id])
+  ocorrencia       Ocorrencia?      @relation(fields: [ocorrenciaId], references: [id])
+  registadoPor     Utilizador       @relation(fields: [registadoPorId], references: [id])
+
+  @@index([alunoEncarregadoId])
+  @@index([ocorrenciaId])
+  @@index([registadoPorId])
+  @@map("contacto_encarregado")
+}
+
+model Reuniao {
+  id            Int      @id @default(autoincrement())
+  dataHora      DateTime
+  local         String?
+  assunto       String
+  participantes String?  @db.Text
+  alunoId       Int?
+  encarregadoId Int?
+  agendadaPorId Int
+  criadoEm      DateTime @default(now())
+  actualizadoEm DateTime @updatedAt
+
+  aluno        Aluno?        @relation(fields: [alunoId], references: [id])
+  encarregado  Encarregado?  @relation(fields: [encarregadoId], references: [id])
+  agendadaPor  Utilizador    @relation(fields: [agendadaPorId], references: [id])
+  notificacoes Notificacao[]
+
+  @@index([dataHora])
+  @@index([alunoId])
+  @@index([encarregadoId])
+  @@index([agendadaPorId])
+  @@map("reuniao")
+}
+
+model Notificacao {
+  id           Int             @id @default(autoincrement())
+  utilizadorId Int
+  tipo         TipoNotificacao
+  mensagem     String
+  lembrarEm    DateTime
+  lida         Boolean         @default(false)
+  lidaEm       DateTime?
+  reuniaoId    Int?
+  medidaId     Int?
+  criadoEm     DateTime        @default(now())
+
+  utilizador Utilizador @relation(fields: [utilizadorId], references: [id])
+  reuniao    Reuniao?   @relation(fields: [reuniaoId], references: [id])
+  medida     Medida?    @relation(fields: [medidaId], references: [id])
+
+  @@index([utilizadorId, lida])
+  @@index([reuniaoId])
+  @@index([medidaId])
+  @@map("notificacao")
+}
+
+// ---------- Auditoria ----------
+
+model RegistoAuditoria {
+  id           Int              @id @default(autoincrement())
+  utilizadorId Int
+  accao        AccaoAuditoria
+  entidade     EntidadeAuditada
+  entidadeId   Int
+  dataHora     DateTime         @default(now())
+  detalhes     Json?
+
+  utilizador Utilizador @relation(fields: [utilizadorId], references: [id])
+
+  @@index([utilizadorId])
+  @@index([entidade, entidadeId])
+  @@map("registo_auditoria")
+}
