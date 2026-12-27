@@ -61,29 +61,29 @@ The workflow uses the same repository connection: a run exchanges its GitHub OID
 name: prisma-deploy
 
 on:
-  push:
+    push:
 
 concurrency:
-  group: prisma-deploy-${{ github.ref }}
-  cancel-in-progress: false
+    group: prisma-deploy-${{ github.ref }}
+    cancel-in-progress: false
 
 permissions:
-  contents: read
-  id-token: write
+    contents: read
+    id-token: write
 
 jobs:
-  deploy:
-    if: github.ref_type == 'branch'
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-      - uses: oven-sh/setup-bun@v2
-      - uses: prisma/cloud-deploy-action@v1
-        with:
-          build-command: npm run build
+    deploy:
+        if: github.ref_type == 'branch'
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v4
+            - uses: actions/setup-node@v4
+              with:
+                  node-version: 22
+            - uses: oven-sh/setup-bun@v2
+            - uses: prisma/cloud-deploy-action@v1
+              with:
+                  build-command: npm run build
 ```
 
 - `id-token: write` is required for the OIDC exchange.
@@ -92,16 +92,16 @@ jobs:
 
 Inputs (from `action.yml` in v1.13.1, the first release that reads Composer 0.45.0's version 3 run report; `@v1` points at it):
 
-| Input | Default | Notes |
-|-------|---------|-------|
-| `build-command` | `npm run build` | Composer mode: run verbatim; `none` skips the build. Not used in single-app mode, where the Prisma CLI builds the service |
-| `install-command` | auto | `npm ci` or `bun install --frozen-lockfile` from the lockfile; a Composer module with pnpm or Yarn must set it |
-| `module` | auto | The Composer entry. Empty uses `module.ts` when it exists, else an app in the `deploy` (or `composer`) section of `prisma.config.ts`; a repository with neither deploys in single-app mode |
-| `name` | auto | Single-app mode only: the name to deploy under, else `name` in `package.json`, else the folder name |
-| `environment` | derived | Empty: the default branch is production, other branches become an environment of the same name. `stage` is its deprecated older name |
-| `working-directory` | `.` | For monorepos |
-| `prisma-version` | empty | Composer mode: used only when the repository has no `prisma` dev dependency, and empty then refuses to deploy. Single-app mode: always runs this version, else the newest, except that a repository with a `prisma.config.ts` and its own `prisma` runs its own when this is empty. Set an exact version |
-| `mode` | `deploy` | `destroy` was not verified against the current CLI; try it on a throwaway environment first |
+| Input               | Default         | Notes                                                                                                                                                                                                                                                                                                    |
+| ------------------- | --------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `build-command`     | `npm run build` | Composer mode: run verbatim; `none` skips the build. Not used in single-app mode, where the Prisma CLI builds the service                                                                                                                                                                                |
+| `install-command`   | auto            | `npm ci` or `bun install --frozen-lockfile` from the lockfile; a Composer module with pnpm or Yarn must set it                                                                                                                                                                                           |
+| `module`            | auto            | The Composer entry. Empty uses `module.ts` when it exists, else an app in the `deploy` (or `composer`) section of `prisma.config.ts`; a repository with neither deploys in single-app mode                                                                                                               |
+| `name`              | auto            | Single-app mode only: the name to deploy under, else `name` in `package.json`, else the folder name                                                                                                                                                                                                      |
+| `environment`       | derived         | Empty: the default branch is production, other branches become an environment of the same name. `stage` is its deprecated older name                                                                                                                                                                     |
+| `working-directory` | `.`             | For monorepos                                                                                                                                                                                                                                                                                            |
+| `prisma-version`    | empty           | Composer mode: used only when the repository has no `prisma` dev dependency, and empty then refuses to deploy. Single-app mode: always runs this version, else the newest, except that a repository with a `prisma.config.ts` and its own `prisma` runs its own when this is empty. Set an exact version |
+| `mode`              | `deploy`        | `destroy` was not verified against the current CLI; try it on a throwaway environment first                                                                                                                                                                                                              |
 
 Outputs: `outcome` (`succeeded`, `failed`, `skipped-no-credential`), `url` (root service), `urls` (JSON map of service address to URL), `build-id`, `report-path`. Repositories that are not connected can pass `PRISMA_SERVICE_TOKEN` from a secret in the step's `env`; an explicit token wins over OIDC.
 
