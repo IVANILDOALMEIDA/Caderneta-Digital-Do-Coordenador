@@ -8,6 +8,6 @@ export default defineConfig({
 		seed: "tsx ./src/shared/infra/database/seed.ts",
 	},
 	datasource: {
-		url: env("DIRECT_URL"),
+		url: env("DATABASE_URL"),
 	},
 });
