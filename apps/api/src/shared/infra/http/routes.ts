@@ -1,5 +1,7 @@
-import type { FastifyPluginAsyncZod } from "fastify-type-provider-zod";
+import type { FastifyInstance } from 'fastify'
+import { authRoutes } from '../../../modules/auth/auth.routes'
 
-export const MainRoute: FastifyPluginAsyncZod = async (server) => {
-	server.get("/health", async () => ({ status: "ok" }));
-};
+
+export async function routes(app: FastifyInstance) {
+  app.register(authRoutes, { prefix: '/auth' })
+}
