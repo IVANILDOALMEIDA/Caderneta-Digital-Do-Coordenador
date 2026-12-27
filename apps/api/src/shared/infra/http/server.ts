@@ -10,7 +10,7 @@ import {
 	type ZodTypeProvider,
 } from "fastify-type-provider-zod";
 import { env } from "../config/env.config.js";
-import { MainRoute } from "./routes.js";
+import { routes } from "./routes.js";
 
 const server = fastify({ logger: true }).withTypeProvider<ZodTypeProvider>();
 
@@ -55,7 +55,8 @@ server.register(ScalarApiReference, {
 	},
 });
 
-server.register(MainRoute);
+server.register(routes);
+
 
 async function main() {
 	try {

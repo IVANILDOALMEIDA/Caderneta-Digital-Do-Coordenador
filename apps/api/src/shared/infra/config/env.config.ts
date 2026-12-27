@@ -17,6 +17,8 @@ const envSchema = z.object({
 	DATABASE_URL: z
 		.string({ message: "DATABASE_URL é obrigatória." })
 		.min(1, { message: "DATABASE_URL não pode estar vazia." }),
+	JWT_SECRET: z.string().min(32, 'JWT_SECRET precisa de 32+ caracteres'),
+    JWT_EXPIRES_IN: z.string().default('1d'),
 });
 
 export const env = envSchema.parse(process.env);
