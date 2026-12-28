@@ -1,4 +1,6 @@
 import { db } from "@/shared/infra/database";
+import { CreateTurmaDTO } from "../dto/create-turma.dto";
+import { UpdateTurmaDTO } from "../dto/update-turma.dto";
  
 export class TurmaRepository {
     async findAll() {
