@@ -88,3 +88,13 @@ export const EntidadeAuditada = {
 } as const
 
 export type EntidadeAuditada = (typeof EntidadeAuditada)[keyof typeof EntidadeAuditada]
+
+
+export const MotivoRevogacao = {
+  TERMINO_SESSAO: 'TERMINO_SESSAO',
+  PALAVRA_PASSE_ALTERADA: 'PALAVRA_PASSE_ALTERADA',
+  CONTA_DESACTIVADA: 'CONTA_DESACTIVADA',
+  PERFIL_ALTERADO: 'PERFIL_ALTERADO'
+} as const
+
+export type MotivoRevogacao = (typeof MotivoRevogacao)[keyof typeof MotivoRevogacao]

@@ -9,7 +9,7 @@ declare module '@fastify/jwt' {
   }
 }
 
-export async function authenticate(request: FastifyRequest, reply: FastifyReply) {
+export async function ensureAuthenticated(request: FastifyRequest, reply: FastifyReply) {
   try {
     await request.jwtVerify()
   } catch {

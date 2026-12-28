@@ -1,4 +1,3 @@
-
 generator client {
   provider = "prisma-client"
   output   = "../src/shared/infra/database/generated/prisma"
@@ -67,6 +66,13 @@ enum EntidadeAuditada {
   MEDIDA
 }
 
+enum MotivoRevogacao {
+  TERMINO_SESSAO
+  PALAVRA_PASSE_ALTERADA
+  CONTA_DESACTIVADA
+  PERFIL_ALTERADO
+}
+
 // ---------- Utilizadores ----------
 
 model Utilizador {
@@ -81,6 +87,7 @@ model Utilizador {
   actualizadoEm DateTime @updatedAt
 
   turno                 Turno?                  @relation(fields: [turnoId], references: [id])
+  sessaos               Sessao[]
   ocorrenciasRegistadas Ocorrencia[]
   medidasRegistadas     Medida[]
   alteracoesDeEstado    HistoricoEstadoMedida[]
@@ -91,6 +98,20 @@ model Utilizador {
 
   @@index([turnoId])
   @@map("utilizador")
+}
+
+model Sessao {
+  id              Int              @id @default(autoincrement())
+  tokenHash       String           @unique @map("token_hash")
+  utilizadorId    Int              @map("utilizador_id")
+  expiraEm        DateTime         @map("expira_em") @db.Timestamptz(3)
+  revogadaEm      DateTime?        @map("revogada_em") @db.Timestamptz(3)
+  motivoRevogacao MotivoRevogacao? @map("motivo_revogacao")
+
+  utilizador Utilizador @relation(fields: [utilizadorId], references: [id], onDelete: Cascade)
+
+  @@index([utilizadorId])
+  @@map("sessao")
 }
 
 // ---------- Estrutura escolar ---------- turno, curso, classe, turma e encarregado

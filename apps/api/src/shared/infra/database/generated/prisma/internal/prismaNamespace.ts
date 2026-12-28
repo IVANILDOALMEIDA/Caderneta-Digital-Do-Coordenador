@@ -398,6 +398,7 @@ type FieldRefInputType<Model, FieldType> = Model extends never ? never : FieldRe
 
 export const ModelName = {
   Utilizador: 'Utilizador',
+  Sessao: 'Sessao',
   Turno: 'Turno',
   Curso: 'Curso',
   Classe: 'Classe',
@@ -431,7 +432,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "utilizador" | "turno" | "curso" | "classe" | "turma" | "aluno" | "encarregado" | "alunoEncarregado" | "categoriaOcorrencia" | "ocorrencia" | "ocorrenciaAluno" | "participante" | "tipoMedida" | "medida" | "historicoEstadoMedida" | "contactoEncarregado" | "reuniao" | "notificacao" | "registoAuditoria"
+    modelProps: "utilizador" | "sessao" | "turno" | "curso" | "classe" | "turma" | "aluno" | "encarregado" | "alunoEncarregado" | "categoriaOcorrencia" | "ocorrencia" | "ocorrenciaAluno" | "participante" | "tipoMedida" | "medida" | "historicoEstadoMedida" | "contactoEncarregado" | "reuniao" | "notificacao" | "registoAuditoria"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -506,6 +507,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.UtilizadorCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.UtilizadorCountAggregateOutputType> | number
+        }
+      }
+    }
+    Sessao: {
+      payload: Prisma.$SessaoPayload<ExtArgs>
+      fields: Prisma.SessaoFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SessaoFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SessaoPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SessaoFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SessaoPayload>
+        }
+        findFirst: {
+          args: Prisma.SessaoFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SessaoPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SessaoFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SessaoPayload>
+        }
+        findMany: {
+          args: Prisma.SessaoFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SessaoPayload>[]
+        }
+        create: {
+          args: Prisma.SessaoCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SessaoPayload>
+        }
+        createMany: {
+          args: Prisma.SessaoCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.SessaoCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SessaoPayload>[]
+        }
+        delete: {
+          args: Prisma.SessaoDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SessaoPayload>
+        }
+        update: {
+          args: Prisma.SessaoUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SessaoPayload>
+        }
+        deleteMany: {
+          args: Prisma.SessaoDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SessaoUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.SessaoUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SessaoPayload>[]
+        }
+        upsert: {
+          args: Prisma.SessaoUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SessaoPayload>
+        }
+        aggregate: {
+          args: Prisma.SessaoAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSessao>
+        }
+        groupBy: {
+          args: Prisma.SessaoGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SessaoGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SessaoCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SessaoCountAggregateOutputType> | number
         }
       }
     }
@@ -1895,6 +1970,18 @@ export const UtilizadorScalarFieldEnum = {
 export type UtilizadorScalarFieldEnum = (typeof UtilizadorScalarFieldEnum)[keyof typeof UtilizadorScalarFieldEnum]
 
 
+export const SessaoScalarFieldEnum = {
+  id: 'id',
+  tokenHash: 'tokenHash',
+  utilizadorId: 'utilizadorId',
+  expiraEm: 'expiraEm',
+  revogadaEm: 'revogadaEm',
+  motivoRevogacao: 'motivoRevogacao'
+} as const
+
+export type SessaoScalarFieldEnum = (typeof SessaoScalarFieldEnum)[keyof typeof SessaoScalarFieldEnum]
+
+
 export const TurnoScalarFieldEnum = {
   id: 'id',
   nome: 'nome',
@@ -2229,6 +2316,20 @@ export type ListDateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaM
 
 
 /**
+ * Reference to a field of type 'MotivoRevogacao'
+ */
+export type EnumMotivoRevogacaoFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'MotivoRevogacao'>
+    
+
+
+/**
+ * Reference to a field of type 'MotivoRevogacao[]'
+ */
+export type ListEnumMotivoRevogacaoFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'MotivoRevogacao[]'>
+    
+
+
+/**
  * Reference to a field of type 'Gravidade'
  */
 export type EnumGravidadeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Gravidade'>
@@ -2519,6 +2620,7 @@ export interface PrismaClientOptionsWithAdapter extends PrismaClientBaseOptions 
 export type PrismaClientOptions = PrismaClientOptionsWithAccelerateUrl | PrismaClientOptionsWithAdapter
 export type GlobalOmitConfig = {
   utilizador?: Prisma.UtilizadorOmit
+  sessao?: Prisma.SessaoOmit
   turno?: Prisma.TurnoOmit
   curso?: Prisma.CursoOmit
   classe?: Prisma.ClasseOmit

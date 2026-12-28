@@ -45,6 +45,11 @@ export { Prisma }
  */
 export type Utilizador = Prisma.UtilizadorModel
 /**
+ * Model Sessao
+ * 
+ */
+export type Sessao = Prisma.SessaoModel
+/**
  * Model Turno
  * 
  */

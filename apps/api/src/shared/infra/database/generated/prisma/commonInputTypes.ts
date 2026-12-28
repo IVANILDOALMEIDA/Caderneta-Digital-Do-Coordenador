@@ -161,13 +161,6 @@ export type DateTimeWithAggregatesFilter<$PrismaModel = never> = {
   _max?: Prisma.NestedDateTimeFilter<$PrismaModel>
 }
 
-export type EnumGravidadeFilter<$PrismaModel = never> = {
-  equals?: $Enums.Gravidade | Prisma.EnumGravidadeFieldRefInput<$PrismaModel>
-  in?: $Enums.Gravidade[] | Prisma.ListEnumGravidadeFieldRefInput<$PrismaModel>
-  notIn?: $Enums.Gravidade[] | Prisma.ListEnumGravidadeFieldRefInput<$PrismaModel>
-  not?: Prisma.NestedEnumGravidadeFilter<$PrismaModel> | $Enums.Gravidade
-}
-
 export type DateTimeNullableFilter<$PrismaModel = never> = {
   equals?: Date | string | Prisma.DateTimeFieldRefInput<$PrismaModel> | null
   in?: Date[] | string[] | Prisma.ListDateTimeFieldRefInput<$PrismaModel> | null
@@ -177,6 +170,44 @@ export type DateTimeNullableFilter<$PrismaModel = never> = {
   gt?: Date | string | Prisma.DateTimeFieldRefInput<$PrismaModel>
   gte?: Date | string | Prisma.DateTimeFieldRefInput<$PrismaModel>
   not?: Prisma.NestedDateTimeNullableFilter<$PrismaModel> | Date | string | null
+}
+
+export type EnumMotivoRevogacaoNullableFilter<$PrismaModel = never> = {
+  equals?: $Enums.MotivoRevogacao | Prisma.EnumMotivoRevogacaoFieldRefInput<$PrismaModel> | null
+  in?: $Enums.MotivoRevogacao[] | Prisma.ListEnumMotivoRevogacaoFieldRefInput<$PrismaModel> | null
+  notIn?: $Enums.MotivoRevogacao[] | Prisma.ListEnumMotivoRevogacaoFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedEnumMotivoRevogacaoNullableFilter<$PrismaModel> | $Enums.MotivoRevogacao | null
+}
+
+export type DateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: Date | string | Prisma.DateTimeFieldRefInput<$PrismaModel> | null
+  in?: Date[] | string[] | Prisma.ListDateTimeFieldRefInput<$PrismaModel> | null
+  notIn?: Date[] | string[] | Prisma.ListDateTimeFieldRefInput<$PrismaModel> | null
+  lt?: Date | string | Prisma.DateTimeFieldRefInput<$PrismaModel>
+  lte?: Date | string | Prisma.DateTimeFieldRefInput<$PrismaModel>
+  gt?: Date | string | Prisma.DateTimeFieldRefInput<$PrismaModel>
+  gte?: Date | string | Prisma.DateTimeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedDateTimeNullableWithAggregatesFilter<$PrismaModel> | Date | string | null
+  _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
+  _min?: Prisma.NestedDateTimeNullableFilter<$PrismaModel>
+  _max?: Prisma.NestedDateTimeNullableFilter<$PrismaModel>
+}
+
+export type EnumMotivoRevogacaoNullableWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.MotivoRevogacao | Prisma.EnumMotivoRevogacaoFieldRefInput<$PrismaModel> | null
+  in?: $Enums.MotivoRevogacao[] | Prisma.ListEnumMotivoRevogacaoFieldRefInput<$PrismaModel> | null
+  notIn?: $Enums.MotivoRevogacao[] | Prisma.ListEnumMotivoRevogacaoFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedEnumMotivoRevogacaoNullableWithAggregatesFilter<$PrismaModel> | $Enums.MotivoRevogacao | null
+  _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumMotivoRevogacaoNullableFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumMotivoRevogacaoNullableFilter<$PrismaModel>
+}
+
+export type EnumGravidadeFilter<$PrismaModel = never> = {
+  equals?: $Enums.Gravidade | Prisma.EnumGravidadeFieldRefInput<$PrismaModel>
+  in?: $Enums.Gravidade[] | Prisma.ListEnumGravidadeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.Gravidade[] | Prisma.ListEnumGravidadeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumGravidadeFilter<$PrismaModel> | $Enums.Gravidade
 }
 
 export type StringNullableFilter<$PrismaModel = never> = {
@@ -202,20 +233,6 @@ export type EnumGravidadeWithAggregatesFilter<$PrismaModel = never> = {
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedEnumGravidadeFilter<$PrismaModel>
   _max?: Prisma.NestedEnumGravidadeFilter<$PrismaModel>
-}
-
-export type DateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
-  equals?: Date | string | Prisma.DateTimeFieldRefInput<$PrismaModel> | null
-  in?: Date[] | string[] | Prisma.ListDateTimeFieldRefInput<$PrismaModel> | null
-  notIn?: Date[] | string[] | Prisma.ListDateTimeFieldRefInput<$PrismaModel> | null
-  lt?: Date | string | Prisma.DateTimeFieldRefInput<$PrismaModel>
-  lte?: Date | string | Prisma.DateTimeFieldRefInput<$PrismaModel>
-  gt?: Date | string | Prisma.DateTimeFieldRefInput<$PrismaModel>
-  gte?: Date | string | Prisma.DateTimeFieldRefInput<$PrismaModel>
-  not?: Prisma.NestedDateTimeNullableWithAggregatesFilter<$PrismaModel> | Date | string | null
-  _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
-  _min?: Prisma.NestedDateTimeNullableFilter<$PrismaModel>
-  _max?: Prisma.NestedDateTimeNullableFilter<$PrismaModel>
 }
 
 export type StringNullableWithAggregatesFilter<$PrismaModel = never> = {
@@ -585,13 +602,6 @@ export type NestedDateTimeWithAggregatesFilter<$PrismaModel = never> = {
   _max?: Prisma.NestedDateTimeFilter<$PrismaModel>
 }
 
-export type NestedEnumGravidadeFilter<$PrismaModel = never> = {
-  equals?: $Enums.Gravidade | Prisma.EnumGravidadeFieldRefInput<$PrismaModel>
-  in?: $Enums.Gravidade[] | Prisma.ListEnumGravidadeFieldRefInput<$PrismaModel>
-  notIn?: $Enums.Gravidade[] | Prisma.ListEnumGravidadeFieldRefInput<$PrismaModel>
-  not?: Prisma.NestedEnumGravidadeFilter<$PrismaModel> | $Enums.Gravidade
-}
-
 export type NestedDateTimeNullableFilter<$PrismaModel = never> = {
   equals?: Date | string | Prisma.DateTimeFieldRefInput<$PrismaModel> | null
   in?: Date[] | string[] | Prisma.ListDateTimeFieldRefInput<$PrismaModel> | null
@@ -601,6 +611,44 @@ export type NestedDateTimeNullableFilter<$PrismaModel = never> = {
   gt?: Date | string | Prisma.DateTimeFieldRefInput<$PrismaModel>
   gte?: Date | string | Prisma.DateTimeFieldRefInput<$PrismaModel>
   not?: Prisma.NestedDateTimeNullableFilter<$PrismaModel> | Date | string | null
+}
+
+export type NestedEnumMotivoRevogacaoNullableFilter<$PrismaModel = never> = {
+  equals?: $Enums.MotivoRevogacao | Prisma.EnumMotivoRevogacaoFieldRefInput<$PrismaModel> | null
+  in?: $Enums.MotivoRevogacao[] | Prisma.ListEnumMotivoRevogacaoFieldRefInput<$PrismaModel> | null
+  notIn?: $Enums.MotivoRevogacao[] | Prisma.ListEnumMotivoRevogacaoFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedEnumMotivoRevogacaoNullableFilter<$PrismaModel> | $Enums.MotivoRevogacao | null
+}
+
+export type NestedDateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: Date | string | Prisma.DateTimeFieldRefInput<$PrismaModel> | null
+  in?: Date[] | string[] | Prisma.ListDateTimeFieldRefInput<$PrismaModel> | null
+  notIn?: Date[] | string[] | Prisma.ListDateTimeFieldRefInput<$PrismaModel> | null
+  lt?: Date | string | Prisma.DateTimeFieldRefInput<$PrismaModel>
+  lte?: Date | string | Prisma.DateTimeFieldRefInput<$PrismaModel>
+  gt?: Date | string | Prisma.DateTimeFieldRefInput<$PrismaModel>
+  gte?: Date | string | Prisma.DateTimeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedDateTimeNullableWithAggregatesFilter<$PrismaModel> | Date | string | null
+  _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
+  _min?: Prisma.NestedDateTimeNullableFilter<$PrismaModel>
+  _max?: Prisma.NestedDateTimeNullableFilter<$PrismaModel>
+}
+
+export type NestedEnumMotivoRevogacaoNullableWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.MotivoRevogacao | Prisma.EnumMotivoRevogacaoFieldRefInput<$PrismaModel> | null
+  in?: $Enums.MotivoRevogacao[] | Prisma.ListEnumMotivoRevogacaoFieldRefInput<$PrismaModel> | null
+  notIn?: $Enums.MotivoRevogacao[] | Prisma.ListEnumMotivoRevogacaoFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedEnumMotivoRevogacaoNullableWithAggregatesFilter<$PrismaModel> | $Enums.MotivoRevogacao | null
+  _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumMotivoRevogacaoNullableFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumMotivoRevogacaoNullableFilter<$PrismaModel>
+}
+
+export type NestedEnumGravidadeFilter<$PrismaModel = never> = {
+  equals?: $Enums.Gravidade | Prisma.EnumGravidadeFieldRefInput<$PrismaModel>
+  in?: $Enums.Gravidade[] | Prisma.ListEnumGravidadeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.Gravidade[] | Prisma.ListEnumGravidadeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumGravidadeFilter<$PrismaModel> | $Enums.Gravidade
 }
 
 export type NestedStringNullableFilter<$PrismaModel = never> = {
@@ -625,20 +673,6 @@ export type NestedEnumGravidadeWithAggregatesFilter<$PrismaModel = never> = {
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedEnumGravidadeFilter<$PrismaModel>
   _max?: Prisma.NestedEnumGravidadeFilter<$PrismaModel>
-}
-
-export type NestedDateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
-  equals?: Date | string | Prisma.DateTimeFieldRefInput<$PrismaModel> | null
-  in?: Date[] | string[] | Prisma.ListDateTimeFieldRefInput<$PrismaModel> | null
-  notIn?: Date[] | string[] | Prisma.ListDateTimeFieldRefInput<$PrismaModel> | null
-  lt?: Date | string | Prisma.DateTimeFieldRefInput<$PrismaModel>
-  lte?: Date | string | Prisma.DateTimeFieldRefInput<$PrismaModel>
-  gt?: Date | string | Prisma.DateTimeFieldRefInput<$PrismaModel>
-  gte?: Date | string | Prisma.DateTimeFieldRefInput<$PrismaModel>
-  not?: Prisma.NestedDateTimeNullableWithAggregatesFilter<$PrismaModel> | Date | string | null
-  _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
-  _min?: Prisma.NestedDateTimeNullableFilter<$PrismaModel>
-  _max?: Prisma.NestedDateTimeNullableFilter<$PrismaModel>
 }
 
 export type NestedStringNullableWithAggregatesFilter<$PrismaModel = never> = {
