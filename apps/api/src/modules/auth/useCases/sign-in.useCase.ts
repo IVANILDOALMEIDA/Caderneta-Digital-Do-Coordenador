@@ -1,7 +1,14 @@
 import argon2 from "argon2";
+import crypto from "node:crypto";
 import { Either, left, right } from "@/shared/kernel/errors/either";
+import { SignInRepository } from "../repositories/sign-in.repository";
+import { SignInDTO } from "../dto/sign-in.dto";
+import { InvalidCredentialsError } from "@/shared/kernel/errors/defaults";
+import { Utilizador } from "@/shared/infra/database";
 interface SignInResponse {
-
+	refreshToken: string;
+	sessionId: number;
+	user: Omit<Utilizador, "passwordHash">
 }
 
 export class SignInUseCase {
@@ -20,7 +27,7 @@ export class SignInUseCase {
 		if (
 			!user ||
 			!passwordMatch ||
-			!user.active
+			!user.activo
 		) {
 			return left(new InvalidCredentialsError("Credenciais inválidas."));
 		}
@@ -38,14 +45,16 @@ export class SignInUseCase {
 			expiresAt,
 		});
 
-        return rigth({
+        return right({
             refreshToken: rawRefreshToken,
             sessionId: result.id,
             user: {
-                id: user.id,
-                name: user.name,
-            }
+				...user,
+				passwordHash: undefined
+			}
 
         })
     }
 }
+
+export const signInUseCase = new SignInUseCase(new SignInRepository())

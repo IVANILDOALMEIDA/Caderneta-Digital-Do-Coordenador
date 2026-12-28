@@ -1,4 +1,4 @@
-import { db } from "@/shared/infra/database"
+import { db, MotivoRevogacao } from "@/shared/infra/database"
 
 export class SignOutRepository {
     async revokeSession(sessionId: number, rasao: MotivoRevogacao) {

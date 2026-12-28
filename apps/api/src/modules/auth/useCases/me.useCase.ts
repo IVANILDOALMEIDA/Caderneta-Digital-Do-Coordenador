@@ -1,12 +1,13 @@
 import { AccountNotFoundError } from "@/shared/kernel/errors/defaults";
 import { Either, left, right } from "@/shared/kernel/errors/either";
-import { MeRepository, meRepository } from "../repositories/me.repository";
+import { MeRepository } from "../repositories/me.repository";
+import { Utilizador } from "@/shared/infra/database";
 
 export class MeUseCase {
     constructor(private readonly repository: MeRepository) {}
     async execute(
-		userId: string,
-	): Promise<Either<AccountNotFoundError, MeResponse>> {
+		userId: number,
+	): Promise<Either<AccountNotFoundError, Omit<Utilizador, "passwordHash">>> {
 		const user = await this.repository.findUserById(userId);
 
 		if (!user) {
@@ -17,4 +18,4 @@ export class MeUseCase {
 	}
 }
 
-export const meUseCase = new MeUseCase(meRepository);
+export const meUseCase = new MeUseCase(new MeRepository());

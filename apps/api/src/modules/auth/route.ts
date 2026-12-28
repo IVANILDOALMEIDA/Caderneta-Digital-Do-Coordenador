@@ -3,6 +3,7 @@ import { SignInController } from "./controllers/sign-in.controller"
 import { SignOutController } from "./controllers/sign-out.controller"
 import { MeController } from "./controllers/me.controller"
 import { ensureAuthenticated } from "@/shared/infra/http/middlewares/ensure-authenticated";
+import { signInSchema } from "./dto/sign-in.dto";
 
 export const AuthRoute: FastifyPluginAsyncZod = async (server) => {
     server.post(

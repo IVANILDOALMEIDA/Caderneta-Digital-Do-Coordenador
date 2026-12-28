@@ -2,18 +2,14 @@ import { FastifyReply, FastifyRequest } from "fastify";
 import { signOutUseCase } from "../useCases/sign-out.useCase"
 
 export const SignOutController = async (request: FastifyRequest, reply: FastifyReply) => {
-    const fieldParams = request.user;
-	const requireFields = ["sid"] as const;
-	const missingField = requireFields.find((field) => !fieldParams[field]);
+	const sessionId = request.user.sid;
 
-	if (missingField) {
+	if (sessionId) {
 		return reply.status(400).send({
 			message: "Erro de validação nos dados da requisição",
-			issues: `O campo '${missingField}' é obrigatório.`,
+			issues: `O campo 'sessionId' é obrigatório.`,
 		});
 	}
-
-	const sessionId = fieldParams.sid;
 
 	const result = await signOutUseCase.execute(sessionId);
 
