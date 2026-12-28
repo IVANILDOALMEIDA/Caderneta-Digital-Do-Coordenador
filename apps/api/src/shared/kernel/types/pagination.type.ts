@@ -18,8 +18,8 @@ export interface Pagination<TData> {
 }
 
 export const paginationParamsSchema = z.object({
-	page: z.coerce.number().positive().optional(),
-	limit: z.coerce.number().positive().optional(),
+	page: z.coerce.number().int().positive().optional(),
+	limit: z.coerce.number().int().positive().max(100).optional(),
 });
 
 export type PaginationParams = z.infer<typeof paginationParamsSchema>;

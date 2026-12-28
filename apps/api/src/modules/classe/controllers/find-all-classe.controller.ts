@@ -1,21 +1,27 @@
 import { FastifyReply, FastifyRequest } from "fastify";
 import { findAllClasseUseCase } from "../useCases/find-all-classe.useCase";
+import { PaginationParams, paginationParamsSchema } from "@/shared/kernel/types/pagination.type";
 
 export const FindAllClasseController = async (
-	_request: FastifyRequest,
+	request: FastifyRequest<{ Querystring: PaginationParams }>,
 	reply: FastifyReply,
 ) => {
-    // const parsedQueries = baseClasseParamSchema.safeParse(request.params);
+    const parsedQueries = paginationParamsSchema.safeParse(request.query);
 
-	// if (!parsedQueries.success) {
-	// 	return reply.status(400).type("application/problem+json").send({
-	// 		message: "Parâmetros de consulta inválidos",
-	// 		issues: parsedQueries.error.issues,
-	// 	});
-	// }
+	if (!parsedQueries.success) {
+		return reply.status(400).type("application/problem+json").send({
+			message: "Parâmetros de consulta inválidos",
+			issues: parsedQueries.error.issues,
+		});
+	}
 
-	// const classeId = parsedQueries.data.id;
-	const result = await findAllClasseUseCase.execute();
+	const path = request.url.split("?")[0];
+
+	const result = await findAllClasseUseCase.execute({
+		page: parsedQueries.data.page,
+		limit: parsedQueries.data.limit,
+		path,
+	});
 
 	if (result.isLeft()) {
 		return reply

@@ -9,6 +9,7 @@ import { CreateClasseController } from "./controllers/create-classe.controller";
 import { UpdateClasseController } from "./controllers/update-classe.controller";
 import { DeleteClasseController } from "./controllers/delete-classe.controller";
 import { RestoreClasseController } from "./controllers/restore-classe.controller";
+import { paginationParamsSchema } from "@/shared/kernel/types/pagination.type";
 
 export const ClasseRoute: FastifyPluginAsyncZod = async (server) => {
     server.get(
@@ -20,7 +21,7 @@ export const ClasseRoute: FastifyPluginAsyncZod = async (server) => {
 				description:
 					"Retorna os classes com suporte a paginação.",
 				security: [{ bearerAuth: [] }],
-                // querystring: paginationParamsSchema,
+                querystring: paginationParamsSchema,
 			},
 			preHandler: ensureAuthenticated,
 		},
