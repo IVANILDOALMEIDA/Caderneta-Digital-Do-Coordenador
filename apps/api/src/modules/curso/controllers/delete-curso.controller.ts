@@ -1,11 +1,12 @@
 import { FastifyReply, FastifyRequest } from "fastify";
-import { findOneCursoUseCase } from "../useCases/find-one-curso.useCase";
+import { deleteCursoUseCase } from "../useCases/delete-curso.useCase";
+import { BaseCursoParamDTO, baseCursoParamSchema } from "../dto/metadate.dto";
 
-export const FindOneCursoController = async (
+export const DeleteCursoController = async (
 	request: FastifyRequest<{ Params: BaseCursoParamDTO }>,
 	reply: FastifyReply,
 ) => {
-    const parsedParams = baseCursoParamSchema.safeParse(request.params);
+   const parsedParams = baseCursoParamSchema.safeParse(request.params);
 
 	if (!parsedParams.success) {
 		return reply.status(400).type("application/problem+json").send({
@@ -14,8 +15,7 @@ export const FindOneCursoController = async (
 		});
 	}
 
-	const cursoId = parsedParams.data.id;
-	const result = await findOneCursoUseCase.execute(cursoId);
+	const result = await deleteCursoUseCase.execute(parsedParams.data.id);
 
 	if (result.isLeft()) {
 		return reply
@@ -25,7 +25,6 @@ export const FindOneCursoController = async (
 	}
 
 	return reply.send({
-		message: "Curso listado com sucesso.",
-		data: result.value,
+		message: "Curso apagado com sucesso."
 	});
 };

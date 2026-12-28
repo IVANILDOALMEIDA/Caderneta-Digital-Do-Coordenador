@@ -1,8 +1,12 @@
 import type { FastifyPluginAsyncZod } from "fastify-type-provider-zod";
 import { ensureAuthenticated } from "@/shared/infra/http/middlewares/ensure-authenticated";
 import { FindAllCursoController } from "./controllers/find-all-curso.controller";
+import { paginationParamsSchema } from "@/shared/kernel/types/pagination.type";
+import { baseCursoParamSchema } from "./dto/metadate.dto";
 import { FindOneCursoController } from "./controllers/find-one-curso.controller";
+import { createCursoSchema } from "./dto/create-curso.dto";
 import { CreateCursoController } from "./controllers/create-curso.controller";
+import { updateCursoSchema } from "./dto/update-curso.dto";
 import { UpdateCursoController } from "./controllers/update-curso.controller";
 import { DeleteCursoController } from "./controllers/delete-curso.controller";
 import { RestoreCursoController } from "./controllers/restore-curso.controller";
@@ -17,7 +21,7 @@ export const CursoRoute: FastifyPluginAsyncZod = async (server) => {
 				description:
 					"Retorna os cursos com suporte a paginação.",
 				security: [{ bearerAuth: [] }],
-                // querystring: paginationParamsSchema,
+                querystring: paginationParamsSchema,
 			},
 			preHandler: ensureAuthenticated,
 		},
