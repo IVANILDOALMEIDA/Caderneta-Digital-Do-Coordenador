@@ -1,13 +1,17 @@
 import { FastifyReply, FastifyRequest } from "fastify";
-import { signOutUseCase } from "../useCases/sign-out.useCase"
+import { signOutUseCase } from "../useCases/sign-out.useCase";
 
-export const SignOutController = async (request: FastifyRequest, reply: FastifyReply) => {
-	const sessionId = request.user.sid;
+export const SignOutController = async (
+	request: FastifyRequest,
+	reply: FastifyReply,
+) => {
+	const rawSessionId = request.user?.sid;
+	const sessionId = Number(rawSessionId);
 
-	if (sessionId) {
+	if (!rawSessionId || !Number.isInteger(sessionId) || sessionId <= 0) {
 		return reply.status(400).send({
 			message: "Erro de validação nos dados da requisição",
-			issues: `O campo 'sessionId' é obrigatório.`,
+			issues: "O campo 'sessionId' é obrigatório.",
 		});
 	}
 
@@ -19,5 +23,5 @@ export const SignOutController = async (request: FastifyRequest, reply: FastifyR
 			.send({ message: result.value.message });
 	}
 
-	reply.code(204).send({ message: "Logout realizado com sucesso." });
-}
+	return reply.status(204).send();
+};
