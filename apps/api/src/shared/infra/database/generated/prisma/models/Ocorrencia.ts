@@ -717,10 +717,6 @@ export type EnumGravidadeFieldUpdateOperationsInput = {
   set?: $Enums.Gravidade
 }
 
-export type NullableDateTimeFieldUpdateOperationsInput = {
-  set?: Date | string | null
-}
-
 export type NullableStringFieldUpdateOperationsInput = {
   set?: string | null
 }

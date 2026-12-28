@@ -7,3 +7,5 @@ allowBuilds:
   sharp: true
   prisma: true
   "@prisma/engines": true
+  argon2: false
+  bcrypt: false

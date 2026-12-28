@@ -52,6 +52,7 @@ export const AnyNull = runtime.AnyNull
 
 export const ModelName = {
   Utilizador: 'Utilizador',
+  Sessao: 'Sessao',
   Turno: 'Turno',
   Curso: 'Curso',
   Classe: 'Classe',
@@ -101,6 +102,18 @@ export const UtilizadorScalarFieldEnum = {
 } as const
 
 export type UtilizadorScalarFieldEnum = (typeof UtilizadorScalarFieldEnum)[keyof typeof UtilizadorScalarFieldEnum]
+
+
+export const SessaoScalarFieldEnum = {
+  id: 'id',
+  tokenHash: 'tokenHash',
+  utilizadorId: 'utilizadorId',
+  expiraEm: 'expiraEm',
+  revogadaEm: 'revogadaEm',
+  motivoRevogacao: 'motivoRevogacao'
+} as const
+
+export type SessaoScalarFieldEnum = (typeof SessaoScalarFieldEnum)[keyof typeof SessaoScalarFieldEnum]
 
 
 export const TurnoScalarFieldEnum = {

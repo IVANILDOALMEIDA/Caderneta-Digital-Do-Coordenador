@@ -1,6 +1,6 @@
 import "tsconfig-paths/register";
 import ScalarApiReference from "@scalar/fastify-api-reference";
-import fastify from "fastify";
+import fastify, { FastifyServerOptions } from "fastify";
 import fastifyCors from "@fastify/cors";
 import fastifySwagger from "@fastify/swagger";
 import {
@@ -11,8 +11,39 @@ import {
 } from "fastify-type-provider-zod";
 import { env } from "../config/env.config.js";
 import { routes } from "./routes.js";
+import fastifyJwt from "@fastify/jwt";
 
-const server = fastify({ logger: true }).withTypeProvider<ZodTypeProvider>();
+const getLoggerConfig = (): FastifyServerOptions["logger"] => {
+	if (env.NODE_ENV === "test") return false;
+
+	if (env.NODE_ENV === "development") {
+		return {
+			level: "debug",
+			transport: {
+				target: "pino-pretty",
+				options: {
+					translateTime: "HH:MM:ss Z",
+					ignore: "pid,hostname",
+				},
+			},
+		};
+	}
+
+	return {
+		level: "info",
+		transport: {
+			target: "pino/file",
+			options: {
+				destination: "./logs/app.log",
+				mkdir: true,
+			},
+		},
+	};
+};
+
+export const server = fastify({
+	logger: getLoggerConfig(),
+}).withTypeProvider<ZodTypeProvider>();
 
 server.setSerializerCompiler(serializerCompiler);
 server.setValidatorCompiler(validatorCompiler);
@@ -21,6 +52,10 @@ server.register(fastifyCors, {
 	origin: true,
 	methods: [`GET`, `POST`, `DELETE`, `PUT`, `PATCH`],
 	allowedHeaders: [`Content-Type`, `Authorization`],
+});
+
+server.register(fastifyJwt, {
+	secret: env.JWT_SECRET, // ajuste para a chave do seu env.config
 });
 
 server.register(fastifySwagger, {

@@ -253,6 +253,7 @@ export type UtilizadorWhereInput = {
   criadoEm?: Prisma.DateTimeFilter<"Utilizador"> | Date | string
   actualizadoEm?: Prisma.DateTimeFilter<"Utilizador"> | Date | string
   turno?: Prisma.XOR<Prisma.TurnoNullableScalarRelationFilter, Prisma.TurnoWhereInput> | null
+  sessaos?: Prisma.SessaoListRelationFilter
   ocorrenciasRegistadas?: Prisma.OcorrenciaListRelationFilter
   medidasRegistadas?: Prisma.MedidaListRelationFilter
   alteracoesDeEstado?: Prisma.HistoricoEstadoMedidaListRelationFilter
@@ -273,6 +274,7 @@ export type UtilizadorOrderByWithRelationInput = {
   criadoEm?: Prisma.SortOrder
   actualizadoEm?: Prisma.SortOrder
   turno?: Prisma.TurnoOrderByWithRelationInput
+  sessaos?: Prisma.SessaoOrderByRelationAggregateInput
   ocorrenciasRegistadas?: Prisma.OcorrenciaOrderByRelationAggregateInput
   medidasRegistadas?: Prisma.MedidaOrderByRelationAggregateInput
   alteracoesDeEstado?: Prisma.HistoricoEstadoMedidaOrderByRelationAggregateInput
@@ -296,6 +298,7 @@ export type UtilizadorWhereUniqueInput = Prisma.AtLeast<{
   criadoEm?: Prisma.DateTimeFilter<"Utilizador"> | Date | string
   actualizadoEm?: Prisma.DateTimeFilter<"Utilizador"> | Date | string
   turno?: Prisma.XOR<Prisma.TurnoNullableScalarRelationFilter, Prisma.TurnoWhereInput> | null
+  sessaos?: Prisma.SessaoListRelationFilter
   ocorrenciasRegistadas?: Prisma.OcorrenciaListRelationFilter
   medidasRegistadas?: Prisma.MedidaListRelationFilter
   alteracoesDeEstado?: Prisma.HistoricoEstadoMedidaListRelationFilter
@@ -346,6 +349,7 @@ export type UtilizadorCreateInput = {
   criadoEm?: Date | string
   actualizadoEm?: Date | string
   turno?: Prisma.TurnoCreateNestedOneWithoutUtilizadoresInput
+  sessaos?: Prisma.SessaoCreateNestedManyWithoutUtilizadorInput
   ocorrenciasRegistadas?: Prisma.OcorrenciaCreateNestedManyWithoutRegistadaPorInput
   medidasRegistadas?: Prisma.MedidaCreateNestedManyWithoutRegistadaPorInput
   alteracoesDeEstado?: Prisma.HistoricoEstadoMedidaCreateNestedManyWithoutAlteradoPorInput
@@ -365,6 +369,7 @@ export type UtilizadorUncheckedCreateInput = {
   turnoId?: number | null
   criadoEm?: Date | string
   actualizadoEm?: Date | string
+  sessaos?: Prisma.SessaoUncheckedCreateNestedManyWithoutUtilizadorInput
   ocorrenciasRegistadas?: Prisma.OcorrenciaUncheckedCreateNestedManyWithoutRegistadaPorInput
   medidasRegistadas?: Prisma.MedidaUncheckedCreateNestedManyWithoutRegistadaPorInput
   alteracoesDeEstado?: Prisma.HistoricoEstadoMedidaUncheckedCreateNestedManyWithoutAlteradoPorInput
@@ -383,6 +388,7 @@ export type UtilizadorUpdateInput = {
   criadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   actualizadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   turno?: Prisma.TurnoUpdateOneWithoutUtilizadoresNestedInput
+  sessaos?: Prisma.SessaoUpdateManyWithoutUtilizadorNestedInput
   ocorrenciasRegistadas?: Prisma.OcorrenciaUpdateManyWithoutRegistadaPorNestedInput
   medidasRegistadas?: Prisma.MedidaUpdateManyWithoutRegistadaPorNestedInput
   alteracoesDeEstado?: Prisma.HistoricoEstadoMedidaUpdateManyWithoutAlteradoPorNestedInput
@@ -402,6 +408,7 @@ export type UtilizadorUncheckedUpdateInput = {
   turnoId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   criadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   actualizadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessaos?: Prisma.SessaoUncheckedUpdateManyWithoutUtilizadorNestedInput
   ocorrenciasRegistadas?: Prisma.OcorrenciaUncheckedUpdateManyWithoutRegistadaPorNestedInput
   medidasRegistadas?: Prisma.MedidaUncheckedUpdateManyWithoutRegistadaPorNestedInput
   alteracoesDeEstado?: Prisma.HistoricoEstadoMedidaUncheckedUpdateManyWithoutAlteradoPorNestedInput
@@ -491,6 +498,11 @@ export type UtilizadorSumOrderByAggregateInput = {
   turnoId?: Prisma.SortOrder
 }
 
+export type UtilizadorScalarRelationFilter = {
+  is?: Prisma.UtilizadorWhereInput
+  isNot?: Prisma.UtilizadorWhereInput
+}
+
 export type UtilizadorListRelationFilter = {
   every?: Prisma.UtilizadorWhereInput
   some?: Prisma.UtilizadorWhereInput
@@ -499,11 +511,6 @@ export type UtilizadorListRelationFilter = {
 
 export type UtilizadorOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
-}
-
-export type UtilizadorScalarRelationFilter = {
-  is?: Prisma.UtilizadorWhereInput
-  isNot?: Prisma.UtilizadorWhereInput
 }
 
 export type StringFieldUpdateOperationsInput = {
@@ -536,6 +543,20 @@ export type NullableIntFieldUpdateOperationsInput = {
   decrement?: number
   multiply?: number
   divide?: number
+}
+
+export type UtilizadorCreateNestedOneWithoutSessaosInput = {
+  create?: Prisma.XOR<Prisma.UtilizadorCreateWithoutSessaosInput, Prisma.UtilizadorUncheckedCreateWithoutSessaosInput>
+  connectOrCreate?: Prisma.UtilizadorCreateOrConnectWithoutSessaosInput
+  connect?: Prisma.UtilizadorWhereUniqueInput
+}
+
+export type UtilizadorUpdateOneRequiredWithoutSessaosNestedInput = {
+  create?: Prisma.XOR<Prisma.UtilizadorCreateWithoutSessaosInput, Prisma.UtilizadorUncheckedCreateWithoutSessaosInput>
+  connectOrCreate?: Prisma.UtilizadorCreateOrConnectWithoutSessaosInput
+  upsert?: Prisma.UtilizadorUpsertWithoutSessaosInput
+  connect?: Prisma.UtilizadorWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UtilizadorUpdateToOneWithWhereWithoutSessaosInput, Prisma.UtilizadorUpdateWithoutSessaosInput>, Prisma.UtilizadorUncheckedUpdateWithoutSessaosInput>
 }
 
 export type UtilizadorCreateNestedManyWithoutTurnoInput = {
@@ -678,6 +699,96 @@ export type UtilizadorUpdateOneRequiredWithoutAuditoriaNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UtilizadorUpdateToOneWithWhereWithoutAuditoriaInput, Prisma.UtilizadorUpdateWithoutAuditoriaInput>, Prisma.UtilizadorUncheckedUpdateWithoutAuditoriaInput>
 }
 
+export type UtilizadorCreateWithoutSessaosInput = {
+  nome: string
+  identificador: string
+  passwordHash: string
+  perfil: $Enums.Perfil
+  activo?: boolean
+  criadoEm?: Date | string
+  actualizadoEm?: Date | string
+  turno?: Prisma.TurnoCreateNestedOneWithoutUtilizadoresInput
+  ocorrenciasRegistadas?: Prisma.OcorrenciaCreateNestedManyWithoutRegistadaPorInput
+  medidasRegistadas?: Prisma.MedidaCreateNestedManyWithoutRegistadaPorInput
+  alteracoesDeEstado?: Prisma.HistoricoEstadoMedidaCreateNestedManyWithoutAlteradoPorInput
+  contactosRegistados?: Prisma.ContactoEncarregadoCreateNestedManyWithoutRegistadoPorInput
+  reunioesAgendadas?: Prisma.ReuniaoCreateNestedManyWithoutAgendadaPorInput
+  notificacoes?: Prisma.NotificacaoCreateNestedManyWithoutUtilizadorInput
+  auditoria?: Prisma.RegistoAuditoriaCreateNestedManyWithoutUtilizadorInput
+}
+
+export type UtilizadorUncheckedCreateWithoutSessaosInput = {
+  id?: number
+  nome: string
+  identificador: string
+  passwordHash: string
+  perfil: $Enums.Perfil
+  activo?: boolean
+  turnoId?: number | null
+  criadoEm?: Date | string
+  actualizadoEm?: Date | string
+  ocorrenciasRegistadas?: Prisma.OcorrenciaUncheckedCreateNestedManyWithoutRegistadaPorInput
+  medidasRegistadas?: Prisma.MedidaUncheckedCreateNestedManyWithoutRegistadaPorInput
+  alteracoesDeEstado?: Prisma.HistoricoEstadoMedidaUncheckedCreateNestedManyWithoutAlteradoPorInput
+  contactosRegistados?: Prisma.ContactoEncarregadoUncheckedCreateNestedManyWithoutRegistadoPorInput
+  reunioesAgendadas?: Prisma.ReuniaoUncheckedCreateNestedManyWithoutAgendadaPorInput
+  notificacoes?: Prisma.NotificacaoUncheckedCreateNestedManyWithoutUtilizadorInput
+  auditoria?: Prisma.RegistoAuditoriaUncheckedCreateNestedManyWithoutUtilizadorInput
+}
+
+export type UtilizadorCreateOrConnectWithoutSessaosInput = {
+  where: Prisma.UtilizadorWhereUniqueInput
+  create: Prisma.XOR<Prisma.UtilizadorCreateWithoutSessaosInput, Prisma.UtilizadorUncheckedCreateWithoutSessaosInput>
+}
+
+export type UtilizadorUpsertWithoutSessaosInput = {
+  update: Prisma.XOR<Prisma.UtilizadorUpdateWithoutSessaosInput, Prisma.UtilizadorUncheckedUpdateWithoutSessaosInput>
+  create: Prisma.XOR<Prisma.UtilizadorCreateWithoutSessaosInput, Prisma.UtilizadorUncheckedCreateWithoutSessaosInput>
+  where?: Prisma.UtilizadorWhereInput
+}
+
+export type UtilizadorUpdateToOneWithWhereWithoutSessaosInput = {
+  where?: Prisma.UtilizadorWhereInput
+  data: Prisma.XOR<Prisma.UtilizadorUpdateWithoutSessaosInput, Prisma.UtilizadorUncheckedUpdateWithoutSessaosInput>
+}
+
+export type UtilizadorUpdateWithoutSessaosInput = {
+  nome?: Prisma.StringFieldUpdateOperationsInput | string
+  identificador?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  perfil?: Prisma.EnumPerfilFieldUpdateOperationsInput | $Enums.Perfil
+  activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  criadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  actualizadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  turno?: Prisma.TurnoUpdateOneWithoutUtilizadoresNestedInput
+  ocorrenciasRegistadas?: Prisma.OcorrenciaUpdateManyWithoutRegistadaPorNestedInput
+  medidasRegistadas?: Prisma.MedidaUpdateManyWithoutRegistadaPorNestedInput
+  alteracoesDeEstado?: Prisma.HistoricoEstadoMedidaUpdateManyWithoutAlteradoPorNestedInput
+  contactosRegistados?: Prisma.ContactoEncarregadoUpdateManyWithoutRegistadoPorNestedInput
+  reunioesAgendadas?: Prisma.ReuniaoUpdateManyWithoutAgendadaPorNestedInput
+  notificacoes?: Prisma.NotificacaoUpdateManyWithoutUtilizadorNestedInput
+  auditoria?: Prisma.RegistoAuditoriaUpdateManyWithoutUtilizadorNestedInput
+}
+
+export type UtilizadorUncheckedUpdateWithoutSessaosInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  nome?: Prisma.StringFieldUpdateOperationsInput | string
+  identificador?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  perfil?: Prisma.EnumPerfilFieldUpdateOperationsInput | $Enums.Perfil
+  activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  turnoId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  criadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  actualizadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  ocorrenciasRegistadas?: Prisma.OcorrenciaUncheckedUpdateManyWithoutRegistadaPorNestedInput
+  medidasRegistadas?: Prisma.MedidaUncheckedUpdateManyWithoutRegistadaPorNestedInput
+  alteracoesDeEstado?: Prisma.HistoricoEstadoMedidaUncheckedUpdateManyWithoutAlteradoPorNestedInput
+  contactosRegistados?: Prisma.ContactoEncarregadoUncheckedUpdateManyWithoutRegistadoPorNestedInput
+  reunioesAgendadas?: Prisma.ReuniaoUncheckedUpdateManyWithoutAgendadaPorNestedInput
+  notificacoes?: Prisma.NotificacaoUncheckedUpdateManyWithoutUtilizadorNestedInput
+  auditoria?: Prisma.RegistoAuditoriaUncheckedUpdateManyWithoutUtilizadorNestedInput
+}
+
 export type UtilizadorCreateWithoutTurnoInput = {
   nome: string
   identificador: string
@@ -686,6 +797,7 @@ export type UtilizadorCreateWithoutTurnoInput = {
   activo?: boolean
   criadoEm?: Date | string
   actualizadoEm?: Date | string
+  sessaos?: Prisma.SessaoCreateNestedManyWithoutUtilizadorInput
   ocorrenciasRegistadas?: Prisma.OcorrenciaCreateNestedManyWithoutRegistadaPorInput
   medidasRegistadas?: Prisma.MedidaCreateNestedManyWithoutRegistadaPorInput
   alteracoesDeEstado?: Prisma.HistoricoEstadoMedidaCreateNestedManyWithoutAlteradoPorInput
@@ -704,6 +816,7 @@ export type UtilizadorUncheckedCreateWithoutTurnoInput = {
   activo?: boolean
   criadoEm?: Date | string
   actualizadoEm?: Date | string
+  sessaos?: Prisma.SessaoUncheckedCreateNestedManyWithoutUtilizadorInput
   ocorrenciasRegistadas?: Prisma.OcorrenciaUncheckedCreateNestedManyWithoutRegistadaPorInput
   medidasRegistadas?: Prisma.MedidaUncheckedCreateNestedManyWithoutRegistadaPorInput
   alteracoesDeEstado?: Prisma.HistoricoEstadoMedidaUncheckedCreateNestedManyWithoutAlteradoPorInput
@@ -763,6 +876,7 @@ export type UtilizadorCreateWithoutOcorrenciasRegistadasInput = {
   criadoEm?: Date | string
   actualizadoEm?: Date | string
   turno?: Prisma.TurnoCreateNestedOneWithoutUtilizadoresInput
+  sessaos?: Prisma.SessaoCreateNestedManyWithoutUtilizadorInput
   medidasRegistadas?: Prisma.MedidaCreateNestedManyWithoutRegistadaPorInput
   alteracoesDeEstado?: Prisma.HistoricoEstadoMedidaCreateNestedManyWithoutAlteradoPorInput
   contactosRegistados?: Prisma.ContactoEncarregadoCreateNestedManyWithoutRegistadoPorInput
@@ -781,6 +895,7 @@ export type UtilizadorUncheckedCreateWithoutOcorrenciasRegistadasInput = {
   turnoId?: number | null
   criadoEm?: Date | string
   actualizadoEm?: Date | string
+  sessaos?: Prisma.SessaoUncheckedCreateNestedManyWithoutUtilizadorInput
   medidasRegistadas?: Prisma.MedidaUncheckedCreateNestedManyWithoutRegistadaPorInput
   alteracoesDeEstado?: Prisma.HistoricoEstadoMedidaUncheckedCreateNestedManyWithoutAlteradoPorInput
   contactosRegistados?: Prisma.ContactoEncarregadoUncheckedCreateNestedManyWithoutRegistadoPorInput
@@ -814,6 +929,7 @@ export type UtilizadorUpdateWithoutOcorrenciasRegistadasInput = {
   criadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   actualizadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   turno?: Prisma.TurnoUpdateOneWithoutUtilizadoresNestedInput
+  sessaos?: Prisma.SessaoUpdateManyWithoutUtilizadorNestedInput
   medidasRegistadas?: Prisma.MedidaUpdateManyWithoutRegistadaPorNestedInput
   alteracoesDeEstado?: Prisma.HistoricoEstadoMedidaUpdateManyWithoutAlteradoPorNestedInput
   contactosRegistados?: Prisma.ContactoEncarregadoUpdateManyWithoutRegistadoPorNestedInput
@@ -832,6 +948,7 @@ export type UtilizadorUncheckedUpdateWithoutOcorrenciasRegistadasInput = {
   turnoId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   criadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   actualizadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessaos?: Prisma.SessaoUncheckedUpdateManyWithoutUtilizadorNestedInput
   medidasRegistadas?: Prisma.MedidaUncheckedUpdateManyWithoutRegistadaPorNestedInput
   alteracoesDeEstado?: Prisma.HistoricoEstadoMedidaUncheckedUpdateManyWithoutAlteradoPorNestedInput
   contactosRegistados?: Prisma.ContactoEncarregadoUncheckedUpdateManyWithoutRegistadoPorNestedInput
@@ -849,6 +966,7 @@ export type UtilizadorCreateWithoutMedidasRegistadasInput = {
   criadoEm?: Date | string
   actualizadoEm?: Date | string
   turno?: Prisma.TurnoCreateNestedOneWithoutUtilizadoresInput
+  sessaos?: Prisma.SessaoCreateNestedManyWithoutUtilizadorInput
   ocorrenciasRegistadas?: Prisma.OcorrenciaCreateNestedManyWithoutRegistadaPorInput
   alteracoesDeEstado?: Prisma.HistoricoEstadoMedidaCreateNestedManyWithoutAlteradoPorInput
   contactosRegistados?: Prisma.ContactoEncarregadoCreateNestedManyWithoutRegistadoPorInput
@@ -867,6 +985,7 @@ export type UtilizadorUncheckedCreateWithoutMedidasRegistadasInput = {
   turnoId?: number | null
   criadoEm?: Date | string
   actualizadoEm?: Date | string
+  sessaos?: Prisma.SessaoUncheckedCreateNestedManyWithoutUtilizadorInput
   ocorrenciasRegistadas?: Prisma.OcorrenciaUncheckedCreateNestedManyWithoutRegistadaPorInput
   alteracoesDeEstado?: Prisma.HistoricoEstadoMedidaUncheckedCreateNestedManyWithoutAlteradoPorInput
   contactosRegistados?: Prisma.ContactoEncarregadoUncheckedCreateNestedManyWithoutRegistadoPorInput
@@ -900,6 +1019,7 @@ export type UtilizadorUpdateWithoutMedidasRegistadasInput = {
   criadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   actualizadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   turno?: Prisma.TurnoUpdateOneWithoutUtilizadoresNestedInput
+  sessaos?: Prisma.SessaoUpdateManyWithoutUtilizadorNestedInput
   ocorrenciasRegistadas?: Prisma.OcorrenciaUpdateManyWithoutRegistadaPorNestedInput
   alteracoesDeEstado?: Prisma.HistoricoEstadoMedidaUpdateManyWithoutAlteradoPorNestedInput
   contactosRegistados?: Prisma.ContactoEncarregadoUpdateManyWithoutRegistadoPorNestedInput
@@ -918,6 +1038,7 @@ export type UtilizadorUncheckedUpdateWithoutMedidasRegistadasInput = {
   turnoId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   criadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   actualizadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessaos?: Prisma.SessaoUncheckedUpdateManyWithoutUtilizadorNestedInput
   ocorrenciasRegistadas?: Prisma.OcorrenciaUncheckedUpdateManyWithoutRegistadaPorNestedInput
   alteracoesDeEstado?: Prisma.HistoricoEstadoMedidaUncheckedUpdateManyWithoutAlteradoPorNestedInput
   contactosRegistados?: Prisma.ContactoEncarregadoUncheckedUpdateManyWithoutRegistadoPorNestedInput
@@ -935,6 +1056,7 @@ export type UtilizadorCreateWithoutAlteracoesDeEstadoInput = {
   criadoEm?: Date | string
   actualizadoEm?: Date | string
   turno?: Prisma.TurnoCreateNestedOneWithoutUtilizadoresInput
+  sessaos?: Prisma.SessaoCreateNestedManyWithoutUtilizadorInput
   ocorrenciasRegistadas?: Prisma.OcorrenciaCreateNestedManyWithoutRegistadaPorInput
   medidasRegistadas?: Prisma.MedidaCreateNestedManyWithoutRegistadaPorInput
   contactosRegistados?: Prisma.ContactoEncarregadoCreateNestedManyWithoutRegistadoPorInput
@@ -953,6 +1075,7 @@ export type UtilizadorUncheckedCreateWithoutAlteracoesDeEstadoInput = {
   turnoId?: number | null
   criadoEm?: Date | string
   actualizadoEm?: Date | string
+  sessaos?: Prisma.SessaoUncheckedCreateNestedManyWithoutUtilizadorInput
   ocorrenciasRegistadas?: Prisma.OcorrenciaUncheckedCreateNestedManyWithoutRegistadaPorInput
   medidasRegistadas?: Prisma.MedidaUncheckedCreateNestedManyWithoutRegistadaPorInput
   contactosRegistados?: Prisma.ContactoEncarregadoUncheckedCreateNestedManyWithoutRegistadoPorInput
@@ -986,6 +1109,7 @@ export type UtilizadorUpdateWithoutAlteracoesDeEstadoInput = {
   criadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   actualizadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   turno?: Prisma.TurnoUpdateOneWithoutUtilizadoresNestedInput
+  sessaos?: Prisma.SessaoUpdateManyWithoutUtilizadorNestedInput
   ocorrenciasRegistadas?: Prisma.OcorrenciaUpdateManyWithoutRegistadaPorNestedInput
   medidasRegistadas?: Prisma.MedidaUpdateManyWithoutRegistadaPorNestedInput
   contactosRegistados?: Prisma.ContactoEncarregadoUpdateManyWithoutRegistadoPorNestedInput
@@ -1004,6 +1128,7 @@ export type UtilizadorUncheckedUpdateWithoutAlteracoesDeEstadoInput = {
   turnoId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   criadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   actualizadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessaos?: Prisma.SessaoUncheckedUpdateManyWithoutUtilizadorNestedInput
   ocorrenciasRegistadas?: Prisma.OcorrenciaUncheckedUpdateManyWithoutRegistadaPorNestedInput
   medidasRegistadas?: Prisma.MedidaUncheckedUpdateManyWithoutRegistadaPorNestedInput
   contactosRegistados?: Prisma.ContactoEncarregadoUncheckedUpdateManyWithoutRegistadoPorNestedInput
@@ -1021,6 +1146,7 @@ export type UtilizadorCreateWithoutContactosRegistadosInput = {
   criadoEm?: Date | string
   actualizadoEm?: Date | string
   turno?: Prisma.TurnoCreateNestedOneWithoutUtilizadoresInput
+  sessaos?: Prisma.SessaoCreateNestedManyWithoutUtilizadorInput
   ocorrenciasRegistadas?: Prisma.OcorrenciaCreateNestedManyWithoutRegistadaPorInput
   medidasRegistadas?: Prisma.MedidaCreateNestedManyWithoutRegistadaPorInput
   alteracoesDeEstado?: Prisma.HistoricoEstadoMedidaCreateNestedManyWithoutAlteradoPorInput
@@ -1039,6 +1165,7 @@ export type UtilizadorUncheckedCreateWithoutContactosRegistadosInput = {
   turnoId?: number | null
   criadoEm?: Date | string
   actualizadoEm?: Date | string
+  sessaos?: Prisma.SessaoUncheckedCreateNestedManyWithoutUtilizadorInput
   ocorrenciasRegistadas?: Prisma.OcorrenciaUncheckedCreateNestedManyWithoutRegistadaPorInput
   medidasRegistadas?: Prisma.MedidaUncheckedCreateNestedManyWithoutRegistadaPorInput
   alteracoesDeEstado?: Prisma.HistoricoEstadoMedidaUncheckedCreateNestedManyWithoutAlteradoPorInput
@@ -1072,6 +1199,7 @@ export type UtilizadorUpdateWithoutContactosRegistadosInput = {
   criadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   actualizadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   turno?: Prisma.TurnoUpdateOneWithoutUtilizadoresNestedInput
+  sessaos?: Prisma.SessaoUpdateManyWithoutUtilizadorNestedInput
   ocorrenciasRegistadas?: Prisma.OcorrenciaUpdateManyWithoutRegistadaPorNestedInput
   medidasRegistadas?: Prisma.MedidaUpdateManyWithoutRegistadaPorNestedInput
   alteracoesDeEstado?: Prisma.HistoricoEstadoMedidaUpdateManyWithoutAlteradoPorNestedInput
@@ -1090,6 +1218,7 @@ export type UtilizadorUncheckedUpdateWithoutContactosRegistadosInput = {
   turnoId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   criadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   actualizadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessaos?: Prisma.SessaoUncheckedUpdateManyWithoutUtilizadorNestedInput
   ocorrenciasRegistadas?: Prisma.OcorrenciaUncheckedUpdateManyWithoutRegistadaPorNestedInput
   medidasRegistadas?: Prisma.MedidaUncheckedUpdateManyWithoutRegistadaPorNestedInput
   alteracoesDeEstado?: Prisma.HistoricoEstadoMedidaUncheckedUpdateManyWithoutAlteradoPorNestedInput
@@ -1107,6 +1236,7 @@ export type UtilizadorCreateWithoutReunioesAgendadasInput = {
   criadoEm?: Date | string
   actualizadoEm?: Date | string
   turno?: Prisma.TurnoCreateNestedOneWithoutUtilizadoresInput
+  sessaos?: Prisma.SessaoCreateNestedManyWithoutUtilizadorInput
   ocorrenciasRegistadas?: Prisma.OcorrenciaCreateNestedManyWithoutRegistadaPorInput
   medidasRegistadas?: Prisma.MedidaCreateNestedManyWithoutRegistadaPorInput
   alteracoesDeEstado?: Prisma.HistoricoEstadoMedidaCreateNestedManyWithoutAlteradoPorInput
@@ -1125,6 +1255,7 @@ export type UtilizadorUncheckedCreateWithoutReunioesAgendadasInput = {
   turnoId?: number | null
   criadoEm?: Date | string
   actualizadoEm?: Date | string
+  sessaos?: Prisma.SessaoUncheckedCreateNestedManyWithoutUtilizadorInput
   ocorrenciasRegistadas?: Prisma.OcorrenciaUncheckedCreateNestedManyWithoutRegistadaPorInput
   medidasRegistadas?: Prisma.MedidaUncheckedCreateNestedManyWithoutRegistadaPorInput
   alteracoesDeEstado?: Prisma.HistoricoEstadoMedidaUncheckedCreateNestedManyWithoutAlteradoPorInput
@@ -1158,6 +1289,7 @@ export type UtilizadorUpdateWithoutReunioesAgendadasInput = {
   criadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   actualizadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   turno?: Prisma.TurnoUpdateOneWithoutUtilizadoresNestedInput
+  sessaos?: Prisma.SessaoUpdateManyWithoutUtilizadorNestedInput
   ocorrenciasRegistadas?: Prisma.OcorrenciaUpdateManyWithoutRegistadaPorNestedInput
   medidasRegistadas?: Prisma.MedidaUpdateManyWithoutRegistadaPorNestedInput
   alteracoesDeEstado?: Prisma.HistoricoEstadoMedidaUpdateManyWithoutAlteradoPorNestedInput
@@ -1176,6 +1308,7 @@ export type UtilizadorUncheckedUpdateWithoutReunioesAgendadasInput = {
   turnoId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   criadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   actualizadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessaos?: Prisma.SessaoUncheckedUpdateManyWithoutUtilizadorNestedInput
   ocorrenciasRegistadas?: Prisma.OcorrenciaUncheckedUpdateManyWithoutRegistadaPorNestedInput
   medidasRegistadas?: Prisma.MedidaUncheckedUpdateManyWithoutRegistadaPorNestedInput
   alteracoesDeEstado?: Prisma.HistoricoEstadoMedidaUncheckedUpdateManyWithoutAlteradoPorNestedInput
@@ -1193,6 +1326,7 @@ export type UtilizadorCreateWithoutNotificacoesInput = {
   criadoEm?: Date | string
   actualizadoEm?: Date | string
   turno?: Prisma.TurnoCreateNestedOneWithoutUtilizadoresInput
+  sessaos?: Prisma.SessaoCreateNestedManyWithoutUtilizadorInput
   ocorrenciasRegistadas?: Prisma.OcorrenciaCreateNestedManyWithoutRegistadaPorInput
   medidasRegistadas?: Prisma.MedidaCreateNestedManyWithoutRegistadaPorInput
   alteracoesDeEstado?: Prisma.HistoricoEstadoMedidaCreateNestedManyWithoutAlteradoPorInput
@@ -1211,6 +1345,7 @@ export type UtilizadorUncheckedCreateWithoutNotificacoesInput = {
   turnoId?: number | null
   criadoEm?: Date | string
   actualizadoEm?: Date | string
+  sessaos?: Prisma.SessaoUncheckedCreateNestedManyWithoutUtilizadorInput
   ocorrenciasRegistadas?: Prisma.OcorrenciaUncheckedCreateNestedManyWithoutRegistadaPorInput
   medidasRegistadas?: Prisma.MedidaUncheckedCreateNestedManyWithoutRegistadaPorInput
   alteracoesDeEstado?: Prisma.HistoricoEstadoMedidaUncheckedCreateNestedManyWithoutAlteradoPorInput
@@ -1244,6 +1379,7 @@ export type UtilizadorUpdateWithoutNotificacoesInput = {
   criadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   actualizadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   turno?: Prisma.TurnoUpdateOneWithoutUtilizadoresNestedInput
+  sessaos?: Prisma.SessaoUpdateManyWithoutUtilizadorNestedInput
   ocorrenciasRegistadas?: Prisma.OcorrenciaUpdateManyWithoutRegistadaPorNestedInput
   medidasRegistadas?: Prisma.MedidaUpdateManyWithoutRegistadaPorNestedInput
   alteracoesDeEstado?: Prisma.HistoricoEstadoMedidaUpdateManyWithoutAlteradoPorNestedInput
@@ -1262,6 +1398,7 @@ export type UtilizadorUncheckedUpdateWithoutNotificacoesInput = {
   turnoId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   criadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   actualizadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessaos?: Prisma.SessaoUncheckedUpdateManyWithoutUtilizadorNestedInput
   ocorrenciasRegistadas?: Prisma.OcorrenciaUncheckedUpdateManyWithoutRegistadaPorNestedInput
   medidasRegistadas?: Prisma.MedidaUncheckedUpdateManyWithoutRegistadaPorNestedInput
   alteracoesDeEstado?: Prisma.HistoricoEstadoMedidaUncheckedUpdateManyWithoutAlteradoPorNestedInput
@@ -1279,6 +1416,7 @@ export type UtilizadorCreateWithoutAuditoriaInput = {
   criadoEm?: Date | string
   actualizadoEm?: Date | string
   turno?: Prisma.TurnoCreateNestedOneWithoutUtilizadoresInput
+  sessaos?: Prisma.SessaoCreateNestedManyWithoutUtilizadorInput
   ocorrenciasRegistadas?: Prisma.OcorrenciaCreateNestedManyWithoutRegistadaPorInput
   medidasRegistadas?: Prisma.MedidaCreateNestedManyWithoutRegistadaPorInput
   alteracoesDeEstado?: Prisma.HistoricoEstadoMedidaCreateNestedManyWithoutAlteradoPorInput
@@ -1297,6 +1435,7 @@ export type UtilizadorUncheckedCreateWithoutAuditoriaInput = {
   turnoId?: number | null
   criadoEm?: Date | string
   actualizadoEm?: Date | string
+  sessaos?: Prisma.SessaoUncheckedCreateNestedManyWithoutUtilizadorInput
   ocorrenciasRegistadas?: Prisma.OcorrenciaUncheckedCreateNestedManyWithoutRegistadaPorInput
   medidasRegistadas?: Prisma.MedidaUncheckedCreateNestedManyWithoutRegistadaPorInput
   alteracoesDeEstado?: Prisma.HistoricoEstadoMedidaUncheckedCreateNestedManyWithoutAlteradoPorInput
@@ -1330,6 +1469,7 @@ export type UtilizadorUpdateWithoutAuditoriaInput = {
   criadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   actualizadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   turno?: Prisma.TurnoUpdateOneWithoutUtilizadoresNestedInput
+  sessaos?: Prisma.SessaoUpdateManyWithoutUtilizadorNestedInput
   ocorrenciasRegistadas?: Prisma.OcorrenciaUpdateManyWithoutRegistadaPorNestedInput
   medidasRegistadas?: Prisma.MedidaUpdateManyWithoutRegistadaPorNestedInput
   alteracoesDeEstado?: Prisma.HistoricoEstadoMedidaUpdateManyWithoutAlteradoPorNestedInput
@@ -1348,6 +1488,7 @@ export type UtilizadorUncheckedUpdateWithoutAuditoriaInput = {
   turnoId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   criadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   actualizadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessaos?: Prisma.SessaoUncheckedUpdateManyWithoutUtilizadorNestedInput
   ocorrenciasRegistadas?: Prisma.OcorrenciaUncheckedUpdateManyWithoutRegistadaPorNestedInput
   medidasRegistadas?: Prisma.MedidaUncheckedUpdateManyWithoutRegistadaPorNestedInput
   alteracoesDeEstado?: Prisma.HistoricoEstadoMedidaUncheckedUpdateManyWithoutAlteradoPorNestedInput
@@ -1375,6 +1516,7 @@ export type UtilizadorUpdateWithoutTurnoInput = {
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   criadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   actualizadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessaos?: Prisma.SessaoUpdateManyWithoutUtilizadorNestedInput
   ocorrenciasRegistadas?: Prisma.OcorrenciaUpdateManyWithoutRegistadaPorNestedInput
   medidasRegistadas?: Prisma.MedidaUpdateManyWithoutRegistadaPorNestedInput
   alteracoesDeEstado?: Prisma.HistoricoEstadoMedidaUpdateManyWithoutAlteradoPorNestedInput
@@ -1393,6 +1535,7 @@ export type UtilizadorUncheckedUpdateWithoutTurnoInput = {
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   criadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   actualizadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessaos?: Prisma.SessaoUncheckedUpdateManyWithoutUtilizadorNestedInput
   ocorrenciasRegistadas?: Prisma.OcorrenciaUncheckedUpdateManyWithoutRegistadaPorNestedInput
   medidasRegistadas?: Prisma.MedidaUncheckedUpdateManyWithoutRegistadaPorNestedInput
   alteracoesDeEstado?: Prisma.HistoricoEstadoMedidaUncheckedUpdateManyWithoutAlteradoPorNestedInput
@@ -1419,6 +1562,7 @@ export type UtilizadorUncheckedUpdateManyWithoutTurnoInput = {
  */
 
 export type UtilizadorCountOutputType = {
+  sessaos: number
   ocorrenciasRegistadas: number
   medidasRegistadas: number
   alteracoesDeEstado: number
@@ -1429,6 +1573,7 @@ export type UtilizadorCountOutputType = {
 }
 
 export type UtilizadorCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  sessaos?: boolean | UtilizadorCountOutputTypeCountSessaosArgs
   ocorrenciasRegistadas?: boolean | UtilizadorCountOutputTypeCountOcorrenciasRegistadasArgs
   medidasRegistadas?: boolean | UtilizadorCountOutputTypeCountMedidasRegistadasArgs
   alteracoesDeEstado?: boolean | UtilizadorCountOutputTypeCountAlteracoesDeEstadoArgs
@@ -1446,6 +1591,13 @@ export type UtilizadorCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.E
    * Select specific fields to fetch from the UtilizadorCountOutputType
    */
   select?: Prisma.UtilizadorCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * UtilizadorCountOutputType without action
+ */
+export type UtilizadorCountOutputTypeCountSessaosArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.SessaoWhereInput
 }
 
 /**
@@ -1509,6 +1661,7 @@ export type UtilizadorSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   criadoEm?: boolean
   actualizadoEm?: boolean
   turno?: boolean | Prisma.Utilizador$turnoArgs<ExtArgs>
+  sessaos?: boolean | Prisma.Utilizador$sessaosArgs<ExtArgs>
   ocorrenciasRegistadas?: boolean | Prisma.Utilizador$ocorrenciasRegistadasArgs<ExtArgs>
   medidasRegistadas?: boolean | Prisma.Utilizador$medidasRegistadasArgs<ExtArgs>
   alteracoesDeEstado?: boolean | Prisma.Utilizador$alteracoesDeEstadoArgs<ExtArgs>
@@ -1560,6 +1713,7 @@ export type UtilizadorSelectScalar = {
 export type UtilizadorOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "nome" | "identificador" | "passwordHash" | "perfil" | "activo" | "turnoId" | "criadoEm" | "actualizadoEm", ExtArgs["result"]["utilizador"]>
 export type UtilizadorInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   turno?: boolean | Prisma.Utilizador$turnoArgs<ExtArgs>
+  sessaos?: boolean | Prisma.Utilizador$sessaosArgs<ExtArgs>
   ocorrenciasRegistadas?: boolean | Prisma.Utilizador$ocorrenciasRegistadasArgs<ExtArgs>
   medidasRegistadas?: boolean | Prisma.Utilizador$medidasRegistadasArgs<ExtArgs>
   alteracoesDeEstado?: boolean | Prisma.Utilizador$alteracoesDeEstadoArgs<ExtArgs>
@@ -1580,6 +1734,7 @@ export type $UtilizadorPayload<ExtArgs extends runtime.Types.Extensions.Internal
   name: "Utilizador"
   objects: {
     turno: Prisma.$TurnoPayload<ExtArgs> | null
+    sessaos: Prisma.$SessaoPayload<ExtArgs>[]
     ocorrenciasRegistadas: Prisma.$OcorrenciaPayload<ExtArgs>[]
     medidasRegistadas: Prisma.$MedidaPayload<ExtArgs>[]
     alteracoesDeEstado: Prisma.$HistoricoEstadoMedidaPayload<ExtArgs>[]
@@ -1993,6 +2148,7 @@ readonly fields: UtilizadorFieldRefs;
 export interface Prisma__UtilizadorClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   turno<T extends Prisma.Utilizador$turnoArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Utilizador$turnoArgs<ExtArgs>>): Prisma.Prisma__TurnoClient<runtime.Types.Result.GetResult<Prisma.$TurnoPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  sessaos<T extends Prisma.Utilizador$sessaosArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Utilizador$sessaosArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SessaoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   ocorrenciasRegistadas<T extends Prisma.Utilizador$ocorrenciasRegistadasArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Utilizador$ocorrenciasRegistadasArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OcorrenciaPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   medidasRegistadas<T extends Prisma.Utilizador$medidasRegistadasArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Utilizador$medidasRegistadasArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MedidaPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   alteracoesDeEstado<T extends Prisma.Utilizador$alteracoesDeEstadoArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Utilizador$alteracoesDeEstadoArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$HistoricoEstadoMedidaPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -2455,6 +2611,30 @@ export type Utilizador$turnoArgs<ExtArgs extends runtime.Types.Extensions.Intern
    */
   include?: Prisma.TurnoInclude<ExtArgs> | null
   where?: Prisma.TurnoWhereInput
+}
+
+/**
+ * Utilizador.sessaos
+ */
+export type Utilizador$sessaosArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Sessao
+   */
+  select?: Prisma.SessaoSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Sessao
+   */
+  omit?: Prisma.SessaoOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.SessaoInclude<ExtArgs> | null
+  where?: Prisma.SessaoWhereInput
+  orderBy?: Prisma.SessaoOrderByWithRelationInput | Prisma.SessaoOrderByWithRelationInput[]
+  cursor?: Prisma.SessaoWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.SessaoScalarFieldEnum | Prisma.SessaoScalarFieldEnum[]
 }
 
 /**
