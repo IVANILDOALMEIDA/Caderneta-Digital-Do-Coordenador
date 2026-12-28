@@ -20,6 +20,15 @@ const envSchema = z.object({
 	
 	JWT_SECRET: z.string().min(32, 'JWT_SECRET precisa de 32+ caracteres'),
     JWT_EXPIRES_IN: z.string().default('1d'),
+
+	ADMIN_USERNAME: z.string().optional(),
+
+	ADMIN_PASSWORD: z
+		.string()
+		.min(6, {
+			message: "ADMIN_PASSWORD deve ter pelo menos 6 caracteres.",
+		})
+		.optional(),
 });
 
 export const env = envSchema.parse(process.env);

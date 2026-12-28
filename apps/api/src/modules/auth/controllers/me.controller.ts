@@ -11,7 +11,7 @@ export const MeController = async (
 		return reply.code(401).send({ message: "Token inválido ou ausente." });
 	}
 
-	const result = await meUseCase.execute(userId);
+	const result = await meUseCase.execute(+userId);
 
 	if (result.isLeft()) {
 		return reply

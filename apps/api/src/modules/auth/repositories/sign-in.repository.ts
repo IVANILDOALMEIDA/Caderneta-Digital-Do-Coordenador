@@ -1,23 +1,25 @@
-import { db } from "@/shared/infra/database"
+import { db } from "@/shared/infra/database";
+
+export interface CreateSessionInput {
+	userId: number;
+	tokenHash: string;
+	expiresAt: Date;
+}
 
 export class SignInRepository {
-     async findUserByUsername(username: string) {
-        return await db.utilizador.findUnique({ where: { identificador: username } })
-    }
+	async findUserByUsername(username: string) {
+		return db.utilizador.findUnique({
+			where: { identificador: username },
+		});
+	}
 
-    async createSession(data: {userId:number,
-			tokenHash: string,
-			expiresAt: Date, }) {
-        return await db.sessao.create({
-            data: {
-                tokenHash: data.tokenHash,
-                expiraEm: data.expiresAt,
-                utilizador: {
-                    connect: {
-                        id: data.userId
-                    }
-                }
-            }
-        })
-    }
+	async createSession({ userId, tokenHash, expiresAt }: CreateSessionInput) {
+		return db.sessao.create({
+			data: {
+				tokenHash,
+				expiraEm: expiresAt,
+				utilizadorId: userId,
+			},
+		});
+	}
 }

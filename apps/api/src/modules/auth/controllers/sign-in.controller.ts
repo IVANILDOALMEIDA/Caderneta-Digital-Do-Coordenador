@@ -10,7 +10,7 @@ export const SignInController = async (
 	reply: FastifyReply,
 ) => {
 	const parsed = signInSchema.safeParse(request.body);
-
+	
 	if (!parsed.success) {
 		return reply
 			.status(400)
@@ -25,6 +25,8 @@ export const SignInController = async (
 	}
 
 	const result = await signInUseCase.execute(parsed.data);
+
+	console.log({ result });
 
 	if (result.isLeft()) {
 		return reply
