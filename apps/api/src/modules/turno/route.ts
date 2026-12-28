@@ -1,14 +1,15 @@
 import type { FastifyPluginAsyncZod } from "fastify-type-provider-zod";
 import { ensureAuthenticated } from "@/shared/infra/http/middlewares/ensure-authenticated";
 import { baseTurnoParamSchema } from "./dto/metadate.dto";
-import { FindAllTurnoController } from "./controllers/find-all-turno.useCase";
-import { FindOneTurnoController } from "./controllers/find-one-turno.useCase";
-import { CreateTurnoController } from "./controllers/create-turno.useCase";
-import { UpdateTurnoController } from "./controllers/update-turno.useCase";
-import { DeleteTurnoController } from "./controllers/delete-turno.useCase";
-import { RestoreTurnoController } from "./controllers/restore-turno.useCase";
+import { FindAllTurnoController } from "./controllers/find-all-turno.controller";
+import { FindOneTurnoController } from "./controllers/find-one-turno.controller";
+import { CreateTurnoController } from "./controllers/create-turno.controller";
+import { UpdateTurnoController } from "./controllers/update-turno.controller";
+import { DeleteTurnoController } from "./controllers/delete-turno.controller";
+import { RestoreTurnoController } from "./controllers/restore-turno.controller";
 import { createTurnoSchema } from "./dto/create-turno.dto";
 import { updateTurnoSchema } from "./dto/update-turno.dto";
+import { paginationParamsSchema } from "@/shared/kernel/types/pagination.type";
 
 export const TurnoRoute: FastifyPluginAsyncZod = async (server) => {
     server.get(
@@ -20,7 +21,7 @@ export const TurnoRoute: FastifyPluginAsyncZod = async (server) => {
 				description:
 					"Retorna os turnos com suporte a paginação.",
 				security: [{ bearerAuth: [] }],
-                // querystring: paginationParamsSchema,
+                querystring: paginationParamsSchema,
 			},
 			preHandler: ensureAuthenticated,
 		},

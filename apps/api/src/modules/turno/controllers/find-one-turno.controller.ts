@@ -1,11 +1,12 @@
 import { FastifyReply, FastifyRequest } from "fastify";
-import { deleteTurnoUseCase } from "../useCases/delete-turno.useCase";
+import { findOneTurnoUseCase } from "../useCases/find-one-turno.useCase";
+import { BaseTurnoParamDTO, baseTurnoParamSchema } from "../dto/metadate.dto";
 
-export const DeleteTurnoController = async (
+export const FindOneTurnoController = async (
 	request: FastifyRequest<{ Params: BaseTurnoParamDTO }>,
 	reply: FastifyReply,
 ) => {
-   const parsedParams = baseTurnoParamSchema.safeParse(request.params);
+    const parsedParams = baseTurnoParamSchema.safeParse(request.params);
 
 	if (!parsedParams.success) {
 		return reply.status(400).type("application/problem+json").send({
@@ -14,7 +15,8 @@ export const DeleteTurnoController = async (
 		});
 	}
 
-	const result = await deleteTurnoUseCase.execute(parsedParams.data.id);
+	const turnoId = parsedParams.data.id;
+	const result = await findOneTurnoUseCase.execute(turnoId);
 
 	if (result.isLeft()) {
 		return reply
@@ -24,6 +26,7 @@ export const DeleteTurnoController = async (
 	}
 
 	return reply.send({
-		message: "Turno apagado com sucesso."
+		message: "Turno listado com sucesso.",
+		data: result.value,
 	});
 };

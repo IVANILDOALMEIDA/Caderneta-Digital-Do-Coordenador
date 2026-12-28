@@ -2,6 +2,7 @@ import { TurnoRepository } from "../repositories/turno.repository";
 import { Turno } from "@/shared/infra/database";
 import { Either, left, right } from "@/shared/kernel/errors/either";
 import { ConflictError, InternalServerError } from "@/shared/kernel/errors/defaults";
+import { UpdateTurnoDTO } from "../dto/update-turno.dto";
 
 export class UpdateTurnoUseCase {
     constructor(private readonly repository: TurnoRepository) {}

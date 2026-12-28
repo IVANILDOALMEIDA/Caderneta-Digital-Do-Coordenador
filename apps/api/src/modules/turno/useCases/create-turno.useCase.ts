@@ -2,11 +2,12 @@ import { TurnoRepository } from "../repositories/turno.repository";
 import { Turno } from "@/shared/infra/database";
 import { Either, left, right } from "@/shared/kernel/errors/either";
 import { ConflictError, InternalServerError } from "@/shared/kernel/errors/defaults";
+import { CreateTurnoDTO } from "../dto/create-turno.dto";
 
 export class CreateTurnoUseCase {
     constructor(private readonly repository: TurnoRepository) {}
     async execute(data: CreateTurnoDTO): Promise<Either<ConflictError | InternalServerError, Turno>>  {
-        const turnoAlreadyExists = await this.repository.findByName(data.name);
+        const turnoAlreadyExists = await this.repository.findByName(data.nome);
 
         if (turnoAlreadyExists) {
            return left(new ConflictError("Turno já existe."));
