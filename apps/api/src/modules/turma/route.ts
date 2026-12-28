@@ -1,8 +1,12 @@
 import type { FastifyPluginAsyncZod } from "fastify-type-provider-zod";
 import { ensureAuthenticated } from "@/shared/infra/http/middlewares/ensure-authenticated";
 import { FindAllTurmaController } from "./controllers/find-all-turma.controller";
+import { paginationParamsSchema } from "@/shared/kernel/types/pagination.type";
+import { baseTurmaParamSchema } from "./dto/metadate.dto";
 import { FindOneTurmaController } from "./controllers/find-one-turma.controller";
 import { CreateTurmaController } from "./controllers/create-turma.controller";
+import { createTurmaSchema } from "./dto/create-turma.dto";
+import { updateTurmaSchema } from "./dto/update-turma.dto";
 import { UpdateTurmaController } from "./controllers/update-turma.controller";
 import { DeleteTurmaController } from "./controllers/delete-turma.controller";
 import { RestoreTurmaController } from "./controllers/restore-turma.controller";
@@ -17,7 +21,7 @@ export const TurmaRoute: FastifyPluginAsyncZod = async (server) => {
 				description:
 					"Retorna os turmas com suporte a paginação.",
 				security: [{ bearerAuth: [] }],
-                // querystring: paginationParamsSchema,
+                querystring: paginationParamsSchema,
 			},
 			preHandler: ensureAuthenticated,
 		},
@@ -52,7 +56,6 @@ export const TurmaRoute: FastifyPluginAsyncZod = async (server) => {
 					"Cria um novo turma.",
 				security: [{ bearerAuth: [] }],
 				body: createTurmaSchema,
-				
 			},
 			preHandler: ensureAuthenticated,
 		},

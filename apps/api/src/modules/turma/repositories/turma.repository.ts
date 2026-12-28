@@ -1,13 +1,48 @@
-import { db } from "@/shared/infra/database";
+import { db, Turma } from "@/shared/infra/database";
 import { CreateTurmaDTO } from "../dto/create-turma.dto";
 import { UpdateTurmaDTO } from "../dto/update-turma.dto";
- 
+import { Pagination, PaginationParams } from "@/shared/kernel/types/pagination.type";
+
+interface FindAllParams extends PaginationParams {
+    path: string;
+}
+
 export class TurmaRepository {
-    async findAll() {
-         return db.turma.findMany({
-            where: { activo: true }
-         });
-    }
+    async findAll({
+                page = 1,
+                limit = 10,
+                path,
+            }: FindAllParams): Promise<Pagination<Turma>>{
+             const skip = (page - 1) * limit;
+            const where = { activo: true };
+    
+            const [data, total] = await Promise.all([
+                db.turma.findMany({
+                    where,
+                    skip,
+                    take: limit,
+                    orderBy: { id: "asc" },
+                }),
+                db.turma.count({ where }),
+            ]);
+    
+            const lastPage = Math.max(1, Math.ceil(total / limit));
+            const from = total === 0 ? 0 : skip + 1;
+            const to = total === 0 ? 0 : skip + data.length;
+    
+            return {
+                data,
+                meta: {
+                    currentPage: page,
+                    from,
+                    lastPage,
+                    path,
+                    perPage: limit,
+                    to,
+                    total,
+                },
+            };
+        }
     
     async findOne(turmaId: number) {
         return db.turma.findUnique({ where: { id: turmaId, activo: true }});

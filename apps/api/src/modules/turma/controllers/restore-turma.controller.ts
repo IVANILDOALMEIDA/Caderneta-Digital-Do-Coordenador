@@ -1,5 +1,6 @@
 import { FastifyReply, FastifyRequest } from "fastify";
 import { restoreTurmaUseCase } from "../useCases/restore-turma.useCase";
+import { BaseTurmaParamDTO, baseTurmaParamSchema } from "../dto/metadate.dto";
 
 export const RestoreTurmaController = async (
 	request: FastifyRequest<{ Params: BaseTurmaParamDTO }>,

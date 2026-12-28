@@ -2,6 +2,7 @@ import { TurmaRepository } from "../repositories/turma.repository";
 import { Turma } from "@/shared/infra/database";
 import { Either, left, right } from "@/shared/kernel/errors/either";
 import { ConflictError, InternalServerError } from "@/shared/kernel/errors/defaults";
+import { UpdateTurmaDTO } from "../dto/update-turma.dto";
 
 export class UpdateTurmaUseCase {
     constructor(private readonly repository: TurmaRepository) {}

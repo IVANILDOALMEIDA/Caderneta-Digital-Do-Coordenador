@@ -1,5 +1,6 @@
 import { FastifyReply, FastifyRequest } from "fastify";
 import { deleteTurmaUseCase } from "../useCases/delete-turma.useCase";
+import { BaseTurmaParamDTO, baseTurmaParamSchema } from "../dto/metadate.dto";
 
 export const DeleteTurmaController = async (
 	request: FastifyRequest<{ Params: BaseTurmaParamDTO }>,

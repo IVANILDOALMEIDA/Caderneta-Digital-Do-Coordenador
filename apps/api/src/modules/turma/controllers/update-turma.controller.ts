@@ -1,6 +1,7 @@
 import { FastifyReply, FastifyRequest } from "fastify";
 import { updateTurmaUseCase } from "../useCases/update-turma.useCase";
 import { type UpdateTurmaDTO, updateTurmaSchema  } from "../dto/update-turma.dto";
+import { BaseTurmaParamDTO, baseTurmaParamSchema } from "../dto/metadate.dto";
 
 export const UpdateTurmaController = async (
 	request: FastifyRequest<{ Params: BaseTurmaParamDTO, Body: UpdateTurmaDTO }>,
