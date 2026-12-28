@@ -1,4 +1,6 @@
 import { db } from "@/shared/infra/database";
+import { CreateTurnoDTO } from "../dto/create-turno.dto";
+import { UpdateTurnoDTO } from "../dto/update-turno.dto";
  
 export class TurnoRepository {
     async findAll() {
@@ -9,8 +11,8 @@ export class TurnoRepository {
         return db.turno.findUnique({ where: { id: turnoId, activo: true }});
     }
     
-    async findByName(name: string) {
-        return db.turno.findUnique({ where: { name, activo: true }});
+    async findByName(nome: string) {
+        return db.turno.findUnique({ where: { nome, activo: true }});
     }
     
     async create(data: CreateTurnoDTO) {
