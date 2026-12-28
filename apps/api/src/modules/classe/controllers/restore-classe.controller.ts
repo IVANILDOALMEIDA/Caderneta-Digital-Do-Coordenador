@@ -1,7 +1,8 @@
 import { FastifyReply, FastifyRequest } from "fastify";
-import { deleteClasseUseCase } from "../useCases/delete-classe.useCase";
+import { restoreClasseUseCase } from "../useCases/restore-classe.useCase";
+import { BaseClasseParamDTO, baseClasseParamSchema } from "../dto/metadate.dto";
 
-export const DeleteClasseController = async (
+export const RestoreClasseController = async (
 	request: FastifyRequest<{ Params: BaseClasseParamDTO }>,
 	reply: FastifyReply,
 ) => {
@@ -14,7 +15,7 @@ export const DeleteClasseController = async (
 		});
 	}
 
-	const result = await deleteClasseUseCase.execute(parsedParams.data.id);
+	const result = await restoreClasseUseCase.execute(parsedParams.data.id);
 
 	if (result.isLeft()) {
 		return reply
@@ -24,6 +25,6 @@ export const DeleteClasseController = async (
 	}
 
 	return reply.send({
-		message: "Classe apagada com sucesso."
+		message: "Classe reativada com sucesso."
 	});
 };

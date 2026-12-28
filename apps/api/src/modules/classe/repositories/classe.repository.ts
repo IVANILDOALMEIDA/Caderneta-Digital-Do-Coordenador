@@ -1,4 +1,6 @@
 import { db } from "@/shared/infra/database";
+import { CreateClasseDTO } from "../dto/create-classe.dto";
+import { UpdateClasseDTO } from "../dto/update-classe.dto";
  
 export class ClasseRepository {
     async findAll() {
@@ -9,8 +11,8 @@ export class ClasseRepository {
         return db.classe.findUnique({ where: { id: classeId, activo: true }});
     }
     
-    async findByName(name: string) {
-        return db.classe.findUnique({ where: { name,  activo: true }});
+    async findByName(designacao: string) {
+        return db.classe.findUnique({ where: { designacao,  activo: true }});
     }
     
     async create(data: CreateClasseDTO) {

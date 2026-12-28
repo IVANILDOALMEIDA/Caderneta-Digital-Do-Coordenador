@@ -2,7 +2,7 @@ import { FastifyReply, FastifyRequest } from "fastify";
 import { findAllClasseUseCase } from "../useCases/find-all-classe.useCase";
 
 export const FindAllClasseController = async (
-	request: FastifyRequest,
+	_request: FastifyRequest,
 	reply: FastifyReply,
 ) => {
     // const parsedQueries = baseClasseParamSchema.safeParse(request.params);

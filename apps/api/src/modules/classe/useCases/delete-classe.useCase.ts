@@ -1,19 +1,19 @@
-import { TurnoRepository } from "../repositories/turno.repository";
-import { Turno } from "@/shared/infra/database";
+import { ClasseRepository } from "../repositories/classe.repository";
+import { Classe } from "@/shared/infra/database";
 import { Either, left, right } from "@/shared/kernel/errors/either";
 import { InternalServerError } from "@/shared/kernel/errors/defaults";
 
-export class DeleteTurnoUseCase {
-    constructor(private readonly repository: TurnoRepository) {}
-    async execute(turnoId: number): Promise<Either<InternalServerError, Turno>>  {
-        const turno = await this.repository.softDelete(turnoId);
+export class DeleteClasseUseCase {
+    constructor(private readonly repository: ClasseRepository) {}
+    async execute(classeId: number): Promise<Either<InternalServerError, Classe>>  {
+        const classe = await this.repository.softDelete(classeId);
 
-		if (!turno) {
-			return left(new InternalServerError("Erro ao apagar turno."));
+		if (!classe) {
+			return left(new InternalServerError("Erro ao apagar classe."));
 		}
 
-        return right(turno);
+        return right(classe);
     }
 }
 
-export const deleteTurnoUseCase = new DeleteTurnoUseCase(new TurnoRepository())
+export const deleteClasseUseCase = new DeleteClasseUseCase(new ClasseRepository())

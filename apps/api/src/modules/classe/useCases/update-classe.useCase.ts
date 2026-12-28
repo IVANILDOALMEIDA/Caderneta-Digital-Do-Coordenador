@@ -2,6 +2,7 @@ import { ClasseRepository } from "../repositories/classe.repository";
 import { Classe } from "@/shared/infra/database";
 import { Either, left, right } from "@/shared/kernel/errors/either";
 import { ConflictError, InternalServerError } from "@/shared/kernel/errors/defaults";
+import { UpdateClasseDTO } from "../dto/update-classe.dto";
 
 export class UpdateClasseUseCase {
     constructor(private readonly repository: ClasseRepository) {}

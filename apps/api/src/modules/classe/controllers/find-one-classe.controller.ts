@@ -1,5 +1,6 @@
 import { FastifyReply, FastifyRequest } from "fastify";
 import { findOneClasseUseCase } from "../useCases/find-one-classe.useCase";
+import { BaseClasseParamDTO, baseClasseParamSchema } from "../dto/metadate.dto";
 
 export const FindOneClasseController = async (
 	request: FastifyRequest<{ Params: BaseClasseParamDTO }>,

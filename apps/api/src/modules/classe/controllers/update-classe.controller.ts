@@ -1,6 +1,7 @@
 import { FastifyReply, FastifyRequest } from "fastify";
 import { updateClasseUseCase } from "../useCases/update-classe.useCase";
 import { type UpdateClasseDTO, updateClasseSchema  } from "../dto/update-classe.dto";
+import { BaseClasseParamDTO, baseClasseParamSchema } from "../dto/metadate.dto";
 
 export const UpdateClasseController = async (
 	request: FastifyRequest<{ Params: BaseClasseParamDTO, Body: UpdateClasseDTO }>,
