@@ -41,7 +41,7 @@ export const UpdateTurnoController = async (
 	}
 
 	return reply.send({
-		message: "Turno criado com sucesso.",
+		message: "Turno actializado com sucesso.",
 		data: result.value,
 	});
 };
