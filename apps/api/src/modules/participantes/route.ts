@@ -12,7 +12,7 @@ import { createParticipanteSchema } from "./dto/create-participante.dto";
 import { updateParticipanteSchema } from "./dto/update-participante.dto";
 
 const READ_ROLES = [Perfil.ADMINISTRADOR, Perfil.COORDENADOR, Perfil.DIRECCAO] as const;
-const WRITE_ROLES = [Perfil.ADMINISTRADOR] as const;
+const WRITE_ROLES = [Perfil.ADMINISTRADOR, Perfil.COORDENADOR,] as const;
 
 export const ParticipanteRoute: FastifyPluginAsyncZod = async (server) => {
 	server.get(
