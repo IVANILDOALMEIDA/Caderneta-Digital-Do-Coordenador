@@ -6,7 +6,7 @@ export const RestoreTurmaController = async (
 	request: FastifyRequest<{ Params: BaseTurmaParamDTO }>,
 	reply: FastifyReply,
 ) => {
-   const parsedParams = baseTurmaParamSchema.safeParse(request.params);
+	const parsedParams = baseTurmaParamSchema.safeParse(request.params);
 
 	if (!parsedParams.success) {
 		return reply.status(400).type("application/problem+json").send({
@@ -25,6 +25,6 @@ export const RestoreTurmaController = async (
 	}
 
 	return reply.send({
-		message: "Turma reativada com sucesso."
+		message: "Turma reativada com sucesso.",
 	});
 };

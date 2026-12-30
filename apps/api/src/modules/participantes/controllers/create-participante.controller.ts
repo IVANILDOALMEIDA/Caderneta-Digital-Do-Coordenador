@@ -1,20 +1,29 @@
 import { FastifyReply, FastifyRequest } from "fastify";
 import { createParticipanteUseCase } from "../useCases/create-participante.useCase";
-import { type CreateParticipanteDTO, createParticipanteSchema  } from "../dto/create-participante.dto";
-import { BaseParticipanteParamDTO, baseParticipanteParamSchema } from "../dto/metadate.dto";
+import {
+	type CreateParticipanteDTO,
+	createParticipanteSchema,
+} from "../dto/create-participante.dto";
+import {
+	BaseParticipanteParamDTO,
+	baseParticipanteParamSchema,
+} from "../dto/metadate.dto";
 
 export const CreateParticipanteController = async (
-	request: FastifyRequest<{ Params: BaseParticipanteParamDTO, Body: CreateParticipanteDTO }>,
+	request: FastifyRequest<{
+		Params: BaseParticipanteParamDTO;
+		Body: CreateParticipanteDTO;
+	}>,
 	reply: FastifyReply,
 ) => {
 	const parsedParams = baseParticipanteParamSchema.safeParse(request.params);
-				
-		if (!parsedParams.success) {
-			return reply.status(400).type("application/problem+json").send({
-				message: "Parâmetros de consulta inválidos",
-				issues: parsedParams.error.issues,
-			});
-		}
+
+	if (!parsedParams.success) {
+		return reply.status(400).type("application/problem+json").send({
+			message: "Parâmetros de consulta inválidos",
+			issues: parsedParams.error.issues,
+		});
+	}
 
 	const parsed = createParticipanteSchema.safeParse(request.body);
 
@@ -30,7 +39,7 @@ export const CreateParticipanteController = async (
 				})),
 			});
 	}
-	
+
 	const result = await createParticipanteUseCase.execute({
 		ocorrenciaId: +parsedParams.data.ocorrenciaId,
 		nome: parsed.data.nome,

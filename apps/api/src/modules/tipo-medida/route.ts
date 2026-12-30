@@ -13,7 +13,11 @@ import { createTipoMedidaSchema } from "./dto/create-tipo-medida.dto";
 import { updateTipoMedidaSchema } from "./dto/update-tipo-medida.dto";
 import { paginationParamsSchema } from "@/shared/kernel/types/pagination.type";
 
-const READ_ROLES = [Perfil.ADMINISTRADOR, Perfil.COORDENADOR, Perfil.DIRECCAO] as const;
+const READ_ROLES = [
+	Perfil.ADMINISTRADOR,
+	Perfil.COORDENADOR,
+	Perfil.DIRECCAO,
+] as const;
 const WRITE_ROLES = [Perfil.ADMINISTRADOR, Perfil.COORDENADOR] as const;
 
 export const TipoMedidaRoute: FastifyPluginAsyncZod = async (server) => {
@@ -23,7 +27,8 @@ export const TipoMedidaRoute: FastifyPluginAsyncZod = async (server) => {
 			schema: {
 				tags: ["TipoMedida"],
 				summary: "Listar tipo de medidas",
-				description: "Retorna os tipo de medidas com suporte a paginação.",
+				description:
+					"Retorna os tipo de medidas com suporte a paginação.",
 				security: [{ bearerAuth: [] }],
 				querystring: paginationParamsSchema,
 			},

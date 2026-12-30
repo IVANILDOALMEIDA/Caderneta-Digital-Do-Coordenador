@@ -1,12 +1,15 @@
 import { FastifyReply, FastifyRequest } from "fastify";
 import { createTipoMedidaUseCase } from "../useCases/create-tipo-medida.useCase";
-import { type CreateTipoMedidaDTO, createTipoMedidaSchema  } from "../dto/create-tipo-medida.dto";
+import {
+	type CreateTipoMedidaDTO,
+	createTipoMedidaSchema,
+} from "../dto/create-tipo-medida.dto";
 
 export const CreateTipoMedidaController = async (
 	request: FastifyRequest<{ Body: CreateTipoMedidaDTO }>,
 	reply: FastifyReply,
 ) => {
-   const parsed = createTipoMedidaSchema.safeParse(request.body);
+	const parsed = createTipoMedidaSchema.safeParse(request.body);
 
 	if (!parsed.success) {
 		return reply

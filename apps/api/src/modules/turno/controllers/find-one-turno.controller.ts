@@ -6,7 +6,7 @@ export const FindOneTurnoController = async (
 	request: FastifyRequest<{ Params: BaseTurnoParamDTO }>,
 	reply: FastifyReply,
 ) => {
-    const parsedParams = baseTurnoParamSchema.safeParse(request.params);
+	const parsedParams = baseTurnoParamSchema.safeParse(request.params);
 
 	if (!parsedParams.success) {
 		return reply.status(400).type("application/problem+json").send({

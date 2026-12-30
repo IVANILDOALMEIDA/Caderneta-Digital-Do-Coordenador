@@ -1,7 +1,7 @@
 import z from "zod";
 
 export const baseTurnoParamSchema = z.object({
-    id: z.coerce.number()
+	id: z.coerce.number(),
 });
 
-export type BaseTurnoParamDTO = z.infer<typeof baseTurnoParamSchema>
+export type BaseTurnoParamDTO = z.infer<typeof baseTurnoParamSchema>;

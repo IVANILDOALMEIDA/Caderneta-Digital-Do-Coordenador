@@ -1,12 +1,15 @@
 import { FastifyReply, FastifyRequest } from "fastify";
 import { findOneTipoMedidaUseCase } from "../useCases/find-one-tipo-medida.useCase";
-import { BaseTipoMedidaParamDTO, baseTipoMedidaParamSchema } from "../dto/metadate.dto";
+import {
+	BaseTipoMedidaParamDTO,
+	baseTipoMedidaParamSchema,
+} from "../dto/metadate.dto";
 
 export const FindOneTipoMedidaController = async (
 	request: FastifyRequest<{ Params: BaseTipoMedidaParamDTO }>,
 	reply: FastifyReply,
 ) => {
-    const parsedParams = baseTipoMedidaParamSchema.safeParse(request.params);
+	const parsedParams = baseTipoMedidaParamSchema.safeParse(request.params);
 
 	if (!parsedParams.success) {
 		return reply.status(400).type("application/problem+json").send({

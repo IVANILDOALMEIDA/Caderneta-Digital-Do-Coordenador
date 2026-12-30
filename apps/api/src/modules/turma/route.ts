@@ -12,48 +12,44 @@ import { DeleteTurmaController } from "./controllers/delete-turma.controller";
 import { RestoreTurmaController } from "./controllers/restore-turma.controller";
 
 export const TurmaRoute: FastifyPluginAsyncZod = async (server) => {
-    server.get(
+	server.get(
 		"/",
 		{
 			schema: {
 				tags: ["Turma"],
 				summary: "Listar turmas",
-				description:
-					"Retorna os turmas com suporte a paginação.",
+				description: "Retorna os turmas com suporte a paginação.",
 				security: [{ bearerAuth: [] }],
-                querystring: paginationParamsSchema,
+				querystring: paginationParamsSchema,
 			},
 			preHandler: ensureAuthenticated,
 		},
 		FindAllTurmaController,
 	);
 
-     server.get(
+	server.get(
 		"/:id",
 		{
 			schema: {
 				tags: ["Turma"],
 				summary: "Obter turma por id",
-				description:
-					"Busca os detalhes do turma.",
-				
+				description: "Busca os detalhes do turma.",
+
 				security: [{ bearerAuth: [] }],
 				params: baseTurmaParamSchema,
-				
 			},
 			preHandler: ensureAuthenticated,
 		},
 		FindOneTurmaController,
 	);
 
-    server.post(
+	server.post(
 		"/",
 		{
 			schema: {
 				tags: ["Turma"],
 				summary: "Criar turma",
-				description:
-					"Cria um novo turma.",
+				description: "Cria um novo turma.",
 				security: [{ bearerAuth: [] }],
 				body: createTurmaSchema,
 			},
@@ -62,55 +58,49 @@ export const TurmaRoute: FastifyPluginAsyncZod = async (server) => {
 		CreateTurmaController,
 	);
 
-    server.put(
+	server.put(
 		"/:id",
 		{
 			schema: {
 				tags: ["Turma"],
 				summary: "Actualizar turma",
-				description:
-					"Actualizar um turma.",
+				description: "Actualizar um turma.",
 				security: [{ bearerAuth: [] }],
 				params: baseTurmaParamSchema,
-                body: updateTurmaSchema,
-				
+				body: updateTurmaSchema,
 			},
 			preHandler: ensureAuthenticated,
 		},
 		UpdateTurmaController,
 	);
 
-     server.delete(
+	server.delete(
 		"/:id",
 		{
 			schema: {
 				tags: ["Turma"],
 				summary: "Apagar turma",
-				description:
-					"Apagar um turma.",
+				description: "Apagar um turma.",
 				security: [{ bearerAuth: [] }],
 				params: baseTurmaParamSchema,
-				
 			},
 			preHandler: ensureAuthenticated,
 		},
 		DeleteTurmaController,
 	);
 
-    server.post(
+	server.post(
 		"/:id/restore",
 		{
 			schema: {
 				tags: ["Turma"],
 				summary: "Reativar turma",
-				description:
-					"Reativar um turma.",
+				description: "Reativar um turma.",
 				security: [{ bearerAuth: [] }],
 				params: baseTurmaParamSchema,
-				
 			},
 			preHandler: ensureAuthenticated,
 		},
 		RestoreTurmaController,
 	);
-}
+};

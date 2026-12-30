@@ -12,106 +12,95 @@ import { DeleteCursoController } from "./controllers/delete-curso.controller";
 import { RestoreCursoController } from "./controllers/restore-curso.controller";
 
 export const CursoRoute: FastifyPluginAsyncZod = async (server) => {
-    server.get(
+	server.get(
 		"/",
 		{
 			schema: {
 				tags: ["Curso"],
 				summary: "Listar cursos",
-				description:
-					"Retorna os cursos com suporte a paginação.",
+				description: "Retorna os cursos com suporte a paginação.",
 				security: [{ bearerAuth: [] }],
-                querystring: paginationParamsSchema,
+				querystring: paginationParamsSchema,
 			},
 			preHandler: ensureAuthenticated,
 		},
 		FindAllCursoController,
 	);
 
-     server.get(
+	server.get(
 		"/:id",
 		{
 			schema: {
 				tags: ["Curso"],
 				summary: "Obter curso por id",
-				description:
-					"Busca os detalhes do curso.",
-				
+				description: "Busca os detalhes do curso.",
+
 				security: [{ bearerAuth: [] }],
 				params: baseCursoParamSchema,
-				
 			},
 			preHandler: ensureAuthenticated,
 		},
 		FindOneCursoController,
 	);
 
-    server.post(
+	server.post(
 		"/",
 		{
 			schema: {
 				tags: ["Curso"],
 				summary: "Criar curso",
-				description:
-					"Cria um novo curso.",
+				description: "Cria um novo curso.",
 				security: [{ bearerAuth: [] }],
 				body: createCursoSchema,
-				
 			},
 			preHandler: ensureAuthenticated,
 		},
 		CreateCursoController,
 	);
 
-    server.put(
+	server.put(
 		"/:id",
 		{
 			schema: {
 				tags: ["Curso"],
 				summary: "Actualizar curso",
-				description:
-					"Actualizar um curso.",
+				description: "Actualizar um curso.",
 				security: [{ bearerAuth: [] }],
 				params: baseCursoParamSchema,
-                body: updateCursoSchema,
-				
+				body: updateCursoSchema,
 			},
 			preHandler: ensureAuthenticated,
 		},
 		UpdateCursoController,
 	);
 
-     server.delete(
+	server.delete(
 		"/:id",
 		{
 			schema: {
 				tags: ["Curso"],
 				summary: "Apagar curso",
-				description:
-					"Apagar um curso.",
+				description: "Apagar um curso.",
 				security: [{ bearerAuth: [] }],
 				params: baseCursoParamSchema,
-				
 			},
 			preHandler: ensureAuthenticated,
 		},
 		DeleteCursoController,
 	);
 
-    server.post(
+	server.post(
 		"/:id/restore",
 		{
 			schema: {
 				tags: ["Curso"],
 				summary: "Reativar curso",
-				description:
-					"Reativar um curso.",
+				description: "Reativar um curso.",
 				security: [{ bearerAuth: [] }],
 				params: baseCursoParamSchema,
-				
 			},
 			preHandler: ensureAuthenticated,
 		},
 		RestoreCursoController,
 	);
-}
+};

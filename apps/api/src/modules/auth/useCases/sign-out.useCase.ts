@@ -3,7 +3,7 @@ import { Either, right } from "@/shared/kernel/errors/either";
 import { AppError } from "@/shared/kernel/errors/defaults";
 
 export class SignOutUseCase {
-    constructor(private readonly repository: SignOutRepository) {}
+	constructor(private readonly repository: SignOutRepository) {}
 
 	async execute(sessionId: number): Promise<Either<AppError, void>> {
 		await this.repository.revokeSession(sessionId, "TERMINO_SESSAO");
@@ -11,4 +11,4 @@ export class SignOutUseCase {
 	}
 }
 
-export const signOutUseCase = new SignOutUseCase(new SignOutRepository())
+export const signOutUseCase = new SignOutUseCase(new SignOutRepository());

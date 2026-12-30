@@ -1,12 +1,15 @@
 import { FastifyReply, FastifyRequest } from "fastify";
 import { deleteTipoMedidaUseCase } from "../useCases/delete-tipo-medida.useCase";
-import { BaseTipoMedidaParamDTO, baseTipoMedidaParamSchema } from "../dto/metadate.dto";
+import {
+	BaseTipoMedidaParamDTO,
+	baseTipoMedidaParamSchema,
+} from "../dto/metadate.dto";
 
 export const DeleteTipoMedidaController = async (
 	request: FastifyRequest<{ Params: BaseTipoMedidaParamDTO }>,
 	reply: FastifyReply,
 ) => {
-   const parsedParams = baseTipoMedidaParamSchema.safeParse(request.params);
+	const parsedParams = baseTipoMedidaParamSchema.safeParse(request.params);
 
 	if (!parsedParams.success) {
 		return reply.status(400).type("application/problem+json").send({
@@ -25,6 +28,6 @@ export const DeleteTipoMedidaController = async (
 	}
 
 	return reply.send({
-		message: "Tipo de medida apagado com sucesso."
+		message: "Tipo de medida apagado com sucesso.",
 	});
 };

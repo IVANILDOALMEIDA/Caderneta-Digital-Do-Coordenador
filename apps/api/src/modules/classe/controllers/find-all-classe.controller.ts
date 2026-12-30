@@ -1,12 +1,15 @@
 import { FastifyReply, FastifyRequest } from "fastify";
 import { findAllClasseUseCase } from "../useCases/find-all-classe.useCase";
-import { PaginationParams, paginationParamsSchema } from "@/shared/kernel/types/pagination.type";
+import {
+	PaginationParams,
+	paginationParamsSchema,
+} from "@/shared/kernel/types/pagination.type";
 
 export const FindAllClasseController = async (
 	request: FastifyRequest<{ Querystring: PaginationParams }>,
 	reply: FastifyReply,
 ) => {
-    const parsedQueries = paginationParamsSchema.safeParse(request.query);
+	const parsedQueries = paginationParamsSchema.safeParse(request.query);
 
 	if (!parsedQueries.success) {
 		return reply.status(400).type("application/problem+json").send({

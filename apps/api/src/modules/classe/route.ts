@@ -12,106 +12,95 @@ import { RestoreClasseController } from "./controllers/restore-classe.controller
 import { paginationParamsSchema } from "@/shared/kernel/types/pagination.type";
 
 export const ClasseRoute: FastifyPluginAsyncZod = async (server) => {
-    server.get(
+	server.get(
 		"/",
 		{
 			schema: {
 				tags: ["Classe"],
 				summary: "Listar classes",
-				description:
-					"Retorna os classes com suporte a paginação.",
+				description: "Retorna os classes com suporte a paginação.",
 				security: [{ bearerAuth: [] }],
-                querystring: paginationParamsSchema,
+				querystring: paginationParamsSchema,
 			},
 			preHandler: ensureAuthenticated,
 		},
 		FindAllClasseController,
 	);
 
-     server.get(
+	server.get(
 		"/:id",
 		{
 			schema: {
 				tags: ["Classe"],
 				summary: "Obter classe por id",
-				description:
-					"Busca os detalhes do classe.",
-				
+				description: "Busca os detalhes do classe.",
+
 				security: [{ bearerAuth: [] }],
 				params: baseClasseParamSchema,
-				
 			},
 			preHandler: ensureAuthenticated,
 		},
 		FindOneClasseController,
 	);
 
-    server.post(
+	server.post(
 		"/",
 		{
 			schema: {
 				tags: ["Classe"],
 				summary: "Criar classe",
-				description:
-					"Cria um novo classe.",
+				description: "Cria um novo classe.",
 				security: [{ bearerAuth: [] }],
 				body: createClasseSchema,
-				
 			},
 			preHandler: ensureAuthenticated,
 		},
 		CreateClasseController,
 	);
 
-    server.put(
+	server.put(
 		"/:id",
 		{
 			schema: {
 				tags: ["Classe"],
 				summary: "Actualizar classe",
-				description:
-					"Actualizar um classe.",
+				description: "Actualizar um classe.",
 				security: [{ bearerAuth: [] }],
 				params: baseClasseParamSchema,
-                body: updateClasseSchema,
-				
+				body: updateClasseSchema,
 			},
 			preHandler: ensureAuthenticated,
 		},
 		UpdateClasseController,
 	);
 
-     server.delete(
+	server.delete(
 		"/:id",
 		{
 			schema: {
 				tags: ["Classe"],
 				summary: "Apagar classe",
-				description:
-					"Apagar um classe.",
+				description: "Apagar um classe.",
 				security: [{ bearerAuth: [] }],
 				params: baseClasseParamSchema,
-				
 			},
 			preHandler: ensureAuthenticated,
 		},
 		DeleteClasseController,
 	);
 
-    server.post(
+	server.post(
 		"/:id/restore",
 		{
 			schema: {
 				tags: ["Classe"],
 				summary: "Reativar classe",
-				description:
-					"Reativar um classe.",
+				description: "Reativar um classe.",
 				security: [{ bearerAuth: [] }],
 				params: baseClasseParamSchema,
-				
 			},
 			preHandler: ensureAuthenticated,
 		},
 		RestoreClasseController,
 	);
-}
+};

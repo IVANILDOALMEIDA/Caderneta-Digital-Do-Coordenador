@@ -6,7 +6,7 @@ export const FindOneCursoController = async (
 	request: FastifyRequest<{ Params: BaseCursoParamDTO }>,
 	reply: FastifyReply,
 ) => {
-    const parsedParams = baseCursoParamSchema.safeParse(request.params);
+	const parsedParams = baseCursoParamSchema.safeParse(request.params);
 
 	if (!parsedParams.success) {
 		return reply.status(400).type("application/problem+json").send({

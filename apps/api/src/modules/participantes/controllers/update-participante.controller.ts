@@ -1,10 +1,21 @@
 import { FastifyReply, FastifyRequest } from "fastify";
 import { updateParticipanteUseCase } from "../useCases/update-participante.useCase";
-import { type UpdateParticipanteDTO, updateParticipanteSchema  } from "../dto/update-participante.dto";
-import { BaseParticipanteParamDTO, baseParticipanteParamSchema, ParticipanteByIdParams, participanteByIdParamsSchema } from "../dto/metadate.dto";
+import {
+	type UpdateParticipanteDTO,
+	updateParticipanteSchema,
+} from "../dto/update-participante.dto";
+import {
+	BaseParticipanteParamDTO,
+	baseParticipanteParamSchema,
+	ParticipanteByIdParams,
+	participanteByIdParamsSchema,
+} from "../dto/metadate.dto";
 
 export const UpdateParticipanteController = async (
-	request: FastifyRequest<{ Params: ParticipanteByIdParams, Body: UpdateParticipanteDTO }>,
+	request: FastifyRequest<{
+		Params: ParticipanteByIdParams;
+		Body: UpdateParticipanteDTO;
+	}>,
 	reply: FastifyReply,
 ) => {
 	const parsedParams = participanteByIdParamsSchema.safeParse(request.params);
@@ -16,7 +27,7 @@ export const UpdateParticipanteController = async (
 		});
 	}
 
-   const parsed = updateParticipanteSchema.safeParse(request.body);
+	const parsed = updateParticipanteSchema.safeParse(request.body);
 
 	if (!parsed.success) {
 		return reply
@@ -30,8 +41,12 @@ export const UpdateParticipanteController = async (
 				})),
 			});
 	}
-	const { id: participanteId, ocorrenciaId} = parsedParams.data;
-	const result = await updateParticipanteUseCase.execute(participanteId, ocorrenciaId, parsed.data);
+	const { id: participanteId, ocorrenciaId } = parsedParams.data;
+	const result = await updateParticipanteUseCase.execute(
+		participanteId,
+		ocorrenciaId,
+		parsed.data,
+	);
 
 	if (result.isLeft()) {
 		return reply

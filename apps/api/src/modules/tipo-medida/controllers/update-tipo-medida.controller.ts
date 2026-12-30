@@ -1,10 +1,19 @@
 import { FastifyReply, FastifyRequest } from "fastify";
 import { updateTipoMedidaUseCase } from "../useCases/update-tipo-medida.useCase";
-import { type UpdateTipoMedidaDTO, updateTipoMedidaSchema  } from "../dto/update-tipo-medida.dto";
-import { BaseTipoMedidaParamDTO, baseTipoMedidaParamSchema } from "../dto/metadate.dto";
+import {
+	type UpdateTipoMedidaDTO,
+	updateTipoMedidaSchema,
+} from "../dto/update-tipo-medida.dto";
+import {
+	BaseTipoMedidaParamDTO,
+	baseTipoMedidaParamSchema,
+} from "../dto/metadate.dto";
 
 export const UpdateTipoMedidaController = async (
-	request: FastifyRequest<{ Params: BaseTipoMedidaParamDTO, Body: UpdateTipoMedidaDTO }>,
+	request: FastifyRequest<{
+		Params: BaseTipoMedidaParamDTO;
+		Body: UpdateTipoMedidaDTO;
+	}>,
 	reply: FastifyReply,
 ) => {
 	const parsedParams = baseTipoMedidaParamSchema.safeParse(request.params);
@@ -16,7 +25,7 @@ export const UpdateTipoMedidaController = async (
 		});
 	}
 
-   const parsed = updateTipoMedidaSchema.safeParse(request.body);
+	const parsed = updateTipoMedidaSchema.safeParse(request.body);
 
 	if (!parsed.success) {
 		return reply

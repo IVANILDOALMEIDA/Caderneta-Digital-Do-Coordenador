@@ -1,19 +1,22 @@
 import { Curso, db } from "@/shared/infra/database";
 import { CreateCursoDTO } from "../dto/create-curso.dto";
 import { UpdateCursoDTO } from "../dto/update-curso.dto";
-import { Pagination, PaginationParams } from "@/shared/kernel/types/pagination.type";
+import {
+	Pagination,
+	PaginationParams,
+} from "@/shared/kernel/types/pagination.type";
 
 interface FindAllParams extends PaginationParams {
-    path: string;
+	path: string;
 }
 
 export class CursoRepository {
-    async findAll({
-            page = 1,
-            limit = 10,
-            path,
-        }: FindAllParams): Promise<Pagination<Curso>>{
-         const skip = (page - 1) * limit;
+	async findAll({
+		page = 1,
+		limit = 10,
+		path,
+	}: FindAllParams): Promise<Pagination<Curso>> {
+		const skip = (page - 1) * limit;
 		const where = { activo: true };
 
 		const [data, total] = await Promise.all([
@@ -42,46 +45,46 @@ export class CursoRepository {
 				total,
 			},
 		};
-    }
-    
-    async findOne(cursoId: number) {
-        return db.curso.findUnique({ where: { id: cursoId, activo: true }});
-    }
-    
-    async findByName(nome: string) {
-        return db.curso.findUnique({ where: { nome, activo: true }});
-    }
-    
-    async create(data: CreateCursoDTO) {
-        return await db.curso.create({
-            data: {
-                nome: data.nome,
-                activo: data.activo
-            }
-        })
-    }
-    
-    async update(cursoId: number, data: UpdateCursoDTO) {
-         return await db.curso.update({
-            where: { id: cursoId },
-            data: {
-                nome: data.nome,
-                activo: data.activo
-            }
-        })
-    }
-    
-    async softDelete(cursoId: number) {
-        return await db.curso.update({
-            where: { id: cursoId },
-            data: { activo: false }
-        })
-    }
+	}
 
-    async restore(cursoId: number) {
-        return await db.curso.update({
-            where: { id: cursoId },
-            data: { activo: true }
-        })
-    }
+	async findOne(cursoId: number) {
+		return db.curso.findUnique({ where: { id: cursoId, activo: true } });
+	}
+
+	async findByName(nome: string) {
+		return db.curso.findUnique({ where: { nome, activo: true } });
+	}
+
+	async create(data: CreateCursoDTO) {
+		return await db.curso.create({
+			data: {
+				nome: data.nome,
+				activo: data.activo,
+			},
+		});
+	}
+
+	async update(cursoId: number, data: UpdateCursoDTO) {
+		return await db.curso.update({
+			where: { id: cursoId },
+			data: {
+				nome: data.nome,
+				activo: data.activo,
+			},
+		});
+	}
+
+	async softDelete(cursoId: number) {
+		return await db.curso.update({
+			where: { id: cursoId },
+			data: { activo: false },
+		});
+	}
+
+	async restore(cursoId: number) {
+		return await db.curso.update({
+			where: { id: cursoId },
+			data: { activo: true },
+		});
+	}
 }

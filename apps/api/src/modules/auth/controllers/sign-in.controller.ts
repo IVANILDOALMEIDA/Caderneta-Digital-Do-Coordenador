@@ -45,7 +45,7 @@ export const SignInController = async (
 		name: user.nome,
 		username: user.identificador,
 		iss: "caderneta-api",
-		aud: "caderneta-client"
+		aud: "caderneta-client",
 	};
 
 	const accessToken = request.server.jwt.sign(payload, {

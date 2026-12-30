@@ -1,12 +1,15 @@
 import { FastifyReply, FastifyRequest } from "fastify";
 import { createClasseUseCase } from "../useCases/create-classe.useCase";
-import { type CreateClasseDTO, createClasseSchema  } from "../dto/create-classe.dto";
+import {
+	type CreateClasseDTO,
+	createClasseSchema,
+} from "../dto/create-classe.dto";
 
 export const CreateClasseController = async (
 	request: FastifyRequest<{ Body: CreateClasseDTO }>,
 	reply: FastifyReply,
 ) => {
-   const parsed = createClasseSchema.safeParse(request.body);
+	const parsed = createClasseSchema.safeParse(request.body);
 
 	if (!parsed.success) {
 		return reply
