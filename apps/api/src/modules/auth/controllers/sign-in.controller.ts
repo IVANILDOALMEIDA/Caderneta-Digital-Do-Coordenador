@@ -1,16 +1,19 @@
-import { FastifyReply, FastifyRequest } from "fastify";
-import { SignInDTO, signInSchema } from "../dto/sign-in.dto";
+import type { FastifyReply, FastifyRequest } from "fastify";
+import type { JWTPayload } from "@/shared/kernel/types/fastify-jwt";
+import { type SignInDTO, signInSchema } from "../dto/sign-in.dto";
 import { signInUseCase } from "../useCases/sign-in.useCase";
 
 const ACCESS_TOKEN_EXPIRES_IN = "10m";
 const ACCESS_TOKEN_EXPIRES_IN_SECONDS = 10 * 60;
+const JWT_ISSUER = "caderneta-api";
+const JWT_AUDIENCE = "caderneta-api";
 
 export const SignInController = async (
 	request: FastifyRequest<{ Body: SignInDTO }>,
 	reply: FastifyReply,
 ) => {
 	const parsed = signInSchema.safeParse(request.body);
-	
+
 	if (!parsed.success) {
 		return reply
 			.status(400)
@@ -26,8 +29,6 @@ export const SignInController = async (
 
 	const result = await signInUseCase.execute(parsed.data);
 
-	console.log({ result });
-
 	if (result.isLeft()) {
 		return reply
 			.status(result.value.statusCode)
@@ -37,22 +38,21 @@ export const SignInController = async (
 
 	const { sessionId, user, refreshToken } = result.value;
 
-	const payload = {
+	const payload: JWTPayload = {
 		sub: String(user.id),
 		sid: String(sessionId),
 		perfil: user.perfil,
 		name: user.nome,
 		username: user.identificador,
+		iss: "caderneta-api",
+		aud: "caderneta-client"
 	};
 
-	const accessToken = request.server.jwt.sign(
-		payload,
-		{
-			iss: "caderneta-api",
-			aud: "caderneta-api",
-			expiresIn: ACCESS_TOKEN_EXPIRES_IN,
-		},
-	);
+	const accessToken = request.server.jwt.sign(payload, {
+		iss: JWT_ISSUER,
+		aud: JWT_AUDIENCE,
+		expiresIn: ACCESS_TOKEN_EXPIRES_IN,
+	});
 
 	return reply.send({
 		message: "Login realizado com sucesso.",
