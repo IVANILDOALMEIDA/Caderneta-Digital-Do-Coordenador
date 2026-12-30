@@ -2,7 +2,11 @@ import type { FastifyPluginAsyncZod } from "fastify-type-provider-zod";
 import { Perfil } from "@/shared/infra/database";
 import { ensureAuthenticated } from "@/shared/infra/http/middlewares/ensure-authenticated";
 import { can } from "@/shared/infra/http/middlewares/can.middleware";
-import { baseParticipanteParamSchema, listParticipantesQuerySchema, participanteByIdParamsSchema } from "./dto/metadate.dto";
+import {
+	baseParticipanteParamSchema,
+	listParticipantesQuerySchema,
+	participanteByIdParamsSchema,
+} from "./dto/metadate.dto";
 import { FindAllParticipanteController } from "./controllers/find-all-participante.controller";
 import { FindOneParticipanteController } from "./controllers/find-one-participante.controller";
 import { CreateParticipanteController } from "./controllers/create-participante.controller";
@@ -11,8 +15,12 @@ import { DeleteParticipanteController } from "./controllers/delete-participante.
 import { createParticipanteSchema } from "./dto/create-participante.dto";
 import { updateParticipanteSchema } from "./dto/update-participante.dto";
 
-const READ_ROLES = [Perfil.ADMINISTRADOR, Perfil.COORDENADOR, Perfil.DIRECCAO] as const;
-const WRITE_ROLES = [Perfil.ADMINISTRADOR, Perfil.COORDENADOR,] as const;
+const READ_ROLES = [
+	Perfil.ADMINISTRADOR,
+	Perfil.COORDENADOR,
+	Perfil.DIRECCAO,
+] as const;
+const WRITE_ROLES = [Perfil.ADMINISTRADOR, Perfil.COORDENADOR] as const;
 
 export const ParticipanteRoute: FastifyPluginAsyncZod = async (server) => {
 	server.get(
@@ -21,7 +29,8 @@ export const ParticipanteRoute: FastifyPluginAsyncZod = async (server) => {
 			schema: {
 				tags: ["Participante"],
 				summary: "Listar participantes",
-				description: "Retorna os participantes com suporte a paginação.",
+				description:
+					"Retorna os participantes com suporte a paginação.",
 				security: [{ bearerAuth: [] }],
 				params: baseParticipanteParamSchema,
 				querystring: listParticipantesQuerySchema,

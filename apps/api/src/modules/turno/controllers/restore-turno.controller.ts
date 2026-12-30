@@ -6,7 +6,7 @@ export const RestoreTurnoController = async (
 	request: FastifyRequest<{ Params: BaseTurnoParamDTO }>,
 	reply: FastifyReply,
 ) => {
-   const parsedParams = baseTurnoParamSchema.safeParse(request.params);
+	const parsedParams = baseTurnoParamSchema.safeParse(request.params);
 
 	if (!parsedParams.success) {
 		return reply.status(400).type("application/problem+json").send({
@@ -25,6 +25,6 @@ export const RestoreTurnoController = async (
 	}
 
 	return reply.send({
-		message: "Turno reativado com sucesso."
+		message: "Turno reativado com sucesso.",
 	});
 };

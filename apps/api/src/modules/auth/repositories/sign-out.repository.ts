@@ -1,7 +1,7 @@
-import { db, MotivoRevogacao } from "@/shared/infra/database"
+import { db, MotivoRevogacao } from "@/shared/infra/database";
 
 export class SignOutRepository {
-    async revokeSession(sessionId: number, rasao: MotivoRevogacao) {
+	async revokeSession(sessionId: number, rasao: MotivoRevogacao) {
 		await db.sessao.updateMany({
 			where: {
 				id: sessionId,

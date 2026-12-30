@@ -6,7 +6,7 @@ export const DeleteClasseController = async (
 	request: FastifyRequest<{ Params: BaseClasseParamDTO }>,
 	reply: FastifyReply,
 ) => {
-   const parsedParams = baseClasseParamSchema.safeParse(request.params);
+	const parsedParams = baseClasseParamSchema.safeParse(request.params);
 
 	if (!parsedParams.success) {
 		return reply.status(400).type("application/problem+json").send({
@@ -25,6 +25,6 @@ export const DeleteClasseController = async (
 	}
 
 	return reply.send({
-		message: "Classe apagada com sucesso."
+		message: "Classe apagada com sucesso.",
 	});
 };

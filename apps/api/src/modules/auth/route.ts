@@ -1,12 +1,12 @@
 import type { FastifyPluginAsyncZod } from "fastify-type-provider-zod";
-import { SignInController } from "./controllers/sign-in.controller"
-import { SignOutController } from "./controllers/sign-out.controller"
-import { MeController } from "./controllers/me.controller"
+import { SignInController } from "./controllers/sign-in.controller";
+import { SignOutController } from "./controllers/sign-out.controller";
+import { MeController } from "./controllers/me.controller";
 import { ensureAuthenticated } from "@/shared/infra/http/middlewares/ensure-authenticated";
 import { signInSchema } from "./dto/sign-in.dto";
 
 export const AuthRoute: FastifyPluginAsyncZod = async (server) => {
-    server.post(
+	server.post(
 		"/sign-in",
 		{
 			schema: {
@@ -14,13 +14,13 @@ export const AuthRoute: FastifyPluginAsyncZod = async (server) => {
 				summary: "Fazer login",
 				description:
 					"Autentica um utilizador e retorna um access token JWT.",
-				body: signInSchema,	
+				body: signInSchema,
 			},
 		},
 		SignInController,
 	);
 
-    server.post(
+	server.post(
 		"/sign-out",
 		{
 			schema: {
@@ -34,7 +34,7 @@ export const AuthRoute: FastifyPluginAsyncZod = async (server) => {
 		SignOutController,
 	);
 
-    server.get(
+	server.get(
 		"/me",
 		{
 			schema: {
@@ -46,4 +46,4 @@ export const AuthRoute: FastifyPluginAsyncZod = async (server) => {
 		},
 		MeController,
 	);
-}
+};

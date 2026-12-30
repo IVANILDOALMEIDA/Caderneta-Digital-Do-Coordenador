@@ -1,12 +1,15 @@
 import { FastifyReply, FastifyRequest } from "fastify";
 import { createTurnoUseCase } from "../useCases/create-turno.useCase";
-import { type CreateTurnoDTO, createTurnoSchema  } from "../dto/create-turno.dto";
+import {
+	type CreateTurnoDTO,
+	createTurnoSchema,
+} from "../dto/create-turno.dto";
 
 export const CreateTurnoController = async (
 	request: FastifyRequest<{ Body: CreateTurnoDTO }>,
 	reply: FastifyReply,
 ) => {
-   const parsed = createTurnoSchema.safeParse(request.body);
+	const parsed = createTurnoSchema.safeParse(request.body);
 
 	if (!parsed.success) {
 		return reply

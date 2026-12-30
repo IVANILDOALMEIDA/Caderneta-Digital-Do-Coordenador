@@ -13,7 +13,11 @@ import { createTurnoSchema } from "./dto/create-turno.dto";
 import { updateTurnoSchema } from "./dto/update-turno.dto";
 import { paginationParamsSchema } from "@/shared/kernel/types/pagination.type";
 
-const READ_ROLES = [Perfil.ADMINISTRADOR, Perfil.COORDENADOR, Perfil.DIRECCAO] as const;
+const READ_ROLES = [
+	Perfil.ADMINISTRADOR,
+	Perfil.COORDENADOR,
+	Perfil.DIRECCAO,
+] as const;
 const WRITE_ROLES = [Perfil.ADMINISTRADOR] as const;
 
 export const TurnoRoute: FastifyPluginAsyncZod = async (server) => {

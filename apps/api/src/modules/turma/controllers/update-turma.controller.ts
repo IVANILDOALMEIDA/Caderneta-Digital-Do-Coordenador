@@ -1,10 +1,16 @@
 import { FastifyReply, FastifyRequest } from "fastify";
 import { updateTurmaUseCase } from "../useCases/update-turma.useCase";
-import { type UpdateTurmaDTO, updateTurmaSchema  } from "../dto/update-turma.dto";
+import {
+	type UpdateTurmaDTO,
+	updateTurmaSchema,
+} from "../dto/update-turma.dto";
 import { BaseTurmaParamDTO, baseTurmaParamSchema } from "../dto/metadate.dto";
 
 export const UpdateTurmaController = async (
-	request: FastifyRequest<{ Params: BaseTurmaParamDTO, Body: UpdateTurmaDTO }>,
+	request: FastifyRequest<{
+		Params: BaseTurmaParamDTO;
+		Body: UpdateTurmaDTO;
+	}>,
 	reply: FastifyReply,
 ) => {
 	const parsedParams = baseTurmaParamSchema.safeParse(request.params);
@@ -16,7 +22,7 @@ export const UpdateTurmaController = async (
 		});
 	}
 
-   const parsed = updateTurmaSchema.safeParse(request.body);
+	const parsed = updateTurmaSchema.safeParse(request.body);
 
 	if (!parsed.success) {
 		return reply

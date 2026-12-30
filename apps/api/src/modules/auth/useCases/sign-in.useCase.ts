@@ -29,9 +29,6 @@ export class SignInUseCase {
 			.verify(passwordHashToCompare, password)
 			.catch(() => false);
 
-		console.log({ username, password, user, passwordHashToCompare, passwordMatch });
-		
-
 		if (!user || !user.activo || !passwordMatch) {
 			return left(new InvalidCredentialsError("Credenciais inválidas."));
 		}

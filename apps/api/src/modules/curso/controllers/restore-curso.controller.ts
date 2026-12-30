@@ -6,7 +6,7 @@ export const RestoreCursoController = async (
 	request: FastifyRequest<{ Params: BaseCursoParamDTO }>,
 	reply: FastifyReply,
 ) => {
-   const parsedParams = baseCursoParamSchema.safeParse(request.params);
+	const parsedParams = baseCursoParamSchema.safeParse(request.params);
 
 	if (!parsedParams.success) {
 		return reply.status(400).type("application/problem+json").send({
@@ -25,6 +25,6 @@ export const RestoreCursoController = async (
 	}
 
 	return reply.send({
-		message: "Curso reativado com sucesso."
+		message: "Curso reativado com sucesso.",
 	});
 };

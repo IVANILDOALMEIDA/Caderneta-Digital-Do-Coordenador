@@ -1,10 +1,16 @@
 import { FastifyReply, FastifyRequest } from "fastify";
 import { updateClasseUseCase } from "../useCases/update-classe.useCase";
-import { type UpdateClasseDTO, updateClasseSchema  } from "../dto/update-classe.dto";
+import {
+	type UpdateClasseDTO,
+	updateClasseSchema,
+} from "../dto/update-classe.dto";
 import { BaseClasseParamDTO, baseClasseParamSchema } from "../dto/metadate.dto";
 
 export const UpdateClasseController = async (
-	request: FastifyRequest<{ Params: BaseClasseParamDTO, Body: UpdateClasseDTO }>,
+	request: FastifyRequest<{
+		Params: BaseClasseParamDTO;
+		Body: UpdateClasseDTO;
+	}>,
 	reply: FastifyReply,
 ) => {
 	const parsedParams = baseClasseParamSchema.safeParse(request.params);
@@ -16,7 +22,7 @@ export const UpdateClasseController = async (
 		});
 	}
 
-   const parsed = updateClasseSchema.safeParse(request.body);
+	const parsed = updateClasseSchema.safeParse(request.body);
 
 	if (!parsed.success) {
 		return reply
