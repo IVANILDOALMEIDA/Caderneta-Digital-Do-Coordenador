@@ -5,6 +5,10 @@ import { CursoRoute } from '@/modules/curso/route'
 import { TurnoRoute } from '@/modules/turno/route'
 import { ParticipanteRoute } from '@/modules/participantes/route'
 import { AlunoRoute } from "@/modules/aluno/route";
+import { OcorrenciaRoute } from "@/modules/ocorrencia/route";
+
+// seguindo o padrão dos outros módulos:
+
 
 
 
@@ -16,4 +20,5 @@ export async function routes(server: FastifyInstance) {
   server.register(ParticipanteRoute, { prefix: '/ocorrencias/:ocorrenciaId/participantes' })
 
   server.register(AlunoRoute, { prefix:"/aluno"});
+  server.register(OcorrenciaRoute, { prefix: "/ocorrencias" });
 }
