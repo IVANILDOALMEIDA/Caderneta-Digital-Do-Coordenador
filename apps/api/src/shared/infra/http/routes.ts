@@ -6,6 +6,8 @@ import { TurnoRoute } from "@/modules/turno/route";
 import { ParticipanteRoute } from "@/modules/participantes/route";
 import { TipoMedidaRoute } from "@/modules/tipo-medida/route";
 import { MedidaRoute } from "@/modules/medida/route";
+import { AlunoRoute } from "@/modules/aluno/route";
+import { OcorrenciaRoute } from "@/modules/ocorrencia/route";
 
 export async function routes(server: FastifyInstance) {
 	server.register(AuthRoute, { prefix: "/auth" });
@@ -17,4 +19,6 @@ export async function routes(server: FastifyInstance) {
 	server.register(ParticipanteRoute, {
 		prefix: "/ocorrencias/:ocorrenciaId/participantes",
 	});
+	server.register(AlunoRoute, { prefix:"/aluno"});
+  	server.register(OcorrenciaRoute, { prefix: "/ocorrencias" });
 }
