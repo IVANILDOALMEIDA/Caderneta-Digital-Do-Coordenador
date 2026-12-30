@@ -44,8 +44,14 @@ export class TipoMedidaRepository {
             };
         }
     
-    async findOne(tipoMedidaId: number, activo = true ) {
-        return db.tipoMedida.findUnique({ where: { id: tipoMedidaId, activo }});
+    async findOne(tipoMedidaId: number, activo?: boolean) {
+        if (activo === undefined) {
+            return db.tipoMedida.findUnique({ where: { id: tipoMedidaId } });
+        }
+
+        return db.tipoMedida.findFirst({
+            where: { id: tipoMedidaId, activo },
+        });
     }
     
     async findByName(nome: string) {
