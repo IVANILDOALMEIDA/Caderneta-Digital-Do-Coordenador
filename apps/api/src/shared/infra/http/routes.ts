@@ -8,6 +8,7 @@ import { TipoMedidaRoute } from "@/modules/tipo-medida/route";
 import { MedidaRoute } from "@/modules/medida/route";
 import { AlunoRoute } from "@/modules/aluno/route";
 import { OcorrenciaRoute } from "@/modules/ocorrencia/route";
+import { EncarregadoRoute } from "@/modules/encarregado/route";
 
 export async function routes(server: FastifyInstance) {
 	server.register(AuthRoute, { prefix: "/auth" });
@@ -21,4 +22,5 @@ export async function routes(server: FastifyInstance) {
 	});
 	server.register(AlunoRoute, { prefix: "/aluno" });
 	server.register(OcorrenciaRoute, { prefix: "/ocorrencias" });
+	server.register(EncarregadoRoute, { prefix: "/encarregados" });
 }
