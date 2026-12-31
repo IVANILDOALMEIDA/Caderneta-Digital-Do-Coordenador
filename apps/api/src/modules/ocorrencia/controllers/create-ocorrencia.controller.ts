@@ -36,7 +36,10 @@ export const CreateOcorrenciaController = async (
 	}
 
 	try {
-		const result = await createOcorrenciaUseCase.execute(parsed.data, registadaPorId);
+		const result = await createOcorrenciaUseCase.execute(
+			parsed.data,
+			registadaPorId,
+		);
 
 		return reply.send({
 			message: "Ocorrência registada com sucesso.",

@@ -4,7 +4,6 @@ import type { UpdateAlunoDTO } from "../dto/update-aluno.dto";
 import { AlunoRepository } from "../repositories/aluno.repository";
 import { dateOnlyToDate } from "@/shared/kernel/date.utils";
 
-
 const MENSAGEM_REPETIDO =
 	"Já existe outro aluno com este número de processo. Verifique o número indicado.";
 
@@ -32,7 +31,9 @@ export class UpdateAlunoUseCase {
 			input.numeroProcesso !== undefined &&
 			input.numeroProcesso !== aluno.numeroProcesso
 		) {
-			const existente = await this.repository.findByNumeroProcesso(input.numeroProcesso);
+			const existente = await this.repository.findByNumeroProcesso(
+				input.numeroProcesso,
+			);
 			if (existente && existente.id !== id) {
 				throw new AppError(MENSAGEM_REPETIDO, 409);
 			}
@@ -40,8 +41,12 @@ export class UpdateAlunoUseCase {
 
 		try {
 			return await this.repository.update(id, {
-				...(input.numeroProcesso !== undefined && { numeroProcesso: input.numeroProcesso }),
-				...(input.nomeCompleto !== undefined && { nomeCompleto: input.nomeCompleto }),
+				...(input.numeroProcesso !== undefined && {
+					numeroProcesso: input.numeroProcesso,
+				}),
+				...(input.nomeCompleto !== undefined && {
+					nomeCompleto: input.nomeCompleto,
+				}),
 				...(input.dataNascimento !== undefined && {
 					dataNascimento: input.dataNascimento,
 				}),
@@ -56,4 +61,4 @@ export class UpdateAlunoUseCase {
 	}
 }
 
-export const updateAlunoUseCase = new UpdateAlunoUseCase(new AlunoRepository)
+export const updateAlunoUseCase = new UpdateAlunoUseCase(new AlunoRepository());

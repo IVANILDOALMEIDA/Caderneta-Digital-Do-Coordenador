@@ -29,7 +29,9 @@ export class AddAlunosOcorrenciaUseCase {
 		const encontrados = await this.repository.findAlunosByIds(idsNovos);
 		const alunosPorId = new Map(encontrados.map((a) => [a.id, a]));
 
-		const inexistentes = idsNovos.filter((alunoId) => !alunosPorId.has(alunoId));
+		const inexistentes = idsNovos.filter(
+			(alunoId) => !alunosPorId.has(alunoId),
+		);
 		if (inexistentes.length > 0) {
 			throw new AppError(
 				`Os seguintes alunos não existem: ${inexistentes.join(", ")}. Verifique os identificadores indicados.`,
@@ -37,7 +39,9 @@ export class AddAlunosOcorrenciaUseCase {
 			);
 		}
 
-		const desactivados = encontrados.filter((a) => !a.activo).map((a) => a.nomeCompleto);
+		const desactivados = encontrados
+			.filter((a) => !a.activo)
+			.map((a) => a.nomeCompleto);
 		if (desactivados.length > 0) {
 			throw new AppError(
 				`Não é possível associar alunos desactivados: ${desactivados.join(", ")}. Retire-os da lista ou reactive-os primeiro.`,
@@ -48,7 +52,9 @@ export class AddAlunosOcorrenciaUseCase {
 		const jaAssociados = await this.repository.findAlunoLinks(id, idsNovos);
 		if (jaAssociados.length > 0) {
 			const nomes = jaAssociados.map(
-				(vinculo) => alunosPorId.get(vinculo.alunoId)?.nomeCompleto ?? `n.º ${vinculo.alunoId}`,
+				(vinculo) =>
+					alunosPorId.get(vinculo.alunoId)?.nomeCompleto ??
+					`n.º ${vinculo.alunoId}`,
 			);
 			throw new AppError(
 				`${MENSAGEM_JA_ASSOCIADOS}: ${nomes.join(", ")}. Retire-os da lista e tente de novo.`,

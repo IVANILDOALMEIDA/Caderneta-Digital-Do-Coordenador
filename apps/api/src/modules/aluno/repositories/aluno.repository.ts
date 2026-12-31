@@ -13,36 +13,51 @@ export type UpdateAlunoData = Partial<CreateAlunoData>;
 
 export class AlunoRepository {
 	// Listagem com pesquisa por nome ou número de processo e filtro por turma
-	 async list(filtros: ListAlunosDTO) {
+	async list(filtros: ListAlunosDTO) {
 		// Filtros que dependem da turma (turno, curso, classe)
 		const filtrosTurma = {
-		  ...(filtros.turnoId !== undefined ? { turnoId: filtros.turnoId } : {}),
-		  ...(filtros.cursoId !== undefined ? { cursoId: filtros.cursoId } : {}),
-		  ...(filtros.classeId !== undefined ? { classeId: filtros.classeId } : {}),
+			...(filtros.turnoId !== undefined
+				? { turnoId: filtros.turnoId }
+				: {}),
+			...(filtros.cursoId !== undefined
+				? { cursoId: filtros.cursoId }
+				: {}),
+			...(filtros.classeId !== undefined
+				? { classeId: filtros.classeId }
+				: {}),
 		};
-	
+
 		const where = {
-		  activo: filtros.activo,
-		  ...(filtros.nome
-			? { nomeCompleto: { contains: filtros.nome, mode: "insensitive" as const } }
-			: {}),
-		  ...(filtros.turmaId !== undefined ? { turmaId: filtros.turmaId } : {}),
-		  ...(Object.keys(filtrosTurma).length > 0 ? { turma: filtrosTurma } : {}),
+			activo: filtros.activo,
+			...(filtros.nome
+				? {
+						nomeCompleto: {
+							contains: filtros.nome,
+							mode: "insensitive" as const,
+						},
+					}
+				: {}),
+			...(filtros.turmaId !== undefined
+				? { turmaId: filtros.turmaId }
+				: {}),
+			...(Object.keys(filtrosTurma).length > 0
+				? { turma: filtrosTurma }
+				: {}),
 		};
-	
+
 		const [total, alunos] = await Promise.all([
-		  db.aluno.count({ where }),
-		  db.aluno.findMany({
-			where,
-			select: alunoSelect,
-			orderBy: [{ nomeCompleto: "asc" }, { id: "asc" }],
-			skip: (filtros.pagina - 1) * filtros.limite,
-			take: filtros.limite,
-		  }),
+			db.aluno.count({ where }),
+			db.aluno.findMany({
+				where,
+				select: alunoSelect,
+				orderBy: [{ nomeCompleto: "asc" }, { id: "asc" }],
+				skip: (filtros.pagina - 1) * filtros.limite,
+				take: filtros.limite,
+			}),
 		]);
-	
+
 		return { total, alunos };
-	  }
+	}
 
 	// Ficha completa do aluno
 	findOne(id: number) {
@@ -56,7 +71,13 @@ export class AlunoRepository {
 				encarregados: {
 					select: {
 						parentesco: true,
-						encarregado: { select: { id: true, nomeCompleto: true, telefone: true } },
+						encarregado: {
+							select: {
+								id: true,
+								nomeCompleto: true,
+								telefone: true,
+							},
+						},
 					},
 				},
 			},
@@ -65,19 +86,25 @@ export class AlunoRepository {
 
 	findById(id: number) {
 		return db.aluno.findUnique({
-		where: { id },
-		select: {
-			...alunoSelect,
-			criadoEm: true,
-			actualizadoEm: true,
-			// Vazio até se implementar o RF14 (encarregados)
-			encarregados: {
+			where: { id },
 			select: {
-				parentesco: true,
-				encarregado: { select: { id: true, nomeCompleto: true, telefone: true } },
+				...alunoSelect,
+				criadoEm: true,
+				actualizadoEm: true,
+				// Vazio até se implementar o RF14 (encarregados)
+				encarregados: {
+					select: {
+						parentesco: true,
+						encarregado: {
+							select: {
+								id: true,
+								nomeCompleto: true,
+								telefone: true,
+							},
+						},
+					},
+				},
 			},
-			},
-		},
 		});
 	}
 
@@ -97,13 +124,16 @@ export class AlunoRepository {
 	}
 
 	async turmaExists(id: number) {
-		const turma = await db.turma.findUnique({ where: { id }, select: { id: true } });
+		const turma = await db.turma.findUnique({
+			where: { id },
+			select: { id: true },
+		});
 		return turma !== null;
 	}
 
-    findTurmaById(id: number) {
-        return db.turma.findUnique({ where: { id }, select: { id: true } });
-    }
+	findTurmaById(id: number) {
+		return db.turma.findUnique({ where: { id }, select: { id: true } });
+	}
 
 	create(data: CreateAlunoData) {
 		return db.aluno.create({ data, select: alunoSelect });
@@ -116,4 +146,6 @@ export class AlunoRepository {
 
 // Tipos derivados do que o repository devolve (usados nos Either dos use cases)
 export type AlunoResumo = Awaited<ReturnType<AlunoRepository["create"]>>;
-export type AlunoFicha = NonNullable<Awaited<ReturnType<AlunoRepository["findOne"]>>>;
+export type AlunoFicha = NonNullable<
+	Awaited<ReturnType<AlunoRepository["findOne"]>>
+>;

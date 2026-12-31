@@ -1,5 +1,5 @@
 import { MedidaRepository } from "../repositories/medida.repository";
-import { Medida } from "@/shared/infra/database";
+import { EstadoMedida, Medida } from "@/shared/infra/database";
 import { Either, right } from "@/shared/kernel/errors/either";
 import { AppError } from "@/shared/kernel/errors/defaults";
 import {
@@ -9,6 +9,12 @@ import {
 
 interface FindAllMedidaInput extends PaginationParams {
 	path: string;
+	estado?: EstadoMedida;
+	tipoMedidaId?: number;
+	ocorrenciaId?: number;
+	alunoId?: number;
+	atrasada?: boolean;
+	pendenteOuAtrasada?: boolean;
 }
 
 export class FindAllMedidaUseCase {

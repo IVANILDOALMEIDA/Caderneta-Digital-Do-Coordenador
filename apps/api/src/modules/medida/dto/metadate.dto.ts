@@ -6,9 +6,14 @@ export const baseMedidaParamSchema = z.object({
 	id: z.coerce.number(),
 });
 
-export const medidaParamSchema = paginationParamsSchema.extend({
+export const listMedidasSchema = paginationParamsSchema.extend({
 	estado: z.enum(EstadoMedida).optional(),
+	tipoMedidaId: z.coerce.number().int().positive().optional(),
+	ocorrenciaId: z.coerce.number().int().positive().optional(),
+	alunoId: z.coerce.number().int().positive().optional(),
+	atrasada: z.coerce.boolean().optional(),
+	pendenteOuAtrasada: z.coerce.boolean().optional(),
 });
 
-export type MedidaParamDTO = z.infer<typeof medidaParamSchema>;
+export type ListMedidaParamDTO = z.infer<typeof listMedidasSchema>;
 export type BaseMedidaParamDTO = z.infer<typeof baseMedidaParamSchema>;

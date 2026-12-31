@@ -1,5 +1,9 @@
 import { z } from "zod";
-import { FuncaoParticipante, Gravidade, TipoParticipante } from "@/shared/infra/database";
+import {
+	FuncaoParticipante,
+	Gravidade,
+	TipoParticipante,
+} from "@/shared/infra/database";
 
 const texto = (campo: string) =>
 	z.string({
@@ -11,7 +15,10 @@ const texto = (campo: string) =>
 
 const identificador = (obrigatorio: string, invalido: string) =>
 	z
-		.number({ error: (issue) => (issue.input === undefined ? obrigatorio : invalido) })
+		.number({
+			error: (issue) =>
+				issue.input === undefined ? obrigatorio : invalido,
+		})
 		.int(invalido)
 		.positive(invalido);
 
@@ -73,7 +80,10 @@ const participanteSchema = z
 		nome: texto("O nome do participante")
 			.trim()
 			.min(2, "O nome do participante deve ter pelo menos 2 caracteres.")
-			.max(150, "O nome do participante deve ter no máximo 150 caracteres."),
+			.max(
+				150,
+				"O nome do participante deve ter no máximo 150 caracteres.",
+			),
 		funcao: z.enum(FuncaoParticipante, {
 			error: (issue) =>
 				issue.input === undefined
@@ -89,10 +99,13 @@ const participanteSchema = z
 			"Indique o aluno pelo seu identificador (número).",
 		).optional(),
 	})
-	.refine((p) => p.alunoId === undefined || p.funcao === FuncaoParticipante.ALUNO, {
-		error: "Só pode indicar um aluno registado quando a função do participante for ALUNO.",
-		path: ["funcao"],
-	});
+	.refine(
+		(p) => p.alunoId === undefined || p.funcao === FuncaoParticipante.ALUNO,
+		{
+			error: "Só pode indicar um aluno registado quando a função do participante for ALUNO.",
+			path: ["funcao"],
+		},
+	);
 
 export const createOcorrenciaSchema = z.object({
 	dataHora: texto("A data e hora da ocorrência")
@@ -100,14 +113,20 @@ export const createOcorrenciaSchema = z.object({
 			ehDataHoraValida,
 			"A data e hora devem estar no formato AAAA-MM-DDTHH:mm:ssZ (por exemplo, 2026-12-10T10:30:00Z) e ser uma data real.",
 		)
-		.refine(naoEstaNoFuturo, "A data e hora da ocorrência não podem estar no futuro."),
+		.refine(
+			naoEstaNoFuturo,
+			"A data e hora da ocorrência não podem estar no futuro.",
+		),
 	local: texto("O local")
 		.trim()
 		.min(2, "O local deve ter pelo menos 2 caracteres.")
 		.max(150, "O local deve ter no máximo 150 caracteres."),
 	descricao: texto("A descrição")
 		.trim()
-		.min(10, "A descrição deve ter pelo menos 10 caracteres. Descreva o que aconteceu com detalhe.")
+		.min(
+			10,
+			"A descrição deve ter pelo menos 10 caracteres. Descreva o que aconteceu com detalhe.",
+		)
 		.max(5000, "A descrição deve ter no máximo 5000 caracteres."),
 	gravidade: z.enum(Gravidade, {
 		error: (issue) =>
@@ -115,8 +134,14 @@ export const createOcorrenciaSchema = z.object({
 				? "A gravidade é obrigatória."
 				: `Gravidade inválida. Use um destes valores: ${Object.values(Gravidade).join(", ")}.`,
 	}),
-	categoriaId: identificador("A categoria é obrigatória.", "Escolha uma categoria válida."),
-	turnoId: identificador("O turno é obrigatório.", "Escolha um turno válido."),
+	categoriaId: identificador(
+		"A categoria é obrigatória.",
+		"Escolha uma categoria válida.",
+	),
+	turnoId: identificador(
+		"O turno é obrigatório.",
+		"Escolha um turno válido.",
+	),
 	alunos: z
 		.array(alunoDaOcorrenciaSchema, {
 			error: (issue) =>
@@ -127,7 +152,8 @@ export const createOcorrenciaSchema = z.object({
 		.min(1, "Indique pelo menos um aluno envolvido na ocorrência.")
 		.max(50, "Uma ocorrência pode ter no máximo 50 alunos.")
 		.refine(
-			(lista) => new Set(lista.map((a) => a.alunoId)).size === lista.length,
+			(lista) =>
+				new Set(lista.map((a) => a.alunoId)).size === lista.length,
 			"Há alunos repetidos na lista. Cada aluno só pode aparecer uma vez.",
 		),
 	participantes: z

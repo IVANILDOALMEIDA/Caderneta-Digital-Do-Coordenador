@@ -9,7 +9,10 @@ import {
 import { AppError } from "@/shared/kernel/errors/defaults";
 
 export const UpdateOcorrenciaController = async (
-	request: FastifyRequest<{ Params: UpdateOcorrenciaParamsDTO; Body: UpdateOcorrenciaDTO }>,
+	request: FastifyRequest<{
+		Params: UpdateOcorrenciaParamsDTO;
+		Body: UpdateOcorrenciaDTO;
+	}>,
 	reply: FastifyReply,
 ) => {
 	const parsedParams = updateOcorrenciaParamsSchema.safeParse(request.params);
