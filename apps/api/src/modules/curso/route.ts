@@ -2,7 +2,7 @@ import type { FastifyPluginAsyncZod } from "fastify-type-provider-zod";
 import { ensureAuthenticated } from "@/shared/infra/http/middlewares/ensure-authenticated";
 import { FindAllCursoController } from "./controllers/find-all-curso.controller";
 import { paginationParamsSchema } from "@/shared/kernel/types/pagination.type";
-import { baseCursoParamSchema } from "./dto/metadate.dto";
+import { baseCursoParamSchema } from "./dto/metadata.dto";
 import { FindOneCursoController } from "./controllers/find-one-curso.controller";
 import { createCursoSchema } from "./dto/create-curso.dto";
 import { CreateCursoController } from "./controllers/create-curso.controller";

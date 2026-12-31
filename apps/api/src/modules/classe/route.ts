@@ -1,6 +1,6 @@
 import type { FastifyPluginAsyncZod } from "fastify-type-provider-zod";
 import { ensureAuthenticated } from "@/shared/infra/http/middlewares/ensure-authenticated";
-import { baseClasseParamSchema } from "./dto/metadate.dto";
+import { baseClasseParamSchema } from "./dto/metadata.dto";
 import { createClasseSchema } from "./dto/create-classe.dto";
 import { updateClasseSchema } from "./dto/update-classe.dto";
 import { FindAllClasseController } from "./controllers/find-all-classe.controller";

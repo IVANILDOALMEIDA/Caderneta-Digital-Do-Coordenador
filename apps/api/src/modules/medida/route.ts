@@ -2,7 +2,7 @@ import type { FastifyPluginAsyncZod } from "fastify-type-provider-zod";
 import { Perfil } from "@/shared/infra/database";
 import { ensureAuthenticated } from "@/shared/infra/http/middlewares/ensure-authenticated";
 import { can } from "@/shared/infra/http/middlewares/can.middleware";
-import { baseMedidaParamSchema, listMedidasSchema } from "./dto/metadate.dto";
+import { baseMedidaParamSchema, listMedidasSchema } from "./dto/metadata.dto";
 import { createMedidaSchema } from "./dto/create-medida.dto";
 import { updateMedidaSchema } from "./dto/update-medida.dto";
 import { changeEstadoMedidaSchema } from "./dto/change-medida.dto";

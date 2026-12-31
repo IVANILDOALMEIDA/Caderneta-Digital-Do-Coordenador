@@ -10,7 +10,7 @@ import { ListAlunosController } from "./controllers/list-alunos.controller";
 import { getAlunoParamsSchema } from "./dto/get-aluno.dto";
 import { GetAlunoController } from "./controllers/get-aluno.controller";
 import { updateAlunoSchema } from "./dto/update-aluno.dto";
-import { baseAlunoParamSchema } from "./dto/metadate.dto";
+import { baseAlunoParamSchema } from "./dto/metadata.dto";
 
 const READ_ROLES = [
 	Perfil.ADMINISTRADOR,

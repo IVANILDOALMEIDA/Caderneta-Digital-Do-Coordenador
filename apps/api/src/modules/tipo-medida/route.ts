@@ -2,7 +2,7 @@ import type { FastifyPluginAsyncZod } from "fastify-type-provider-zod";
 import { Perfil } from "@/shared/infra/database";
 import { ensureAuthenticated } from "@/shared/infra/http/middlewares/ensure-authenticated";
 import { can } from "@/shared/infra/http/middlewares/can.middleware";
-import { baseTipoMedidaParamSchema } from "./dto/metadate.dto";
+import { baseTipoMedidaParamSchema } from "./dto/metadata.dto";
 import { FindAllTipoMedidaController } from "./controllers/find-all-tipo-medida.controller";
 import { FindOneTipoMedidaController } from "./controllers/find-one-tipo-medida.controller";
 import { CreateTipoMedidaController } from "./controllers/create-tipo-medida.controller";

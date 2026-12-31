@@ -2,7 +2,7 @@ import type { FastifyPluginAsyncZod } from "fastify-type-provider-zod";
 import { ensureAuthenticated } from "@/shared/infra/http/middlewares/ensure-authenticated";
 import { FindAllTurmaController } from "./controllers/find-all-turma.controller";
 import { paginationParamsSchema } from "@/shared/kernel/types/pagination.type";
-import { baseTurmaParamSchema } from "./dto/metadate.dto";
+import { baseTurmaParamSchema } from "./dto/metadata.dto";
 import { FindOneTurmaController } from "./controllers/find-one-turma.controller";
 import { CreateTurmaController } from "./controllers/create-turma.controller";
 import { createTurmaSchema } from "./dto/create-turma.dto";
