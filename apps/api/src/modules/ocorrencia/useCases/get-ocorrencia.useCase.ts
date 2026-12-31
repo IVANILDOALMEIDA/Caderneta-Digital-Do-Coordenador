@@ -15,4 +15,6 @@ export class GetOcorrenciaUseCase {
 	}
 }
 
-export const getOcorrenciaUseCase = new GetOcorrenciaUseCase(new OcorrenciaRepository());
+export const getOcorrenciaUseCase = new GetOcorrenciaUseCase(
+	new OcorrenciaRepository(),
+);

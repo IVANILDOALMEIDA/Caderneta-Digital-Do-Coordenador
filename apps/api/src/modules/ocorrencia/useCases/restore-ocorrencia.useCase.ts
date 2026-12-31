@@ -11,7 +11,10 @@ export class RestoreOcorrenciaUseCase {
 		}
 
 		if (!ocorrencia.anulada) {
-			throw new AppError("A ocorrência não está anulada, por isso não pode ser restaurada.", 409);
+			throw new AppError(
+				"A ocorrência não está anulada, por isso não pode ser restaurada.",
+				409,
+			);
 		}
 
 		// Só volta a marcá-la como activa: os dados, os alunos, os participantes
@@ -20,4 +23,6 @@ export class RestoreOcorrenciaUseCase {
 	}
 }
 
-export const restoreOcorrenciaUseCase = new RestoreOcorrenciaUseCase(new OcorrenciaRepository());
+export const restoreOcorrenciaUseCase = new RestoreOcorrenciaUseCase(
+	new OcorrenciaRepository(),
+);

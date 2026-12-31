@@ -1,6 +1,9 @@
 import { FastifyReply, FastifyRequest } from "fastify";
 import { createAlunoUseCase } from "../useCases/create-aluno.useCase";
-import { type CreateAlunoDTO, createAlunoSchema } from "../dto/create-aluno.dto";
+import {
+	type CreateAlunoDTO,
+	createAlunoSchema,
+} from "../dto/create-aluno.dto";
 import { AppError } from "@/shared/kernel/errors/defaults";
 
 export const CreateAlunoController = async (
@@ -24,19 +27,17 @@ export const CreateAlunoController = async (
 
 	try {
 		const result = await createAlunoUseCase.execute(parsed.data);
-		
+
 		return reply.send({
 			message: "Aluno registado com sucesso.",
 			data: result,
 		});
-
-
 	} catch (error) {
 		if (error instanceof AppError) {
-			return reply.status(error.statusCode).send({ message: error.message });
+			return reply
+				.status(error.statusCode)
+				.send({ message: error.message });
 		}
 		throw error;
 	}
-
-	
 };

@@ -11,7 +11,9 @@ const texto = (campo: string) =>
 
 const idOpcional = (campo: string) =>
 	z.coerce
-		.number({ error: `${campo} deve ser indicado pelo seu identificador (número).` })
+		.number({
+			error: `${campo} deve ser indicado pelo seu identificador (número).`,
+		})
 		.int(`${campo} deve ser um número inteiro.`)
 		.positive(`${campo} deve ser um número positivo.`)
 		.optional();
@@ -20,7 +22,9 @@ const idOpcional = (campo: string) =>
 function ehDataValida(valor: string): boolean {
 	if (!/^\d{4}-\d{2}-\d{2}$/.test(valor)) return false;
 	const data = new Date(`${valor}T00:00:00.000Z`);
-	return !Number.isNaN(data.getTime()) && data.toISOString().startsWith(valor);
+	return (
+		!Number.isNaN(data.getTime()) && data.toISOString().startsWith(valor)
+	);
 }
 
 const dataOpcional = (campo: string) =>
@@ -74,7 +78,10 @@ export const listOcorrenciasSchema = z
 			.optional(),
 	})
 	.refine(
-		(query) => !query.dataInicio || !query.dataFim || query.dataInicio <= query.dataFim,
+		(query) =>
+			!query.dataInicio ||
+			!query.dataFim ||
+			query.dataInicio <= query.dataFim,
 		{
 			error: "A data de início não pode ser posterior à data de fim.",
 			path: ["dataInicio"],

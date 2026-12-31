@@ -26,7 +26,11 @@ import {
 	addAlunosOcorrenciaSchema,
 } from "./dto/add-alunos-ocorrencia.dto";
 
-const READ_ROLES = [Perfil.ADMINISTRADOR, Perfil.COORDENADOR, Perfil.DIRECCAO] as const;
+const READ_ROLES = [
+	Perfil.ADMINISTRADOR,
+	Perfil.COORDENADOR,
+	Perfil.DIRECCAO,
+] as const;
 const WRITE_ROLES = [Perfil.ADMINISTRADOR, Perfil.COORDENADOR] as const;
 
 export const OcorrenciaRoute: FastifyPluginAsyncZod = async (server) => {

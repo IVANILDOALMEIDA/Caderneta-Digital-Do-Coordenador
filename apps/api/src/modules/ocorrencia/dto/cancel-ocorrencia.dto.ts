@@ -13,9 +13,14 @@ export const cancelOcorrenciaSchema = z.object({
 					: "O motivo da anulação deve ser um texto.",
 		})
 		.trim()
-		.min(5, "O motivo da anulação deve ter pelo menos 5 caracteres. Explique porque a ocorrência é anulada.")
+		.min(
+			5,
+			"O motivo da anulação deve ter pelo menos 5 caracteres. Explique porque a ocorrência é anulada.",
+		)
 		.max(500, "O motivo da anulação deve ter no máximo 500 caracteres."),
 });
 
-export type CancelOcorrenciaParamsDTO = z.infer<typeof cancelOcorrenciaParamsSchema>;
+export type CancelOcorrenciaParamsDTO = z.infer<
+	typeof cancelOcorrenciaParamsSchema
+>;
 export type CancelOcorrenciaDTO = z.infer<typeof cancelOcorrenciaSchema>;

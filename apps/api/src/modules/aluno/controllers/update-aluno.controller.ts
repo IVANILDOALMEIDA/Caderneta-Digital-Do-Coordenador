@@ -1,7 +1,10 @@
 import { FastifyReply, FastifyRequest } from "fastify";
-import { updateAlunoUseCase} from "../useCases/update-aluno.useCase";
+import { updateAlunoUseCase } from "../useCases/update-aluno.useCase";
 import { type BaseAlunoParam, baseAlunoParamSchema } from "../dto/metadate.dto";
-import { type UpdateAlunoDTO, updateAlunoSchema } from "../dto/update-aluno.dto";
+import {
+	type UpdateAlunoDTO,
+	updateAlunoSchema,
+} from "../dto/update-aluno.dto";
 import { AppError } from "@/shared/kernel/errors/defaults";
 
 export const UpdateAlunoController = async (
@@ -39,18 +42,21 @@ export const UpdateAlunoController = async (
 	}
 
 	try {
-		const result = await updateAlunoUseCase.execute(parsedParams.data.id, parsedBody.data);
+		const result = await updateAlunoUseCase.execute(
+			parsedParams.data.id,
+			parsedBody.data,
+		);
 
 		return reply.send({
-		message: "Aluno actualizado com sucesso.",
-		data: result,
-	});
+			message: "Aluno actualizado com sucesso.",
+			data: result,
+		});
 	} catch (error) {
 		if (error instanceof AppError) {
-			return reply.status(error.statusCode).send({ message: error.message });
+			return reply
+				.status(error.statusCode)
+				.send({ message: error.message });
 		}
 		throw error;
 	}
-
-	
 };

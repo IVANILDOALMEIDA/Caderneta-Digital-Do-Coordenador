@@ -20,8 +20,13 @@ export class UpdateOcorrenciaUseCase {
 
 		// A categoria só é verificada se mudou: assim, uma ocorrência cuja categoria
 		// foi entretanto desactivada continua a poder ser corrigida noutros campos
-		if (input.categoriaId !== undefined && input.categoriaId !== ocorrencia.categoriaId) {
-			const categoria = await this.repository.findCategoriaById(input.categoriaId);
+		if (
+			input.categoriaId !== undefined &&
+			input.categoriaId !== ocorrencia.categoriaId
+		) {
+			const categoria = await this.repository.findCategoriaById(
+				input.categoriaId,
+			);
 			if (!categoria) {
 				throw new AppError(
 					"A categoria indicada não existe. Escolha uma categoria da lista.",
@@ -36,8 +41,13 @@ export class UpdateOcorrenciaUseCase {
 			}
 		}
 
-		if (input.turnoId !== undefined && input.turnoId !== ocorrencia.turnoId) {
-			const turnoExists = await this.repository.turnoExists(input.turnoId);
+		if (
+			input.turnoId !== undefined &&
+			input.turnoId !== ocorrencia.turnoId
+		) {
+			const turnoExists = await this.repository.turnoExists(
+				input.turnoId,
+			);
 			if (!turnoExists) {
 				throw new AppError(
 					"O turno indicado não existe. Escolha um turno da lista.",
@@ -47,14 +57,24 @@ export class UpdateOcorrenciaUseCase {
 		}
 
 		return this.repository.update(id, {
-			...(input.dataHora !== undefined && { dataHora: new Date(input.dataHora) }),
+			...(input.dataHora !== undefined && {
+				dataHora: new Date(input.dataHora),
+			}),
 			...(input.local !== undefined && { local: input.local }),
-			...(input.descricao !== undefined && { descricao: input.descricao }),
-			...(input.gravidade !== undefined && { gravidade: input.gravidade }),
-			...(input.categoriaId !== undefined && { categoriaId: input.categoriaId }),
+			...(input.descricao !== undefined && {
+				descricao: input.descricao,
+			}),
+			...(input.gravidade !== undefined && {
+				gravidade: input.gravidade,
+			}),
+			...(input.categoriaId !== undefined && {
+				categoriaId: input.categoriaId,
+			}),
 			...(input.turnoId !== undefined && { turnoId: input.turnoId }),
 		});
 	}
 }
 
-export const updateOcorrenciaUseCase = new UpdateOcorrenciaUseCase(new OcorrenciaRepository());
+export const updateOcorrenciaUseCase = new UpdateOcorrenciaUseCase(
+	new OcorrenciaRepository(),
+);

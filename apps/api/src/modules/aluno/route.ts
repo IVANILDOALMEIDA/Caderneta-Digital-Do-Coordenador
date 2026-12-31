@@ -12,9 +12,11 @@ import { GetAlunoController } from "./controllers/get-aluno.controller";
 import { updateAlunoSchema } from "./dto/update-aluno.dto";
 import { baseAlunoParamSchema } from "./dto/metadate.dto";
 
-
-
-const READ_ROLES = [Perfil.ADMINISTRADOR, Perfil.COORDENADOR, Perfil.DIRECCAO] as const;
+const READ_ROLES = [
+	Perfil.ADMINISTRADOR,
+	Perfil.COORDENADOR,
+	Perfil.DIRECCAO,
+] as const;
 const WRITE_ROLES = [Perfil.ADMINISTRADOR, Perfil.COORDENADOR] as const;
 
 export const AlunoRoute: FastifyPluginAsyncZod = async (server) => {
@@ -70,7 +72,8 @@ export const AlunoRoute: FastifyPluginAsyncZod = async (server) => {
 			schema: {
 				tags: ["Aluno"],
 				summary: "Actualizar aluno",
-				description: "Actualiza os dados de um aluno. Basta indicar os campos a alterar.",
+				description:
+					"Actualiza os dados de um aluno. Basta indicar os campos a alterar.",
 				security: [{ bearerAuth: [] }],
 				params: baseAlunoParamSchema,
 				body: updateAlunoSchema,

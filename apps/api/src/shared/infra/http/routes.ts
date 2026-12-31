@@ -19,6 +19,6 @@ export async function routes(server: FastifyInstance) {
 	server.register(ParticipanteRoute, {
 		prefix: "/ocorrencias/:ocorrenciaId/participantes",
 	});
-	server.register(AlunoRoute, { prefix:"/aluno"});
-  	server.register(OcorrenciaRoute, { prefix: "/ocorrencias" });
+	server.register(AlunoRoute, { prefix: "/aluno" });
+	server.register(OcorrenciaRoute, { prefix: "/ocorrencias" });
 }

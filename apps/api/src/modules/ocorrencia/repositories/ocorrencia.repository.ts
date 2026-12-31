@@ -205,7 +205,10 @@ export class OcorrenciaRepository {
 	}
 
 	async turnoExists(id: number) {
-		const turno = await db.turno.findUnique({ where: { id }, select: { id: true } });
+		const turno = await db.turno.findUnique({
+			where: { id },
+			select: { id: true },
+		});
 		return turno !== null;
 	}
 
@@ -225,7 +228,9 @@ export class OcorrenciaRepository {
 			condicoes.push({
 				alunos: {
 					some: {
-						...(filtros.alunoId !== undefined ? { alunoId: filtros.alunoId } : {}),
+						...(filtros.alunoId !== undefined
+							? { alunoId: filtros.alunoId }
+							: {}),
 						...(filtros.turmaId !== undefined
 							? { aluno: { turmaId: filtros.turmaId } }
 							: {}),
@@ -236,12 +241,19 @@ export class OcorrenciaRepository {
 
 		if (filtros.estadoMedida !== undefined) {
 			condicoes.push({
-				alunos: { some: { medidas: { some: { estado: filtros.estadoMedida } } } },
+				alunos: {
+					some: {
+						medidas: { some: { estado: filtros.estadoMedida } },
+					},
+				},
 			});
 		}
 
 		if (filtros.search) {
-			const termo = { contains: filtros.search, mode: "insensitive" as const };
+			const termo = {
+				contains: filtros.search,
+				mode: "insensitive" as const,
+			};
 
 			condicoes.push({
 				OR: [
@@ -252,7 +264,12 @@ export class OcorrenciaRepository {
 					{
 						alunos: {
 							some: {
-								aluno: { OR: [{ nomeCompleto: termo }, { numeroProcesso: termo }] },
+								aluno: {
+									OR: [
+										{ nomeCompleto: termo },
+										{ numeroProcesso: termo },
+									],
+								},
 							},
 						},
 					},
@@ -263,9 +280,15 @@ export class OcorrenciaRepository {
 		// Por omissão não aparecem as ocorrências anuladas
 		const where: OcorrenciaWhere = {
 			anulada: filtros.anulada ?? false,
-			...(filtros.turnoId !== undefined ? { turnoId: filtros.turnoId } : {}),
-			...(filtros.categoriaId !== undefined ? { categoriaId: filtros.categoriaId } : {}),
-			...(filtros.gravidade !== undefined ? { gravidade: filtros.gravidade } : {}),
+			...(filtros.turnoId !== undefined
+				? { turnoId: filtros.turnoId }
+				: {}),
+			...(filtros.categoriaId !== undefined
+				? { categoriaId: filtros.categoriaId }
+				: {}),
+			...(filtros.gravidade !== undefined
+				? { gravidade: filtros.gravidade }
+				: {}),
 			...intervaloDatas(filtros.dataInicio, filtros.dataFim),
 			...(condicoes.length > 0 ? { AND: condicoes } : {}),
 		};
@@ -286,7 +309,10 @@ export class OcorrenciaRepository {
 
 	// Ficha completa, com alunos, participantes e medidas
 	findOne(id: number) {
-		return db.ocorrencia.findUnique({ where: { id }, select: ocorrenciaDetalheSelect });
+		return db.ocorrencia.findUnique({
+			where: { id },
+			select: ocorrenciaDetalheSelect,
+		});
 	}
 
 	// Consulta leve, usada na edição e na anulação
@@ -309,8 +335,12 @@ export class OcorrenciaRepository {
 		const where: OcorrenciaWhere = {
 			anulada: false,
 			alunos: { some: { alunoId } },
-			...(filtros.categoriaId !== undefined ? { categoriaId: filtros.categoriaId } : {}),
-			...(filtros.gravidade !== undefined ? { gravidade: filtros.gravidade } : {}),
+			...(filtros.categoriaId !== undefined
+				? { categoriaId: filtros.categoriaId }
+				: {}),
+			...(filtros.gravidade !== undefined
+				? { gravidade: filtros.gravidade }
+				: {}),
 			...intervaloDatas(filtros.dataInicio, filtros.dataFim),
 		};
 
@@ -330,13 +360,21 @@ export class OcorrenciaRepository {
 	// ---------- Edição, anulação e restauro ----------
 
 	update(id: number, data: UpdateOcorrenciaData) {
-		return db.ocorrencia.update({ where: { id }, data, select: ocorrenciaSelect });
+		return db.ocorrencia.update({
+			where: { id },
+			data,
+			select: ocorrenciaSelect,
+		});
 	}
 
 	anular(id: number, motivo: string) {
 		return db.ocorrencia.update({
 			where: { id },
-			data: { anulada: true, anuladaEm: new Date(), motivoAnulacao: motivo },
+			data: {
+				anulada: true,
+				anuladaEm: new Date(),
+				motivoAnulacao: motivo,
+			},
 			select: ocorrenciaSelect,
 		});
 	}
@@ -394,7 +432,9 @@ export class OcorrenciaRepository {
 
 	// Para impedir retirar um aluno que já tem medidas nesta ocorrência
 	countMedidasDoAluno(ocorrenciaId: number, alunoId: number) {
-		return db.medida.count({ where: { ocorrenciaAluno: { ocorrenciaId, alunoId } } });
+		return db.medida.count({
+			where: { ocorrenciaAluno: { ocorrenciaId, alunoId } },
+		});
 	}
 
 	removeAluno(ocorrenciaId: number, alunoId: number) {

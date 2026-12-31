@@ -2,8 +2,8 @@ import { MedidaRepository } from "../repositories/medida.repository";
 import { Medida } from "@/shared/infra/database";
 import { Either, left, right } from "@/shared/kernel/errors/either";
 import {
-    InternalServerError,
-    NotFoundError
+	InternalServerError,
+	NotFoundError,
 } from "@/shared/kernel/errors/defaults";
 import { UpdateMedidaDTO } from "../dto/update-medida.dto";
 
