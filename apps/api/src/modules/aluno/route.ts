@@ -11,6 +11,12 @@ import { getAlunoParamsSchema } from "./dto/get-aluno.dto";
 import { GetAlunoController } from "./controllers/get-aluno.controller";
 import { updateAlunoSchema } from "./dto/update-aluno.dto";
 import { baseAlunoParamSchema } from "./dto/metadate.dto";
+import { ListAlunoOcorrenciasController } from "@/modules/ocorrencia/controllers/list-aluno-ocorrencias.controller";
+import {
+	listAlunoOcorrenciasParamsSchema,
+	listAlunoOcorrenciasQuerySchema,
+} from "@/modules/ocorrencia/dto/list-aluno-ocorrencias.dto";
+
 
 
 
@@ -79,4 +85,20 @@ export const AlunoRoute: FastifyPluginAsyncZod = async (server) => {
 		},
 		UpdateAlunoController,
 	);
+
+	server.get(
+	"/:id/ocorrencias",
+	{
+		schema: {
+			tags: ["Aluno"],
+			summary: "Listar ocorrências do aluno",
+			description: "Histórico de ocorrências do aluno, com paginação e filtros por data, gravidade e categoria.",
+			security: [{ bearerAuth: [] }],
+			params: listAlunoOcorrenciasParamsSchema,
+			querystring: listAlunoOcorrenciasQuerySchema,
+		},
+		preHandler: [ensureAuthenticated, can(...READ_ROLES)],
+	},
+	ListAlunoOcorrenciasController,
+);
 };
