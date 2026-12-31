@@ -6,7 +6,7 @@ import {
 	baseParticipanteParamSchema,
 	listParticipantesQuerySchema,
 	participanteByIdParamsSchema,
-} from "./dto/metadate.dto";
+} from "./dto/metadata.dto";
 import { FindAllParticipanteController } from "./controllers/find-all-participante.controller";
 import { FindOneParticipanteController } from "./controllers/find-one-participante.controller";
 import { CreateParticipanteController } from "./controllers/create-participante.controller";

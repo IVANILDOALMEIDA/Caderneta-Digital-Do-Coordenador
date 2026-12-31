@@ -2,7 +2,7 @@ import type { FastifyPluginAsyncZod } from "fastify-type-provider-zod";
 import { Perfil } from "@/shared/infra/database";
 import { ensureAuthenticated } from "@/shared/infra/http/middlewares/ensure-authenticated";
 import { can } from "@/shared/infra/http/middlewares/can.middleware";
-import { baseTurnoParamSchema } from "./dto/metadate.dto";
+import { baseTurnoParamSchema } from "./dto/metadata.dto";
 import { FindAllTurnoController } from "./controllers/find-all-turno.controller";
 import { FindOneTurnoController } from "./controllers/find-one-turno.controller";
 import { CreateTurnoController } from "./controllers/create-turno.controller";
