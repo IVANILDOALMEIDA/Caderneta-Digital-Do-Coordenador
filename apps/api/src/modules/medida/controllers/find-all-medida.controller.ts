@@ -1,12 +1,15 @@
-import { FastifyReply, FastifyRequest } from "fastify";
+import type { FastifyReply, FastifyRequest } from "fastify";
 import { findAllMedidaUseCase } from "../useCases/find-all-medida.useCase";
-import { MedidaParamDTO, medidaParamSchema } from "../dto/metadate.dto";
+import {
+	type ListMedidaParamDTO,
+	listMedidasSchema,
+} from "../dto/metadate.dto";
 
 export const FindAllMedidaController = async (
-	request: FastifyRequest<{ Querystring: MedidaParamDTO }>,
+	request: FastifyRequest<{ Querystring: ListMedidaParamDTO }>,
 	reply: FastifyReply,
 ) => {
-	const parsedQueries = medidaParamSchema.safeParse(request.query);
+	const parsedQueries = listMedidasSchema.safeParse(request.query);
 
 	if (!parsedQueries.success) {
 		return reply.status(400).type("application/problem+json").send({
@@ -16,10 +19,27 @@ export const FindAllMedidaController = async (
 	}
 
 	const path = request.url.split("?")[0];
+	const {
+		page,
+		limit,
+		estado,
+		tipoMedidaId,
+		ocorrenciaId,
+		alunoId,
+		atrasada,
+		pendenteOuAtrasada,
+	} = parsedQueries.data;
+
 	const result = await findAllMedidaUseCase.execute({
-		page: parsedQueries.data.page,
-		limit: parsedQueries.data.limit,
+		page,
+		limit,
 		path,
+		estado,
+		tipoMedidaId,
+		ocorrenciaId,
+		alunoId,
+		atrasada,
+		pendenteOuAtrasada,
 	});
 
 	if (result.isLeft()) {

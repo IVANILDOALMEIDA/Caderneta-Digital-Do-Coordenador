@@ -12,6 +12,8 @@ interface FindAllParams extends PaginationParams {
 	tipoMedidaId?: number;
 	ocorrenciaId?: number;
 	alunoId?: number;
+	atrasada?: boolean;
+	pendenteOuAtrasada?: boolean;
 }
 
 export class MedidaRepository {
@@ -23,9 +25,58 @@ export class MedidaRepository {
 		alunoId,
 		ocorrenciaId,
 		tipoMedidaId,
+		atrasada,
+		pendenteOuAtrasada,
 	}: FindAllParams): Promise<Pagination<Medida>> {
 		const skip = (page - 1) * limit;
-		const where = { estado };
+
+		const hoje = new Date();
+		hoje.setHours(0, 0, 0, 0);
+
+		const emAberto: EstadoMedida[] = [
+			EstadoMedida.PENDENTE,
+			EstadoMedida.EM_CURSO,
+		];
+
+		const andConditions = [];
+
+		if (estado) {
+			andConditions.push({ estado });
+		}
+
+		if (tipoMedidaId) {
+			andConditions.push({ tipoMedidaId });
+		}
+
+		if (ocorrenciaId || alunoId) {
+			andConditions.push({
+				ocorrenciaAluno: {
+					...(ocorrenciaId ? { ocorrenciaId } : {}),
+					...(alunoId ? { alunoId } : {}),
+				},
+			});
+		}
+
+		if (atrasada) {
+			andConditions.push({
+				prazo: { lt: hoje },
+				estado: { in: emAberto },
+			});
+		}
+
+		if (pendenteOuAtrasada) {
+			andConditions.push({
+				OR: [
+					{ estado: EstadoMedida.PENDENTE },
+					{
+						prazo: { lt: hoje },
+						estado: { in: emAberto },
+					},
+				],
+			});
+		}
+
+		const where = andConditions.length > 0 ? { AND: andConditions } : {};
 
 		const [data, total] = await Promise.all([
 			db.medida.findMany({

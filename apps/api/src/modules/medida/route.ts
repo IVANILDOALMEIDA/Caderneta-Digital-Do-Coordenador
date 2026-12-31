@@ -2,23 +2,23 @@ import type { FastifyPluginAsyncZod } from "fastify-type-provider-zod";
 import { Perfil } from "@/shared/infra/database";
 import { ensureAuthenticated } from "@/shared/infra/http/middlewares/ensure-authenticated";
 import { can } from "@/shared/infra/http/middlewares/can.middleware";
-import { baseMedidaParamSchema, medidaParamSchema } from "./dto/metadate.dto";
+import { baseMedidaParamSchema, listMedidasSchema } from "./dto/metadate.dto";
 import { createMedidaSchema } from "./dto/create-medida.dto";
 import { updateMedidaSchema } from "./dto/update-medida.dto";
+import { changeEstadoMedidaSchema } from "./dto/change-medida.dto";
 import { FindAllMedidaController } from "./controllers/find-all-medida.controller";
 import { FindOneMedidaController } from "./controllers/find-one-medida.controller";
 import { CreateMedidaController } from "./controllers/create-medida.controller";
 import { UpdateMedidaController } from "./controllers/update-medida.controller";
 import { DeleteMedidaController } from "./controllers/delete-medida.controller";
 import { ChangeEstadoMedidaController } from "./controllers/change-estado-medida.controller";
-import { changeEstadoMedidaSchema } from "./dto/change-medida.dto";
 
 const READ_ROLES = [
 	Perfil.ADMINISTRADOR,
 	Perfil.COORDENADOR,
 	Perfil.DIRECCAO,
 ] as const;
-const WRITE_ROLES = [Perfil.ADMINISTRADOR] as const;
+const WRITE_ROLES = [Perfil.ADMINISTRADOR, Perfil.COORDENADOR] as const;
 
 export const MedidaRoute: FastifyPluginAsyncZod = async (server) => {
 	server.get(
@@ -27,9 +27,10 @@ export const MedidaRoute: FastifyPluginAsyncZod = async (server) => {
 			schema: {
 				tags: ["Medida"],
 				summary: "Listar medidas",
-				description: "Retorna os medidas com suporte a paginação.",
+				description:
+					"Retorna as medidas com suporte a paginação e filtros (estado, atrasada, pendenteOuAtrasada, tipoMedidaId, ocorrenciaId, alunoId).",
 				security: [{ bearerAuth: [] }],
-				querystring: medidaParamSchema,
+				querystring: listMedidasSchema,
 			},
 			preHandler: [ensureAuthenticated, can(...READ_ROLES)],
 		},
@@ -42,7 +43,8 @@ export const MedidaRoute: FastifyPluginAsyncZod = async (server) => {
 			schema: {
 				tags: ["Medida"],
 				summary: "Obter medida por id",
-				description: "Busca os detalhes do medida.",
+				description:
+					"Busca os detalhes da medida e o seu histórico de estados.",
 				security: [{ bearerAuth: [] }],
 				params: baseMedidaParamSchema,
 			},
@@ -57,7 +59,8 @@ export const MedidaRoute: FastifyPluginAsyncZod = async (server) => {
 			schema: {
 				tags: ["Medida"],
 				summary: "Criar medida",
-				description: "Cria um novo medida.",
+				description:
+					"Regista uma nova medida aplicada a um aluno numa ocorrência.",
 				security: [{ bearerAuth: [] }],
 				body: createMedidaSchema,
 			},
@@ -72,7 +75,7 @@ export const MedidaRoute: FastifyPluginAsyncZod = async (server) => {
 			schema: {
 				tags: ["Medida"],
 				summary: "Actualizar medida",
-				description: "Actualizar um medida.",
+				description: "Actualiza os dados descritivos de uma medida.",
 				security: [{ bearerAuth: [] }],
 				params: baseMedidaParamSchema,
 				body: updateMedidaSchema,
@@ -88,7 +91,7 @@ export const MedidaRoute: FastifyPluginAsyncZod = async (server) => {
 			schema: {
 				tags: ["Medida"],
 				summary: "Apagar medida",
-				description: "Apagar um medida.",
+				description: "Remove uma medida.",
 				security: [{ bearerAuth: [] }],
 				params: baseMedidaParamSchema,
 			},
@@ -103,7 +106,8 @@ export const MedidaRoute: FastifyPluginAsyncZod = async (server) => {
 			schema: {
 				tags: ["Medida"],
 				summary: "Alterar estado da medida",
-				description: "Alterar estado de uma medida.",
+				description:
+					"Altera o estado da medida e regista a alteração no histórico.",
 				security: [{ bearerAuth: [] }],
 				params: baseMedidaParamSchema,
 				body: changeEstadoMedidaSchema,
