@@ -6,7 +6,9 @@ export class CreateOcorrenciaUseCase {
 	constructor(private readonly repository: OcorrenciaRepository) {}
 
 	async execute(input: CreateOcorrenciaDTO, registadaPorId: number) {
-		const categoria = await this.repository.findCategoriaById(input.categoriaId);
+		const categoria = await this.repository.findCategoriaById(
+			input.categoriaId,
+		);
 		if (!categoria) {
 			throw new AppError(
 				"A categoria indicada não existe. Escolha uma categoria da lista.",
@@ -22,7 +24,10 @@ export class CreateOcorrenciaUseCase {
 
 		const turnoExists = await this.repository.turnoExists(input.turnoId);
 		if (!turnoExists) {
-			throw new AppError("O turno indicado não existe. Escolha um turno da lista.", 422);
+			throw new AppError(
+				"O turno indicado não existe. Escolha um turno da lista.",
+				422,
+			);
 		}
 
 		// Verifica de uma só vez os alunos envolvidos e os alunos indicados como participantes
@@ -31,12 +36,17 @@ export class CreateOcorrenciaUseCase {
 		const idsParticipantes = participantes.flatMap((p) =>
 			p.alunoId !== undefined ? [p.alunoId] : [],
 		);
-		const idsParaVerificar = [...new Set([...idsEnvolvidos, ...idsParticipantes])];
+		const idsParaVerificar = [
+			...new Set([...idsEnvolvidos, ...idsParticipantes]),
+		];
 
-		const encontrados = await this.repository.findAlunosByIds(idsParaVerificar);
+		const encontrados =
+			await this.repository.findAlunosByIds(idsParaVerificar);
 		const alunosPorId = new Map(encontrados.map((a) => [a.id, a]));
 
-		const inexistentes = idsParaVerificar.filter((id) => !alunosPorId.has(id));
+		const inexistentes = idsParaVerificar.filter(
+			(id) => !alunosPorId.has(id),
+		);
 		if (inexistentes.length > 0) {
 			throw new AppError(
 				`Os seguintes alunos não existem: ${inexistentes.join(", ")}. Verifique os identificadores indicados.`,
@@ -69,4 +79,6 @@ export class CreateOcorrenciaUseCase {
 	}
 }
 
-export const createOcorrenciaUseCase = new CreateOcorrenciaUseCase(new OcorrenciaRepository());
+export const createOcorrenciaUseCase = new CreateOcorrenciaUseCase(
+	new OcorrenciaRepository(),
+);

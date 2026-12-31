@@ -1,16 +1,16 @@
 import { FastifyReply, FastifyRequest } from "fastify";
 import { findOneTurnoUseCase } from "../useCases/find-one-turno.useCase";
-import { BaseTurnoParamDTO, baseTurnoParamSchema } from "../dto/metadate.dto";
+import { BaseTurnoParamDTO, baseTurnoParamSchema } from "../dto/metadata.dto";
 
 export const FindOneTurnoController = async (
 	request: FastifyRequest<{ Params: BaseTurnoParamDTO }>,
 	reply: FastifyReply,
 ) => {
-    const parsedParams = baseTurnoParamSchema.safeParse(request.params);
+	const parsedParams = baseTurnoParamSchema.safeParse(request.params);
 
 	if (!parsedParams.success) {
 		return reply.status(400).type("application/problem+json").send({
-			message: "Parâmetros de consulta inválidos",
+			message: "Parâmetro de rota inválido.",
 			issues: parsedParams.error.issues,
 		});
 	}

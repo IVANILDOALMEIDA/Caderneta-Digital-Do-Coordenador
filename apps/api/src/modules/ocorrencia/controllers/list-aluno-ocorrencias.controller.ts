@@ -15,7 +15,9 @@ export const ListAlunoOcorrenciasController = async (
 	}>,
 	reply: FastifyReply,
 ) => {
-	const parsedParams = listAlunoOcorrenciasParamsSchema.safeParse(request.params);
+	const parsedParams = listAlunoOcorrenciasParamsSchema.safeParse(
+		request.params,
+	);
 
 	if (!parsedParams.success) {
 		return reply
@@ -30,7 +32,9 @@ export const ListAlunoOcorrenciasController = async (
 			});
 	}
 
-	const parsedQuery = listAlunoOcorrenciasQuerySchema.safeParse(request.query);
+	const parsedQuery = listAlunoOcorrenciasQuerySchema.safeParse(
+		request.query,
+	);
 
 	if (!parsedQuery.success) {
 		return reply

@@ -22,5 +22,7 @@ export const updateOcorrenciaSchema = createOcorrenciaSchema
 		"Indique pelo menos um campo a alterar.",
 	);
 
-export type UpdateOcorrenciaParamsDTO = z.infer<typeof updateOcorrenciaParamsSchema>;
+export type UpdateOcorrenciaParamsDTO = z.infer<
+	typeof updateOcorrenciaParamsSchema
+>;
 export type UpdateOcorrenciaDTO = z.infer<typeof updateOcorrenciaSchema>;

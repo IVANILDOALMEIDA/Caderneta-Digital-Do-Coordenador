@@ -19,7 +19,9 @@ export class ListOcorrenciasUseCase {
 			page: input.page,
 			limit: input.limit,
 			search: input.search || undefined,
-			dataInicio: input.dataInicio ? inicioDoDia(input.dataInicio) : undefined,
+			dataInicio: input.dataInicio
+				? inicioDoDia(input.dataInicio)
+				: undefined,
 			dataFim: input.dataFim ? fimDoDia(input.dataFim) : undefined,
 			turnoId: input.turnoId,
 			turmaId: input.turmaId,
@@ -42,4 +44,6 @@ export class ListOcorrenciasUseCase {
 	}
 }
 
-export const listOcorrenciasUseCase = new ListOcorrenciasUseCase(new OcorrenciaRepository());
+export const listOcorrenciasUseCase = new ListOcorrenciasUseCase(
+	new OcorrenciaRepository(),
+);

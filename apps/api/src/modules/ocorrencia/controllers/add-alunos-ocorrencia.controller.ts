@@ -9,10 +9,15 @@ import {
 import { AppError } from "@/shared/kernel/errors/defaults";
 
 export const AddAlunosOcorrenciaController = async (
-	request: FastifyRequest<{ Params: AddAlunosOcorrenciaParamsDTO; Body: AddAlunosOcorrenciaDTO }>,
+	request: FastifyRequest<{
+		Params: AddAlunosOcorrenciaParamsDTO;
+		Body: AddAlunosOcorrenciaDTO;
+	}>,
 	reply: FastifyReply,
 ) => {
-	const parsedParams = addAlunosOcorrenciaParamsSchema.safeParse(request.params);
+	const parsedParams = addAlunosOcorrenciaParamsSchema.safeParse(
+		request.params,
+	);
 
 	if (!parsedParams.success) {
 		return reply

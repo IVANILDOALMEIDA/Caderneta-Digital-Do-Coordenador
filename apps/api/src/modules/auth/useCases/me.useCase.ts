@@ -4,8 +4,8 @@ import { MeRepository } from "../repositories/me.repository";
 import { Utilizador } from "@/shared/infra/database";
 
 export class MeUseCase {
-    constructor(private readonly repository: MeRepository) {}
-    async execute(
+	constructor(private readonly repository: MeRepository) {}
+	async execute(
 		userId: number,
 	): Promise<Either<AccountNotFoundError, Omit<Utilizador, "passwordHash">>> {
 		const user = await this.repository.findUserById(userId);

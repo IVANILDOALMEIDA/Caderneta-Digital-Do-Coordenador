@@ -1,16 +1,16 @@
 import { FastifyReply, FastifyRequest } from "fastify";
 import { findOneTurmaUseCase } from "../useCases/find-one-turma.useCase";
-import { BaseTurmaParamDTO, baseTurmaParamSchema } from "../dto/metadate.dto";
+import { BaseTurmaParamDTO, baseTurmaParamSchema } from "../dto/metadata.dto";
 
 export const FindOneTurmaController = async (
 	request: FastifyRequest<{ Params: BaseTurmaParamDTO }>,
 	reply: FastifyReply,
 ) => {
-    const parsedParams = baseTurmaParamSchema.safeParse(request.params);
+	const parsedParams = baseTurmaParamSchema.safeParse(request.params);
 
 	if (!parsedParams.success) {
 		return reply.status(400).type("application/problem+json").send({
-			message: "Parâmetros de consulta inválidos",
+			message: "Parâmetro de rota inválido.",
 			issues: parsedParams.error.issues,
 		});
 	}

@@ -32,6 +32,8 @@ export async function ensureAuthenticated(
 		}
 	} catch (error) {
 		request.log.debug({ err: error }, "Falha na autenticação JWT");
-		return reply.status(401).send({ message: "Token inválido ou expirado" });
+		return reply
+			.status(401)
+			.send({ message: "Token inválido ou expirado" });
 	}
 }

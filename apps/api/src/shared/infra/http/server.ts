@@ -92,7 +92,6 @@ server.register(ScalarApiReference, {
 
 server.register(routes);
 
-
 async function main() {
 	try {
 		await server.listen({ port: Number(env.PORT), host: `0.0.0.0` });

@@ -10,5 +10,3 @@ export const updateAlunoSchema = createAlunoSchema
 	);
 
 export type UpdateAlunoDTO = z.infer<typeof updateAlunoSchema>;
-
-

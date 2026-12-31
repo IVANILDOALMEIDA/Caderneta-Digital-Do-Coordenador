@@ -1,35 +1,43 @@
 import { FastifyReply, FastifyRequest } from "fastify";
 import { findAllParticipanteUseCase } from "../useCases/find-all-participante.useCase";
-import { BaseParticipanteParamDTO, baseParticipanteParamSchema, ListParticipantesQuery, listParticipantesQuerySchema } from "../dto/metadate.dto";
+import {
+	BaseParticipanteParamDTO,
+	baseParticipanteParamSchema,
+	ListParticipantesQuery,
+	listParticipantesQuerySchema,
+} from "../dto/metadata.dto";
 
 export const FindAllParticipanteController = async (
-	request: FastifyRequest<{ Params: BaseParticipanteParamDTO, Querystring: ListParticipantesQuery }>,
+	request: FastifyRequest<{
+		Params: BaseParticipanteParamDTO;
+		Querystring: ListParticipantesQuery;
+	}>,
 	reply: FastifyReply,
 ) => {
 	const parsedParams = baseParticipanteParamSchema.safeParse(request.params);
-			
+
 	if (!parsedParams.success) {
 		return reply.status(400).type("application/problem+json").send({
-			message: "Parâmetros de consulta inválidos",
+			message: "Parâmetro de rota inválido.",
 			issues: parsedParams.error.issues,
 		});
 	}
 
-    const parsedQueries = listParticipantesQuerySchema.safeParse(request.query);
-			
+	const parsedQueries = listParticipantesQuerySchema.safeParse(request.query);
+
 	if (!parsedQueries.success) {
 		return reply.status(400).type("application/problem+json").send({
 			message: "Parâmetros de consulta inválidos",
 			issues: parsedQueries.error.issues,
 		});
 	}
-		
+
 	const path = request.url.split("?")[0];
 	const result = await findAllParticipanteUseCase.execute({
 		page: parsedQueries.data.page,
 		limit: parsedQueries.data.limit,
 		path,
-		ocorrenciaId: parsedParams.data.ocorrenciaId
+		ocorrenciaId: parsedParams.data.ocorrenciaId,
 	});
 
 	if (result.isLeft()) {

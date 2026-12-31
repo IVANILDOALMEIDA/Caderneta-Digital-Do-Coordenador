@@ -1,16 +1,16 @@
 import { FastifyReply, FastifyRequest } from "fastify";
 import { restoreTurnoUseCase } from "../useCases/restore-turno.useCase";
-import { BaseTurnoParamDTO, baseTurnoParamSchema } from "../dto/metadate.dto";
+import { BaseTurnoParamDTO, baseTurnoParamSchema } from "../dto/metadata.dto";
 
 export const RestoreTurnoController = async (
 	request: FastifyRequest<{ Params: BaseTurnoParamDTO }>,
 	reply: FastifyReply,
 ) => {
-   const parsedParams = baseTurnoParamSchema.safeParse(request.params);
+	const parsedParams = baseTurnoParamSchema.safeParse(request.params);
 
 	if (!parsedParams.success) {
 		return reply.status(400).type("application/problem+json").send({
-			message: "Parâmetros de consulta inválidos",
+			message: "Parâmetro de rota inválido.",
 			issues: parsedParams.error.issues,
 		});
 	}
@@ -25,6 +25,6 @@ export const RestoreTurnoController = async (
 	}
 
 	return reply.send({
-		message: "Turno reativado com sucesso."
+		message: "Turno reativado com sucesso.",
 	});
 };

@@ -1,12 +1,15 @@
 import { FastifyReply, FastifyRequest } from "fastify";
 import { createTurmaUseCase } from "../useCases/create-turma.useCase";
-import { type CreateTurmaDTO, createTurmaSchema  } from "../dto/create-turma.dto";
+import {
+	type CreateTurmaDTO,
+	createTurmaSchema,
+} from "../dto/create-turma.dto";
 
 export const CreateTurmaController = async (
 	request: FastifyRequest<{ Body: CreateTurmaDTO }>,
 	reply: FastifyReply,
 ) => {
-   const parsed = createTurmaSchema.safeParse(request.body);
+	const parsed = createTurmaSchema.safeParse(request.body);
 
 	if (!parsed.success) {
 		return reply

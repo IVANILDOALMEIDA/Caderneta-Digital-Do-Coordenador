@@ -16,17 +16,26 @@ export class ListAlunoOcorrenciasUseCase {
 		}
 
 		// As ocorrências anuladas não entram no histórico do aluno
-		const { total, ocorrencias } = await this.repository.listByAluno(alunoId, {
-			page: input.page,
-			limit: input.limit,
-			dataInicio: input.dataInicio ? dateOnlyToDate(input.dataInicio) : undefined,
-			// A data de fim inclui o dia inteiro
-			dataFim: input.dataFim
-				? new Date(dateOnlyToDate(input.dataFim).getTime() + UM_DIA_MS - 1)
-				: undefined,
-			gravidade: input.gravidade,
-			categoriaId: input.categoriaId,
-		});
+		const { total, ocorrencias } = await this.repository.listByAluno(
+			alunoId,
+			{
+				page: input.page,
+				limit: input.limit,
+				dataInicio: input.dataInicio
+					? dateOnlyToDate(input.dataInicio)
+					: undefined,
+				// A data de fim inclui o dia inteiro
+				dataFim: input.dataFim
+					? new Date(
+							dateOnlyToDate(input.dataFim).getTime() +
+								UM_DIA_MS -
+								1,
+						)
+					: undefined,
+				gravidade: input.gravidade,
+				categoriaId: input.categoriaId,
+			},
+		);
 
 		const items = ocorrencias.map(({ alunos, _count, ...ocorrencia }) => ({
 			...ocorrencia,

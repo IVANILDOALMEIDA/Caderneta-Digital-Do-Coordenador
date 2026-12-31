@@ -21,4 +21,6 @@ export class CancelOcorrenciaUseCase {
 	}
 }
 
-export const cancelOcorrenciaUseCase = new CancelOcorrenciaUseCase(new OcorrenciaRepository());
+export const cancelOcorrenciaUseCase = new CancelOcorrenciaUseCase(
+	new OcorrenciaRepository(),
+);

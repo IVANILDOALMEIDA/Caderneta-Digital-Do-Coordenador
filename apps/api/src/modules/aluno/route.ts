@@ -10,17 +10,17 @@ import { ListAlunosController } from "./controllers/list-alunos.controller";
 import { getAlunoParamsSchema } from "./dto/get-aluno.dto";
 import { GetAlunoController } from "./controllers/get-aluno.controller";
 import { updateAlunoSchema } from "./dto/update-aluno.dto";
-import { baseAlunoParamSchema } from "./dto/metadate.dto";
-import { ListAlunoOcorrenciasController } from "@/modules/ocorrencia/controllers/list-aluno-ocorrencias.controller";
-import {
-	listAlunoOcorrenciasParamsSchema,
-	listAlunoOcorrenciasQuerySchema,
-} from "@/modules/ocorrencia/dto/list-aluno-ocorrencias.dto";
+import { baseAlunoParamSchema } from "./dto/metadata.dto";
+import { listAlunoOcorrenciasParamsSchema, listAlunoOcorrenciasQuerySchema } from "../ocorrencia/dto/list-aluno-ocorrencias.dto";
+import { ListAlunoOcorrenciasController } from "../ocorrencia/controllers/list-aluno-ocorrencias.controller";
 
 
 
-
-const READ_ROLES = [Perfil.ADMINISTRADOR, Perfil.COORDENADOR, Perfil.DIRECCAO] as const;
+const READ_ROLES = [
+	Perfil.ADMINISTRADOR,
+	Perfil.COORDENADOR,
+	Perfil.DIRECCAO,
+] as const;
 const WRITE_ROLES = [Perfil.ADMINISTRADOR, Perfil.COORDENADOR] as const;
 
 export const AlunoRoute: FastifyPluginAsyncZod = async (server) => {
@@ -76,7 +76,8 @@ export const AlunoRoute: FastifyPluginAsyncZod = async (server) => {
 			schema: {
 				tags: ["Aluno"],
 				summary: "Actualizar aluno",
-				description: "Actualiza os dados de um aluno. Basta indicar os campos a alterar.",
+				description:
+					"Actualiza os dados de um aluno. Basta indicar os campos a alterar.",
 				security: [{ bearerAuth: [] }],
 				params: baseAlunoParamSchema,
 				body: updateAlunoSchema,
@@ -87,18 +88,18 @@ export const AlunoRoute: FastifyPluginAsyncZod = async (server) => {
 	);
 
 	server.get(
-	"/:id/ocorrencias",
-	{
-		schema: {
-			tags: ["Aluno"],
-			summary: "Listar ocorrências do aluno",
-			description: "Histórico de ocorrências do aluno, com paginação e filtros por data, gravidade e categoria.",
-			security: [{ bearerAuth: [] }],
-			params: listAlunoOcorrenciasParamsSchema,
-			querystring: listAlunoOcorrenciasQuerySchema,
+		"/:id/ocorrencias",
+		{
+			schema: {
+				tags: ["Aluno"],
+				summary: "Listar ocorrências do aluno",
+				description: "Histórico de ocorrências do aluno, com paginação e filtros por data, gravidade e categoria.",
+				security: [{ bearerAuth: [] }],
+				params: listAlunoOcorrenciasParamsSchema,
+				querystring: listAlunoOcorrenciasQuerySchema,
+			},
+			preHandler: [ensureAuthenticated, can(...READ_ROLES)],
 		},
-		preHandler: [ensureAuthenticated, can(...READ_ROLES)],
-	},
-	ListAlunoOcorrenciasController,
-);
+		ListAlunoOcorrenciasController,
+	);
 };

@@ -14,7 +14,7 @@ export class SignInRepository {
 	}
 
 	async findSessionById(sessionId: number) {
-		return await db.sessao.findUnique({ where: { id: sessionId }})
+		return await db.sessao.findUnique({ where: { id: sessionId } });
 	}
 
 	async createSession({ userId, tokenHash, expiresAt }: CreateSessionInput) {
