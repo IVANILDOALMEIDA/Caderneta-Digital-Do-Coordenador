@@ -1,6 +1,6 @@
 import { FastifyReply, FastifyRequest } from "fastify";
 import { restoreClasseUseCase } from "../useCases/restore-classe.useCase";
-import { BaseClasseParamDTO, baseClasseParamSchema } from "../dto/metadate.dto";
+import { BaseClasseParamDTO, baseClasseParamSchema } from "../dto/metadata.dto";
 
 export const RestoreClasseController = async (
 	request: FastifyRequest<{ Params: BaseClasseParamDTO }>,

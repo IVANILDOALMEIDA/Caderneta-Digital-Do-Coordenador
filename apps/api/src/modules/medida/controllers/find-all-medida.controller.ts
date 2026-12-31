@@ -3,7 +3,7 @@ import { findAllMedidaUseCase } from "../useCases/find-all-medida.useCase";
 import {
 	type ListMedidaParamDTO,
 	listMedidasSchema,
-} from "../dto/metadate.dto";
+} from "../dto/metadata.dto";
 
 export const FindAllMedidaController = async (
 	request: FastifyRequest<{ Querystring: ListMedidaParamDTO }>,

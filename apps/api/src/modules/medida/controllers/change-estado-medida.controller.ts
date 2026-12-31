@@ -1,6 +1,6 @@
 import { FastifyReply, FastifyRequest } from "fastify";
 import { restoreMedidaUseCase } from "../useCases/change-estado-medida.useCase";
-import { BaseMedidaParamDTO, baseMedidaParamSchema } from "../dto/metadate.dto";
+import { BaseMedidaParamDTO, baseMedidaParamSchema } from "../dto/metadata.dto";
 import {
 	ChangeEstadoMedidaDTO,
 	changeEstadoMedidaSchema,

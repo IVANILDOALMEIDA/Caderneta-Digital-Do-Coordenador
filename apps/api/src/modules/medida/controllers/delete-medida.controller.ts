@@ -1,6 +1,6 @@
 import { FastifyReply, FastifyRequest } from "fastify";
 import { deleteMedidaUseCase } from "../useCases/delete-medida.useCase";
-import { BaseMedidaParamDTO, baseMedidaParamSchema } from "../dto/metadate.dto";
+import { BaseMedidaParamDTO, baseMedidaParamSchema } from "../dto/metadata.dto";
 
 export const DeleteMedidaController = async (
 	request: FastifyRequest<{ Params: BaseMedidaParamDTO }>,

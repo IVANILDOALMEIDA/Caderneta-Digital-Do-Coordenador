@@ -3,7 +3,7 @@ import { deleteTipoMedidaUseCase } from "../useCases/delete-tipo-medida.useCase"
 import {
 	BaseTipoMedidaParamDTO,
 	baseTipoMedidaParamSchema,
-} from "../dto/metadate.dto";
+} from "../dto/metadata.dto";
 
 export const DeleteTipoMedidaController = async (
 	request: FastifyRequest<{ Params: BaseTipoMedidaParamDTO }>,

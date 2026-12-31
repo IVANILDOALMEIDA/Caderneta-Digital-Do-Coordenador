@@ -1,6 +1,6 @@
 import { FastifyReply, FastifyRequest } from "fastify";
 import { deleteTurnoUseCase } from "../useCases/delete-turno.useCase";
-import { BaseTurnoParamDTO, baseTurnoParamSchema } from "../dto/metadate.dto";
+import { BaseTurnoParamDTO, baseTurnoParamSchema } from "../dto/metadata.dto";
 
 export const DeleteTurnoController = async (
 	request: FastifyRequest<{ Params: BaseTurnoParamDTO }>,

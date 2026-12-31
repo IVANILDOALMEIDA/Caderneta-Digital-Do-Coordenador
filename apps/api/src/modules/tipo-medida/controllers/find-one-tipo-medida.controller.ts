@@ -3,7 +3,7 @@ import { findOneTipoMedidaUseCase } from "../useCases/find-one-tipo-medida.useCa
 import {
 	BaseTipoMedidaParamDTO,
 	baseTipoMedidaParamSchema,
-} from "../dto/metadate.dto";
+} from "../dto/metadata.dto";
 
 export const FindOneTipoMedidaController = async (
 	request: FastifyRequest<{ Params: BaseTipoMedidaParamDTO }>,

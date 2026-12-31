@@ -7,7 +7,7 @@ import {
 import {
 	BaseTipoMedidaParamDTO,
 	baseTipoMedidaParamSchema,
-} from "../dto/metadate.dto";
+} from "../dto/metadata.dto";
 
 export const UpdateTipoMedidaController = async (
 	request: FastifyRequest<{

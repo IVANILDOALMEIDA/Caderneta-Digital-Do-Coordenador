@@ -3,7 +3,7 @@ import { restoreTipoMedidaUseCase } from "../useCases/restore-tipo-medida.useCas
 import {
 	BaseTipoMedidaParamDTO,
 	baseTipoMedidaParamSchema,
-} from "../dto/metadate.dto";
+} from "../dto/metadata.dto";
 
 export const RestoreTipoMedidaController = async (
 	request: FastifyRequest<{ Params: BaseTipoMedidaParamDTO }>,

@@ -7,7 +7,7 @@ import {
 import {
 	BaseParticipanteParamDTO,
 	baseParticipanteParamSchema,
-} from "../dto/metadate.dto";
+} from "../dto/metadata.dto";
 
 export const CreateParticipanteController = async (
 	request: FastifyRequest<{

@@ -4,7 +4,7 @@ import {
 	type UpdateTurnoDTO,
 	updateTurnoSchema,
 } from "../dto/update-turno.dto";
-import { BaseTurnoParamDTO, baseTurnoParamSchema } from "../dto/metadate.dto";
+import { BaseTurnoParamDTO, baseTurnoParamSchema } from "../dto/metadata.dto";
 
 export const UpdateTurnoController = async (
 	request: FastifyRequest<{

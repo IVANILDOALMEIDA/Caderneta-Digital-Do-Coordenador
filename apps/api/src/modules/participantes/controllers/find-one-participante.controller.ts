@@ -3,7 +3,7 @@ import { findOneParticipanteUseCase } from "../useCases/find-one-participante.us
 import {
 	ParticipanteByIdParams,
 	participanteByIdParamsSchema,
-} from "../dto/metadate.dto";
+} from "../dto/metadata.dto";
 
 export const FindOneParticipanteController = async (
 	request: FastifyRequest<{ Params: ParticipanteByIdParams }>,

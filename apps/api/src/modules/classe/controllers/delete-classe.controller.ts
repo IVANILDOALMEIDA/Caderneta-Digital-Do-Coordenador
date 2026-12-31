@@ -1,6 +1,6 @@
 import { FastifyReply, FastifyRequest } from "fastify";
 import { deleteClasseUseCase } from "../useCases/delete-classe.useCase";
-import { BaseClasseParamDTO, baseClasseParamSchema } from "../dto/metadate.dto";
+import { BaseClasseParamDTO, baseClasseParamSchema } from "../dto/metadata.dto";
 
 export const DeleteClasseController = async (
 	request: FastifyRequest<{ Params: BaseClasseParamDTO }>,

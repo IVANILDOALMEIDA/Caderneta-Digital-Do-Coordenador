@@ -4,7 +4,7 @@ import {
 	type UpdateClasseDTO,
 	updateClasseSchema,
 } from "../dto/update-classe.dto";
-import { BaseClasseParamDTO, baseClasseParamSchema } from "../dto/metadate.dto";
+import { BaseClasseParamDTO, baseClasseParamSchema } from "../dto/metadata.dto";
 
 export const UpdateClasseController = async (
 	request: FastifyRequest<{

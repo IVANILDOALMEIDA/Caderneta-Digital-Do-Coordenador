@@ -3,7 +3,7 @@ import { deleteParticipanteUseCase } from "../useCases/delete-participante.useCa
 import {
 	ParticipanteByIdParams,
 	participanteByIdParamsSchema,
-} from "../dto/metadate.dto";
+} from "../dto/metadata.dto";
 
 export const DeleteParticipanteController = async (
 	request: FastifyRequest<{ Params: ParticipanteByIdParams }>,

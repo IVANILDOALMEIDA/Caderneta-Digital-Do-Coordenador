@@ -1,6 +1,6 @@
 import { FastifyReply, FastifyRequest } from "fastify";
 import { restoreTurnoUseCase } from "../useCases/restore-turno.useCase";
-import { BaseTurnoParamDTO, baseTurnoParamSchema } from "../dto/metadate.dto";
+import { BaseTurnoParamDTO, baseTurnoParamSchema } from "../dto/metadata.dto";
 
 export const RestoreTurnoController = async (
 	request: FastifyRequest<{ Params: BaseTurnoParamDTO }>,

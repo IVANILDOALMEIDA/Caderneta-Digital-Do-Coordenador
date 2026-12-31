@@ -9,7 +9,7 @@ import {
 	baseParticipanteParamSchema,
 	ParticipanteByIdParams,
 	participanteByIdParamsSchema,
-} from "../dto/metadate.dto";
+} from "../dto/metadata.dto";
 
 export const UpdateParticipanteController = async (
 	request: FastifyRequest<{
