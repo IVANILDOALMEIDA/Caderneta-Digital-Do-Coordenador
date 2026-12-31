@@ -1,6 +1,6 @@
 import { FastifyReply, FastifyRequest } from "fastify";
 import { updateAlunoUseCase } from "../useCases/update-aluno.useCase";
-import { type BaseAlunoParam, baseAlunoParamSchema } from "../dto/metadate.dto";
+import { type BaseAlunoParam, baseAlunoParamSchema } from "../dto/metadata.dto";
 import {
 	type UpdateAlunoDTO,
 	updateAlunoSchema,

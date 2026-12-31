@@ -3,7 +3,7 @@ import { restoreEncarregadoUseCase } from "../useCases/restore-encarregado.useCa
 import {
 	BaseEncarregadoParamDTO,
 	baseEncarregadoParamSchema,
-} from "../dto/metadate.dto";
+} from "../dto/metadata.dto";
 
 export const RestoreEncarregadoController = async (
 	request: FastifyRequest<{ Params: BaseEncarregadoParamDTO }>,
@@ -13,7 +13,7 @@ export const RestoreEncarregadoController = async (
 
 	if (!parsedParams.success) {
 		return reply.status(400).type("application/problem+json").send({
-			message: "Parâmetros de consulta inválidos",
+			message: "Parâmetro de rota inválido.",
 			issues: parsedParams.error.issues,
 		});
 	}

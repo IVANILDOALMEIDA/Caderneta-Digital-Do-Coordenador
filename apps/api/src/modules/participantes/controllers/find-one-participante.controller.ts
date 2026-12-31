@@ -3,7 +3,7 @@ import { findOneParticipanteUseCase } from "../useCases/find-one-participante.us
 import {
 	ParticipanteByIdParams,
 	participanteByIdParamsSchema,
-} from "../dto/metadate.dto";
+} from "../dto/metadata.dto";
 
 export const FindOneParticipanteController = async (
 	request: FastifyRequest<{ Params: ParticipanteByIdParams }>,
@@ -13,7 +13,7 @@ export const FindOneParticipanteController = async (
 
 	if (!parsedParams.success) {
 		return reply.status(400).type("application/problem+json").send({
-			message: "Parâmetros de consulta inválidos",
+			message: "Parâmetro de rota inválido.",
 			issues: parsedParams.error.issues,
 		});
 	}

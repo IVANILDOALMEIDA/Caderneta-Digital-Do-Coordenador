@@ -3,7 +3,7 @@ import { restoreTipoMedidaUseCase } from "../useCases/restore-tipo-medida.useCas
 import {
 	BaseTipoMedidaParamDTO,
 	baseTipoMedidaParamSchema,
-} from "../dto/metadate.dto";
+} from "../dto/metadata.dto";
 
 export const RestoreTipoMedidaController = async (
 	request: FastifyRequest<{ Params: BaseTipoMedidaParamDTO }>,
@@ -13,7 +13,7 @@ export const RestoreTipoMedidaController = async (
 
 	if (!parsedParams.success) {
 		return reply.status(400).type("application/problem+json").send({
-			message: "Parâmetros de consulta inválidos",
+			message: "Parâmetro de rota inválido.",
 			issues: parsedParams.error.issues,
 		});
 	}

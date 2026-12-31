@@ -4,7 +4,7 @@ import {
 	type UpdateTurmaDTO,
 	updateTurmaSchema,
 } from "../dto/update-turma.dto";
-import { BaseTurmaParamDTO, baseTurmaParamSchema } from "../dto/metadate.dto";
+import { BaseTurmaParamDTO, baseTurmaParamSchema } from "../dto/metadata.dto";
 
 export const UpdateTurmaController = async (
 	request: FastifyRequest<{
@@ -17,7 +17,7 @@ export const UpdateTurmaController = async (
 
 	if (!parsedParams.success) {
 		return reply.status(400).type("application/problem+json").send({
-			message: "Parâmetros de consulta inválidos",
+			message: "Parâmetro de rota inválido.",
 			issues: parsedParams.error.issues,
 		});
 	}

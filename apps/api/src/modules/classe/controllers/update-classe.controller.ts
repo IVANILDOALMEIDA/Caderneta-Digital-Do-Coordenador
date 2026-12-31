@@ -4,7 +4,7 @@ import {
 	type UpdateClasseDTO,
 	updateClasseSchema,
 } from "../dto/update-classe.dto";
-import { BaseClasseParamDTO, baseClasseParamSchema } from "../dto/metadate.dto";
+import { BaseClasseParamDTO, baseClasseParamSchema } from "../dto/metadata.dto";
 
 export const UpdateClasseController = async (
 	request: FastifyRequest<{
@@ -17,7 +17,7 @@ export const UpdateClasseController = async (
 
 	if (!parsedParams.success) {
 		return reply.status(400).type("application/problem+json").send({
-			message: "Parâmetros de consulta inválidos",
+			message: "Parâmetro de rota inválido.",
 			issues: parsedParams.error.issues,
 		});
 	}

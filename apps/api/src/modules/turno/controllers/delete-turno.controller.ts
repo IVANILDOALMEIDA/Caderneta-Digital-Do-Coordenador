@@ -1,6 +1,6 @@
 import { FastifyReply, FastifyRequest } from "fastify";
 import { deleteTurnoUseCase } from "../useCases/delete-turno.useCase";
-import { BaseTurnoParamDTO, baseTurnoParamSchema } from "../dto/metadate.dto";
+import { BaseTurnoParamDTO, baseTurnoParamSchema } from "../dto/metadata.dto";
 
 export const DeleteTurnoController = async (
 	request: FastifyRequest<{ Params: BaseTurnoParamDTO }>,
@@ -10,7 +10,7 @@ export const DeleteTurnoController = async (
 
 	if (!parsedParams.success) {
 		return reply.status(400).type("application/problem+json").send({
-			message: "Parâmetros de consulta inválidos",
+			message: "Parâmetro de rota inválido.",
 			issues: parsedParams.error.issues,
 		});
 	}

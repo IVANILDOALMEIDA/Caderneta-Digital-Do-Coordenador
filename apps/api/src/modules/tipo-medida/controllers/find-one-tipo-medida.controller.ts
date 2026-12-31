@@ -3,7 +3,7 @@ import { findOneTipoMedidaUseCase } from "../useCases/find-one-tipo-medida.useCa
 import {
 	BaseTipoMedidaParamDTO,
 	baseTipoMedidaParamSchema,
-} from "../dto/metadate.dto";
+} from "../dto/metadata.dto";
 
 export const FindOneTipoMedidaController = async (
 	request: FastifyRequest<{ Params: BaseTipoMedidaParamDTO }>,
@@ -13,7 +13,7 @@ export const FindOneTipoMedidaController = async (
 
 	if (!parsedParams.success) {
 		return reply.status(400).type("application/problem+json").send({
-			message: "Parâmetros de consulta inválidos",
+			message: "Parâmetro de rota inválido.",
 			issues: parsedParams.error.issues,
 		});
 	}

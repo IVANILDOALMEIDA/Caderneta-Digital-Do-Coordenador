@@ -1,6 +1,6 @@
 import { FastifyReply, FastifyRequest } from "fastify";
 import { deleteClasseUseCase } from "../useCases/delete-classe.useCase";
-import { BaseClasseParamDTO, baseClasseParamSchema } from "../dto/metadate.dto";
+import { BaseClasseParamDTO, baseClasseParamSchema } from "../dto/metadata.dto";
 
 export const DeleteClasseController = async (
 	request: FastifyRequest<{ Params: BaseClasseParamDTO }>,
@@ -10,7 +10,7 @@ export const DeleteClasseController = async (
 
 	if (!parsedParams.success) {
 		return reply.status(400).type("application/problem+json").send({
-			message: "Parâmetros de consulta inválidos",
+			message: "Parâmetro de rota inválido.",
 			issues: parsedParams.error.issues,
 		});
 	}

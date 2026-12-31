@@ -4,7 +4,7 @@ import {
 	type UpdateTurnoDTO,
 	updateTurnoSchema,
 } from "../dto/update-turno.dto";
-import { BaseTurnoParamDTO, baseTurnoParamSchema } from "../dto/metadate.dto";
+import { BaseTurnoParamDTO, baseTurnoParamSchema } from "../dto/metadata.dto";
 
 export const UpdateTurnoController = async (
 	request: FastifyRequest<{
@@ -17,7 +17,7 @@ export const UpdateTurnoController = async (
 
 	if (!parsedParams.success) {
 		return reply.status(400).type("application/problem+json").send({
-			message: "Parâmetros de consulta inválidos",
+			message: "Parâmetro de rota inválido.",
 			issues: parsedParams.error.issues,
 		});
 	}

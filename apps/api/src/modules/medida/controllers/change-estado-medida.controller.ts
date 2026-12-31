@@ -1,6 +1,6 @@
 import { FastifyReply, FastifyRequest } from "fastify";
 import { restoreMedidaUseCase } from "../useCases/change-estado-medida.useCase";
-import { BaseMedidaParamDTO, baseMedidaParamSchema } from "../dto/metadate.dto";
+import { BaseMedidaParamDTO, baseMedidaParamSchema } from "../dto/metadata.dto";
 import {
 	ChangeEstadoMedidaDTO,
 	changeEstadoMedidaSchema,
@@ -17,7 +17,7 @@ export const ChangeEstadoMedidaController = async (
 
 	if (!parsedParams.success) {
 		return reply.status(400).type("application/problem+json").send({
-			message: "Parâmetros de consulta inválidos",
+			message: "Parâmetro de rota inválido.",
 			issues: parsedParams.error.issues,
 		});
 	}

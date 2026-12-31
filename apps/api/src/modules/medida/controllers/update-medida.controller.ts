@@ -4,7 +4,7 @@ import {
 	type UpdateMedidaDTO,
 	updateMedidaSchema,
 } from "../dto/update-medida.dto";
-import { BaseMedidaParamDTO, baseMedidaParamSchema } from "../dto/metadate.dto";
+import { BaseMedidaParamDTO, baseMedidaParamSchema } from "../dto/metadata.dto";
 
 export const UpdateMedidaController = async (
 	request: FastifyRequest<{
@@ -17,7 +17,7 @@ export const UpdateMedidaController = async (
 
 	if (!parsedParams.success) {
 		return reply.status(400).type("application/problem+json").send({
-			message: "Parâmetros de consulta inválidos",
+			message: "Parâmetro de rota inválido.",
 			issues: parsedParams.error.issues,
 		});
 	}

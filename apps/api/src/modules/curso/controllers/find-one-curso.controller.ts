@@ -1,6 +1,6 @@
 import { FastifyReply, FastifyRequest } from "fastify";
 import { findOneCursoUseCase } from "../useCases/find-one-curso.useCase";
-import { BaseCursoParamDTO, baseCursoParamSchema } from "../dto/metadate.dto";
+import { BaseCursoParamDTO, baseCursoParamSchema } from "../dto/metadata.dto";
 
 export const FindOneCursoController = async (
 	request: FastifyRequest<{ Params: BaseCursoParamDTO }>,
@@ -10,7 +10,7 @@ export const FindOneCursoController = async (
 
 	if (!parsedParams.success) {
 		return reply.status(400).type("application/problem+json").send({
-			message: "Parâmetros de consulta inválidos",
+			message: "Parâmetro de rota inválido.",
 			issues: parsedParams.error.issues,
 		});
 	}

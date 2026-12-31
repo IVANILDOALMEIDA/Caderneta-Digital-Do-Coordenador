@@ -1,6 +1,6 @@
 import { FastifyReply, FastifyRequest } from "fastify";
 import { deleteTurmaUseCase } from "../useCases/delete-turma.useCase";
-import { BaseTurmaParamDTO, baseTurmaParamSchema } from "../dto/metadate.dto";
+import { BaseTurmaParamDTO, baseTurmaParamSchema } from "../dto/metadata.dto";
 
 export const DeleteTurmaController = async (
 	request: FastifyRequest<{ Params: BaseTurmaParamDTO }>,
@@ -10,7 +10,7 @@ export const DeleteTurmaController = async (
 
 	if (!parsedParams.success) {
 		return reply.status(400).type("application/problem+json").send({
-			message: "Parâmetros de consulta inválidos",
+			message: "Parâmetro de rota inválido.",
 			issues: parsedParams.error.issues,
 		});
 	}

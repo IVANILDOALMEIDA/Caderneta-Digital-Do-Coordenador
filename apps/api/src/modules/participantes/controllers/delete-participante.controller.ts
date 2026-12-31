@@ -3,7 +3,7 @@ import { deleteParticipanteUseCase } from "../useCases/delete-participante.useCa
 import {
 	ParticipanteByIdParams,
 	participanteByIdParamsSchema,
-} from "../dto/metadate.dto";
+} from "../dto/metadata.dto";
 
 export const DeleteParticipanteController = async (
 	request: FastifyRequest<{ Params: ParticipanteByIdParams }>,
@@ -13,7 +13,7 @@ export const DeleteParticipanteController = async (
 
 	if (!parsedParams.success) {
 		return reply.status(400).type("application/problem+json").send({
-			message: "Parâmetros de consulta inválidos",
+			message: "Parâmetro de rota inválido.",
 			issues: parsedParams.error.issues,
 		});
 	}
