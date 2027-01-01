@@ -1,4 +1,5 @@
 import { db } from "@/shared/infra/database";
+import { turmaSelect } from "@/modules/aluno/repositories/aluno.select";
 import type {
 	EstadoMedida,
 	FuncaoParticipante,
@@ -356,6 +357,23 @@ export class OcorrenciaRepository {
 		]);
 
 		return { total, ocorrencias };
+	}
+
+	findTurmaById(id: number) {
+		return db.turma.findUnique({ where: { id }, select: turmaSelect });
+	}
+
+	// Ocorrências com pelo menos um aluno da turma. O filtro "some" devolve
+	// cada ocorrência uma só vez, mesmo que vários alunos da turma estejam nela
+	listByTurma(turmaId: number) {
+		return db.ocorrencia.findMany({
+			where: {
+				anulada: false,
+				alunos: { some: { aluno: { turmaId } } },
+			},
+			select: ocorrenciaSelect,
+			orderBy: [{ dataHora: "desc" }, { id: "desc" }],
+		});
 	}
 	// ---------- Edição, anulação e restauro ----------
 

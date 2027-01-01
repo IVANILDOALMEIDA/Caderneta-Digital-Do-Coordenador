@@ -11,6 +11,10 @@ import { getAlunoParamsSchema } from "./dto/get-aluno.dto";
 import { GetAlunoController } from "./controllers/get-aluno.controller";
 import { updateAlunoSchema } from "./dto/update-aluno.dto";
 import { baseAlunoParamSchema } from "./dto/metadata.dto";
+import { listAlunoOcorrenciasParamsSchema, listAlunoOcorrenciasQuerySchema } from "../ocorrencia/dto/list-aluno-ocorrencias.dto";
+import { ListAlunoOcorrenciasController } from "../ocorrencia/controllers/list-aluno-ocorrencias.controller";
+
+
 
 const READ_ROLES = [
 	Perfil.ADMINISTRADOR,
@@ -81,5 +85,21 @@ export const AlunoRoute: FastifyPluginAsyncZod = async (server) => {
 			preHandler: [ensureAuthenticated, can(...WRITE_ROLES)],
 		},
 		UpdateAlunoController,
+	);
+
+	server.get(
+		"/:id/ocorrencias",
+		{
+			schema: {
+				tags: ["Aluno"],
+				summary: "Listar ocorrências do aluno",
+				description: "Histórico de ocorrências do aluno, com paginação e filtros por data, gravidade e categoria.",
+				security: [{ bearerAuth: [] }],
+				params: listAlunoOcorrenciasParamsSchema,
+				querystring: listAlunoOcorrenciasQuerySchema,
+			},
+			preHandler: [ensureAuthenticated, can(...READ_ROLES)],
+		},
+		ListAlunoOcorrenciasController,
 	);
 };

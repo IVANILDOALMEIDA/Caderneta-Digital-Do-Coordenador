@@ -10,6 +10,13 @@ import { updateTurmaSchema } from "./dto/update-turma.dto";
 import { UpdateTurmaController } from "./controllers/update-turma.controller";
 import { DeleteTurmaController } from "./controllers/delete-turma.controller";
 import { RestoreTurmaController } from "./controllers/restore-turma.controller";
+import { GetTurmaOcorrenciasController } from "@/modules/ocorrencia/controllers/get-turma-ocorrencias.controller";
+import { getTurmaOcorrenciasParamsSchema } from "@/modules/ocorrencia/dto/get-turma-ocorrencias.dto";
+import { Perfil } from "@/shared/infra/database";
+import { can } from "@/shared/infra/http/middlewares/can.middleware";
+
+
+const READ_ROLES = [Perfil.ADMINISTRADOR, Perfil.COORDENADOR, Perfil.DIRECCAO] as const;
 
 export const TurmaRoute: FastifyPluginAsyncZod = async (server) => {
 	server.get(
@@ -103,4 +110,21 @@ export const TurmaRoute: FastifyPluginAsyncZod = async (server) => {
 		},
 		RestoreTurmaController,
 	);
-};
+
+	server.get(
+		"/:id/ocorrencias",
+		{
+			schema: {
+				tags: ["Turma"],
+				summary: "Resumo de ocorrências da turma",
+				description:
+					"Retorna as ocorrências com pelo menos um aluno da turma, com alunos, observações e participantes. Não inclui as anuladas.",
+				security: [{ bearerAuth: [] }],
+				params: getTurmaOcorrenciasParamsSchema,
+			},
+			preHandler: [ensureAuthenticated, can(...READ_ROLES)],
+		},
+		GetTurmaOcorrenciasController,
+	);
+}
+
